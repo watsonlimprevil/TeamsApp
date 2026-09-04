@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes.js";
 import teamRoutes from "./routes/team.routes.js";
+import projectRoutes from "./routes/project.routes.js";
+
 dotenv.config();
 
 const app = express();
@@ -18,6 +20,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/teams", teamRoutes);
+app.use("/projects", projectRoutes);
 
 app.get("/", (req, res) => {
   res.send("Backend Running...");
