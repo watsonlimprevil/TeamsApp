@@ -28,3 +28,26 @@ export const createProject = async (req, res) => {
     return res.status(500).json({ message: "Error creating project" });
   }
 };
+
+export const getTeamProjects = async (req, res) => {
+  try {
+    const { teamId } = req.params;
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId: req.user.userId,
+        teamId: Number(teamId),
+      },
+    });
+    if (!membership)
+      return res.status(403).json({ message: "Not a member of this team" });
+
+    const projects = await prisma.findMany({
+      where: { teamId: Number(teamId) },
+    });
+    return res.json(projects);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error fetching projects" });
+  }
+};
