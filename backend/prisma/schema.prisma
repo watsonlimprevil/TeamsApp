@@ -1,13 +1,66 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+
+  // Relations (added later)
+  teams      TeamMembership[]
+  projects   Project[]
+  tasks      Task[]
+}
+
+model Team {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+
+  members   TeamMembership[]
+  projects  Project[]
+}
+
+model TeamMembership {
+  id      Int  @id @default(autoincrement())
+  userId  Int
+  teamId  Int
+
+  user    User @relation(fields: [userId], references: [id])
+  team    Team @relation(fields: [teamId], references: [id])
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+
+  teamId    Int
+  ownerId   Int
+
+  team      Team @relation(fields: [teamId], references: [id])
+  owner     User @relation(fields: [ownerId], references: [id])
+
+  tasks     Task[]
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  status    String   @default("todo")
+  createdAt DateTime @default(now())
+
+  projectId Int
+  assignedTo Int?
+
+  project   Project @relation(fields: [projectId], references: [id])
+  assigned  User?   @relation(fields: [assignedTo], references: [id])
 }
