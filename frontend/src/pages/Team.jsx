@@ -7,7 +7,7 @@ export default function Team() {
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
-    api.get(`/projects/team/${id}`).then((res) => setProjects(res.date));
+    api.get(`/projects/team/${id}`).then((res) => setProjects(res.data));
   }, [id]);
 
   return (
