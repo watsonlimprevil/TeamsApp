@@ -1,5 +1,6 @@
 import { useState, useContext } from "react";
 import api from "../api/axios";
+import { useNavigate } from "react-router-dom";
 
 import { AuthContext } from "../context/AuthContext";
 
@@ -7,11 +8,13 @@ export default function Login() {
   const { setUser } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const nav = useNavigate();
 
   const handleLogin = async () => {
     await api.post("/auth/login", { email, password });
     const me = await api.get("/auth/me");
     setUser(me.data);
+    nav("/dashboard");
   };
 
   return (
@@ -23,7 +26,7 @@ export default function Login() {
         type="password"
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button onClick={handleLogin}></button>
+      <button onClick={handleLogin}>Login</button>
     </div>
   );
 }

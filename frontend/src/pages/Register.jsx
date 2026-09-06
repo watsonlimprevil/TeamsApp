@@ -1,41 +1,50 @@
 import { useState } from "react";
-import app from "../api/axios";
+import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 export default function Register() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
   const nav = useNavigate();
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const apiUrl = "http://localhost:5000";
+  async function handleSignup() {
     try {
-      await app.post("/auth/register", form);
-      alert("Registered successfully");
+      const res = await fetch(`${apiUrl}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, password, email }),
+        credentials: "include",
+      });
+
+      if (res.ok) {
+        alert("registration successfull");
+      }
       nav("/login");
-    } catch (err) {
-      console.error(err);
-      alert("Registration failed");
+    } catch (error) {
+      alert("registration failed");
+      console.log("registration fialed", error);
     }
-  };
+  }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input name="name" placeholder="Name" onChange={handleChange} />
-      <input name="email" placeholder="Email" onChange={handleChange} />
+    <div className="registration-page">
       <input
-        name="password"
-        type="password"
-        placeholder="Password"
-        onChange={handleChange}
+        value={name}
+        placeholder="enter name"
+        onChange={(e) => setName(e.target.value)}
       />
-      <button type="submit">Register</button>
-    </form>
+      <input
+        value={email}
+        type="email"
+        placeholder="enter email"
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <input
+        value={password}
+        type="password"
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button onClick={handleSignup}>Register</button>
+    </div>
   );
 }

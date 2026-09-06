@@ -6,7 +6,6 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
-import Project from "../pages/Project";
 
 export default function AppRouter() {
   const { user } = useContext(AuthContext);
@@ -14,20 +13,13 @@ export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={user ? <Dashboard /> : <Navigate to="/login" />}
-        />
-        <Route
-          path="/login"
-          element={!user ? <Login /> : <Navigate to="/" />}
-        />
+        <Route path="/" element={<Login />} />
         <Route
           path="/register"
           element={!user ? <Register /> : <Navigate to="/" />}
         />
         <Route path="/team/:id" element={<Team />} />
-        <Route path="/project/:id" element={<Project />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );
