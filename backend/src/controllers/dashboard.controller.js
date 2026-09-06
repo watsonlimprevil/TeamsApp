@@ -25,7 +25,7 @@ export const getDashboardStats = async (req, res) => {
       tasksCompleted,
     });
   } catch (error) {
-    console.errror(error);
+    console.error(error);
     return res.status(500).json({ message: "Error fetch stats" });
   }
 };
