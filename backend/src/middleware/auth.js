@@ -7,7 +7,8 @@ export const authMiddleware = (req, res, next) => {
   try {
     const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
     req.user = decoded;
+    next(); // ⭐ THIS WAS MISSING
   } catch (err) {
-    return res.status(401).json({ messgae: "Invalid or expired token" });
+    return res.status(401).json({ message: "Invalid or expired token" });
   }
 };

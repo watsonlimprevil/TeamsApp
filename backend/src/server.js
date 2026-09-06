@@ -9,13 +9,19 @@ import taskRoutes from "./routes/task.routes.js";
 dotenv.config();
 
 const app = express();
-
+app.use((req, res, next) => {
+  console.log("INCOMING REQUEST:", req.method, req.url);
+  next();
+});
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost", "http://localhost:5173"],
     credentials: true,
   }),
 );
+
+console.log("environment", process.env.DATABASE_URL);
+
 app.use(express.json());
 app.use(cookieParser());
 app.use("/auth", authRoutes);
@@ -23,9 +29,5 @@ app.use("/teams", teamRoutes);
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 
-app.get("/", (req, res) => {
-  res.send("Backend Running...");
-});
-
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));

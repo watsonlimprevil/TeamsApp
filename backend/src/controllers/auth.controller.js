@@ -1,13 +1,15 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { prisma } from "../../client";
+import { prisma } from "../prisma/client.js";
 
-export const registerUsern = async (req, res) => {
+export const registerUser = async (req, res) => {
   try {
     const { email, password, name } = req.body;
     if (!email || !password || !name) {
       return res.status(400).json({ message: "Missing fields" });
     }
+    console.log("REGISTER BODY:", req.body);
+
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing)
       return res.status(400).json({ message: "Email already in use" });
@@ -18,6 +20,7 @@ export const registerUsern = async (req, res) => {
     });
     return res.status(201).json({ message: "User registered", user });
   } catch (error) {
+    console.error("REGISTER ERROR:", error);
     return res.status(500).json({ message: "Error registering user" });
   }
 };
@@ -38,6 +41,8 @@ export const loginUser = async (req, res) => {
       process.env.JWT_ACCESS_SECRET,
       { expiresIn: "15m" },
     );
+
+    console.log("unable to log in");
 
     const refreshToken = jwt.sign(
       { userId: user.id },

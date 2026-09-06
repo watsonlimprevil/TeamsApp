@@ -1,4 +1,4 @@
-import { prisma } from "../../client";
+import { prisma } from "../prisma/client.js";
 
 export const createTask = async (req, res) => {
   try {
