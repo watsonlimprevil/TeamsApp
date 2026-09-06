@@ -19,7 +19,7 @@ export default function Register() {
       if (res.ok) {
         alert("registration successfull");
       }
-      nav("/login");
+      nav("/");
     } catch (error) {
       alert("registration failed");
       console.log("registration fialed", error);

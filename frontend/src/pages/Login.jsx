@@ -27,6 +27,8 @@ export default function Login() {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button onClick={handleLogin}>Login</button>
+
+      <span onClick={() => nav("/register")}>Dont have a account</span>
     </div>
   );
 }
