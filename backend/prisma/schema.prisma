@@ -18,6 +18,8 @@ model User {
   tasks        Task[]
   teams        TeamMembership[]
   UserTeam     UserTeam[]
+  projects Project[]
+
 }
 
 model Team {
