@@ -37,3 +37,18 @@ export const getMyTeams = async (req, res) => {
     return res.status(500).json({ message: "Error fetching teams" });
   }
 };
+
+export const getTeamById = async (req, res) => {
+  try {
+    const { teamId } = req.params;
+    const team = await prisma.$executeRawUnsafe.findUnique({
+      where: { id: Number(teamId) },
+    });
+
+    if (!team) return res.status(404).json({ message: "team  not found" });
+    return res.json(team);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "error fetching team" });
+  }
+};
