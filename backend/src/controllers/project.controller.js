@@ -42,7 +42,7 @@ export const getTeamProjects = async (req, res) => {
     if (!membership)
       return res.status(403).json({ message: "Not a member of this team" });
 
-    const projects = await prisma.findMany({
+    const projects = await prisma.project.findMany({
       where: { teamId: Number(teamId) },
     });
     return res.json(projects);
