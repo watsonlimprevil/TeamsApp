@@ -46,11 +46,17 @@ model Project {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // REQUIRED foreign key to Team
   teamId    Int
   team      Team     @relation(fields: [teamId], references: [id])
 
+  // REQUIRED foreign key to User (owner)
+  ownerId   Int
+  owner     User     @relation(fields: [ownerId], references: [id])
+
   tasks     Task[]
 }
+
 
 
 model Task {
