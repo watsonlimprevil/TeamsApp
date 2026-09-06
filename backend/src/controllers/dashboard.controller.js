@@ -1,6 +1,6 @@
 import { prisma } from "../prisma/client.js";
 
-export const detDashboardStats = async (req, res) => {
+export const getDashboardStats = async (req, res) => {
   try {
     const userId = req.user.userId;
     const teams = await prisma.teamMembership.count({
