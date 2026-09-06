@@ -7,7 +7,7 @@ export const getDashboardStats = async (req, res) => {
       where: { userId },
     });
 
-    const progress = await prisma.project.count({
+    const projects = await prisma.project.count({
       where: { ownerId: userId },
     });
 
