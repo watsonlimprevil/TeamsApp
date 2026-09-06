@@ -10,7 +10,7 @@ export const createTeam = async (req, res) => {
       data: { name },
     });
     await prisma.teamMembership.create({
-      date: {
+      data: {
         userId: req.user.userId,
         teamId: team.id,
       },
