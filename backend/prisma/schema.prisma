@@ -45,10 +45,13 @@ model Project {
   name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  teamId    Int?
-  team      Team?    @relation(fields: [teamId], references: [id])
+
+  teamId    Int
+  team      Team     @relation(fields: [teamId], references: [id])
+
   tasks     Task[]
 }
+
 
 model Task {
   id          Int      @id @default(autoincrement())
