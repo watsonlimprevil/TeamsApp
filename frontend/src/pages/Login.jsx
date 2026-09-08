@@ -18,7 +18,7 @@ export default function Login() {
   };
 
   return (
-    <div>
+    <div className="login-page">
       <h1>Login</h1>
       <input placeholder="email" onChange={(e) => setEmail(e.target.value)} />
       <input
