@@ -41,7 +41,7 @@ export const getMyTeams = async (req, res) => {
 export const getTeamById = async (req, res) => {
   try {
     const { teamId } = req.params;
-    const team = await prisma.$executeRawUnsafe.findUnique({
+    const team = await prisma.team.findUnique({
       where: { id: Number(teamId) },
     });
 
@@ -50,5 +50,53 @@ export const getTeamById = async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "error fetching team" });
+  }
+};
+
+export const getTeamMembers = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+
+    const members = await prisma.teamMembership.findMany({
+      where: { teamId },
+      include: {
+        user: {
+          select: { id: true, name: true, email: true },
+        },
+      },
+    });
+    return res.json(members);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Error fetching team members" });
+  }
+};
+
+export const addTeamMember = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ message: "email is required" });
+
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user) return res.status(404).json({ message: "Useer not found" });
+    const existing = await prisma.teamMembership.findFirst({
+      where: { userId: user.id, teamId },
+    });
+
+    if (existing)
+      return res.status(400).json({ message: "user already in team" });
+
+    await prisma.teamMembership.create({
+      data: {
+        userId: user.id,
+        teamId,
+      },
+    });
+
+    return res.status(201).json({ message: "Member added" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "error adding team member" });
   }
 };
