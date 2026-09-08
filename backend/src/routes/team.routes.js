@@ -4,6 +4,7 @@ import {
   createTeam,
   getMyTeams,
   getTeamById,
+  addTeamMember,
 } from "../controllers/team.controller.js";
 
 const router = express.Router();
@@ -11,5 +12,5 @@ const router = express.Router();
 router.post("/", authMiddleware, createTeam);
 router.get("/my", authMiddleware, getMyTeams);
 router.get("/:teamId", authMiddleware, getTeamById);
-
+router.post("/:teamId/members", authMiddleware, addTeamMember);
 export default router;
