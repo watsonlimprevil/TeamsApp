@@ -14,10 +14,7 @@ export default function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
-        <Route
-          path="/register"
-          element={!user ? <Register /> : <Navigate to="/" />}
-        />
+        <Route path="/register" element={<Register />} />
         <Route path="/team/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
