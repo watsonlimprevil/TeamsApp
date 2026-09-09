@@ -8,25 +8,19 @@ datasource db {
 }
 
 model User {
-  id           Int              @id @default(autoincrement())
-  email        String           @unique
-  name         String?
-  createdAt    DateTime         @default(now())
-  password     String
-  refreshToken String?
-  role         String           @default("User")
-
-  // Tasks the user CREATED
-  ownedTasks   Task[]           @relation("TaskOwner")
-
-  // Tasks the user is ASSIGNED TO
-  assignedTasks Task[]          @relation("TaskAssigned")
-
-  teams        TeamMembership[]
-  UserTeam     UserTeam[]
-  projects     Project[]
+  id            Int              @id @default(autoincrement())
+  email         String           @unique
+  password      String
+  name          String?
+  createdAt     DateTime         @default(now())
+  refreshToken  String?
+  role          String           @default("User")
+  projects      Project[]
+  assignedTasks Task[]           @relation("TaskAssigned")
+  ownedTasks    Task[]           @relation("TaskOwner")
+  teams         TeamMembership[]
+  UserTeam      UserTeam[]
 }
-
 
 model Team {
   id        Int              @id @default(autoincrement())
@@ -42,8 +36,8 @@ model TeamMembership {
   id        Int      @id @default(autoincrement())
   userId    Int
   teamId    Int
-  role      String   @default("member")
   createdAt DateTime @default(now())
+  role      String   @default("member")
   team      Team     @relation(fields: [teamId], references: [id])
   user      User     @relation(fields: [userId], references: [id])
 }
@@ -52,46 +46,31 @@ model Project {
   id        Int      @id @default(autoincrement())
   name      String
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // REQUIRED foreign key to Team
   teamId    Int
-  team      Team     @relation(fields: [teamId], references: [id])
-
-  // REQUIRED foreign key to User (owner)
+  updatedAt DateTime @updatedAt
   ownerId   Int
   owner     User     @relation(fields: [ownerId], references: [id])
-
+  team      Team     @relation(fields: [teamId], references: [id])
   tasks     Task[]
 }
-
 
 model Task {
   id          Int      @id @default(autoincrement())
   title       String
-  description String?
   status      String   @default("pending")
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  teamId      Int
-  Team        Team     @relation(fields: [teamId], references: [id])
-
   projectId   Int
-  project     Project  @relation(fields: [projectId], references: [id])
-
-  // OWNER RELATION
-  ownerId     Int
-  owner       User     @relation("TaskOwner", fields: [ownerId], references: [id])
-
-  // ASSIGNED RELATION
   assignedTo  Int?
-  assigned    User?    @relation("TaskAssigned", fields: [assignedTo], references: [id])
-
   completed   Boolean? @default(false)
+  description String?
+  teamId      Int
+  updatedAt   DateTime @updatedAt
+  ownerId     Int
+  assigned    User?    @relation("TaskAssigned", fields: [assignedTo], references: [id])
+  owner       User     @relation("TaskOwner", fields: [ownerId], references: [id])
+  project     Project  @relation(fields: [projectId], references: [id])
+  Team        Team     @relation(fields: [teamId], references: [id])
 }
-
-
 
 model UserTeam {
   id     Int  @id @default(autoincrement())
