@@ -63,13 +63,15 @@ model Task {
   assignedTo  Int?
   completed   Boolean? @default(false)
   description String?
-  teamId      Int
+  teamId      Int?     // ← optional
   updatedAt   DateTime @updatedAt
   ownerId     Int
+
   assigned    User?    @relation("TaskAssigned", fields: [assignedTo], references: [id])
   owner       User     @relation("TaskOwner", fields: [ownerId], references: [id])
   project     Project  @relation(fields: [projectId], references: [id])
-  Team        Team     @relation(fields: [teamId], references: [id])
+
+  Team        Team?    @relation(fields: [teamId], references: [id]) // ← optional
 }
 
 model UserTeam {
