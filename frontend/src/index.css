@@ -141,3 +141,37 @@ code {
   text-align: center;
   color: #666;
 }
+.column {
+  background: #f8f9fa;
+  padding: 15px;
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.add-task-input {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.2s ease;
+}
+.add-task-input :focus {
+  border-color: #007bff;
+}
+.task {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+task:active {
+  transform: scale(1.03);
+}

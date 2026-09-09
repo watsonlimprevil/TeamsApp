@@ -1,15 +1,31 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import api from "../api/axios";
 
-export default function KanbanBoard({ projectId }) {
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    api.get(`/tasks/${projectId}`).then((res) => setTasks(res.data));
-  }, [projectId]);
+export default function KanbanBoard({ tasks, setTasks, projectId }) {
+  const [newTaskTitle, setNewTaskTitle] = useState({
+    pending: "",
+    in_progress: "",
+    done: "",
+  });
 
   const updateStatus = async (taskId, newStatus) => {
-    await api.patch(`/tasks/${taskId}/status`, { status: newStatus });
+    await api.put(`/tasks/${taskId}/status`, { status: newStatus });
+
+    const res = await api.get(`/tasks/project/${projectId}`);
+    setTasks(res.data);
+  };
+
+  const createTask = async (status) => {
+    const title = newTaskTitle[status];
+    if (!title.trim()) return;
+
+    await api.post("/tasks", {
+      title,
+      projectId: Number(projectId),
+      status,
+    });
+
+    setNewTaskTitle({ ...newTaskTitle, [status]: "" });
 
     const res = await api.get(`/tasks/project/${projectId}`);
     setTasks(res.data);
@@ -37,9 +53,6 @@ export default function KanbanBoard({ projectId }) {
               }}
             >
               <strong>{task.title}</strong>
-              {task.assigned && (
-                <div className="assigned">Assigned: {task.assigned.email}</div>
-              )}
             </div>
           ))}
 
@@ -53,6 +66,19 @@ export default function KanbanBoard({ projectId }) {
           >
             Drop here
           </div>
+
+          <input
+            className="add-task-input"
+            type="text"
+            placeholder="Add task..."
+            value={newTaskTitle[status]}
+            onChange={(e) =>
+              setNewTaskTitle({ ...newTaskTitle, [status]: e.target.value })
+            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter") createTask(status);
+            }}
+          />
         </div>
       ))}
     </div>

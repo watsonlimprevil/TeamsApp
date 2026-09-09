@@ -4,12 +4,12 @@ import api from "../api/axios";
 import KanbanBoard from "../components/kanbanBoard";
 
 export default function Project() {
-  const { id } = useParams();
+  const { id } = useParams(); // MUST CALL useParams()
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    api.get(`/project/${id}`).then((res) => setProject(res.data));
+    api.get(`/projects/${id}`).then((res) => setProject(res.data));
     api.get(`/tasks/project/${id}`).then((res) => setTasks(res.data));
   }, [id]);
 
@@ -18,11 +18,13 @@ export default function Project() {
       {project && (
         <>
           <h1>{project.name}</h1>
-          <p>Created : {new Date(project.createdAt).toLocaleDateString()}</p>
+          <p>Created: {new Date(project.createdAt).toLocaleDateString()}</p>
         </>
       )}
+
       <h2>Kanban Board</h2>
-      <KanbanBoard projectId={id} />
+
+      <KanbanBoard tasks={tasks} setTasks={setTasks} projectId={id} />
     </div>
   );
 }
