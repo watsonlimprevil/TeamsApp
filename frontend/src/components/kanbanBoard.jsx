@@ -11,11 +11,13 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
 
   const createTask = async () => {
     if (!newTask.trim()) return;
+
     await api.post("/tasks", {
       title: newTask,
       projectId: Number(projectId),
       status: "pending",
     });
+
     setNewTask("");
     refreshTasks();
   };
@@ -45,6 +47,7 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
 
   return (
     <div className="kanban">
+      {/* Add Task Section */}
       <div className="add-task-bar">
         <input
           type="text"
@@ -55,10 +58,13 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
         />
         <button onClick={createTask}>Add</button>
       </div>
+
+      {/* Columns */}
       <div className="columns">
         {Object.entries(columns).map(([status, items]) => (
           <div key={status} className="column">
-            <h3>{status.replace("-", "")}</h3>
+            <h3>{status.replace("_", " ")}</h3>
+
             {items.map((task) => (
               <div
                 key={task.id}
@@ -69,27 +75,32 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                 }}
               >
                 <strong>{task.title}</strong>
+
+                {/* Arrow Controls */}
                 <div className="task-controls">
                   <button
                     onClick={() => updateStatus(task.id, moveLeft(task.status))}
                   >
-                    ⬅️
+                    ←
                   </button>
+
                   <button
                     onClick={() =>
                       updateStatus(task.id, moveRight(task.status))
                     }
                   >
-                    ➡️
+                    →
                   </button>
                 </div>
               </div>
             ))}
+
+            {/* Dropzone */}
             <div
               className="dropzone"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
-                const taskId = e.dataTransfer.getData(taskId);
+                const taskId = e.dataTransfer.getData("taskId");
                 updateStatus(taskId, status);
               }}
             >
