@@ -5,6 +5,7 @@ import {
   getMyTeams,
   getTeamById,
   addTeamMember,
+  getTeamMembers,
 } from "../controllers/team.controller.js";
 
 const router = express.Router();
