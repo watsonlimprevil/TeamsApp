@@ -16,7 +16,7 @@ export const createTask = async (req, res) => {
 
     const membership = await prisma.teamMembership.findFirst({
       where: {
-        userId: res.user.userId,
+        userId: req.user.userId,
         teamId: project.teamId,
       },
     });
@@ -25,7 +25,7 @@ export const createTask = async (req, res) => {
       return res.status(403).json({ message: "Not a memeber of this team " });
 
     const task = await prisma.task.create({
-      date: {
+      data: {
         title,
         projectId: Number(projectId),
       },
