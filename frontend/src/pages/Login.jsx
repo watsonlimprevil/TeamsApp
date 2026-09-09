@@ -4,13 +4,13 @@ import { useNavigate } from "react-router-dom";
 
 import { AuthContext } from "../context/AuthContext";
 
-export default function Login() {
+export default function handleLogin() {
   const { setUser } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const nav = useNavigate();
 
-  const handleLogin = async () => {
+  const login = async () => {
     await api.post("/auth/login", { email, password });
     const me = await api.get("/auth/me");
     setUser(me.data);
@@ -26,7 +26,7 @@ export default function Login() {
         type="password"
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button onClick={handleLogin}>Login</button>
+      <button onClick={login}>Login</button>
 
       <span onClick={() => nav("/register")}>Dont have a account</span>
     </div>
