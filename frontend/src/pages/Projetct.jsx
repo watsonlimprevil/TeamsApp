@@ -4,7 +4,7 @@ import api from "../api/axios";
 import KanbanBoard from "../components/kanbanBoard";
 
 export default function Project() {
-  const { id } = useParams;
+  const { id } = useParams();
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
 
