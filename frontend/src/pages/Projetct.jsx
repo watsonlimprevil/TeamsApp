@@ -9,7 +9,7 @@ export default function Project() {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    api.get(`/projects/${id}`).then((res) => setProject(res.data));
+    api.get(`/project/${id}`).then((res) => setProject(res.data));
     api.get(`/tasks/${id}`).then((res) => setTasks(res.data));
   }, [id]);
 
