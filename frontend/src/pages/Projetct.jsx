@@ -10,7 +10,7 @@ export default function Project() {
 
   useEffect(() => {
     api.get(`/project/${id}`).then((res) => setProject(res.data));
-    api.get(`/tasks/${id}`).then((res) => setTasks(res.data));
+    api.get(`/tasks/project/${id}`).then((res) => setTasks(res.data));
   }, [id]);
 
   return (
