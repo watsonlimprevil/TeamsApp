@@ -51,3 +51,28 @@ export const getTeamProjects = async (req, res) => {
     return res.status(500).json({ message: "Error fetching projects" });
   }
 };
+
+export const getProjectById = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const project = await prisma.project.findUnique({
+      where: { id: Number(projectId) },
+    });
+
+    if (!project) return res.status(404).json({ message: "Project not found" });
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId: req.user.userId,
+        teamId: project.teamId,
+      },
+    });
+    if (!membership)
+      return res.status(403).json({ message: "Not a member of this team" });
+
+    return res.json(project);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Error fetching projects" });
+  }
+};
