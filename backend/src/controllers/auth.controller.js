@@ -42,6 +42,8 @@ export const loginUser = async (req, res) => {
       process.env.JWT_ACCESS_SECRET,
       { expiresIn: "15m" },
     );
+    console.log("LOGIN BODY:", req.body);
+    console.log("HEADERS:", req.headers);
 
     console.log("unable to log in");
 
