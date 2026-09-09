@@ -22,8 +22,8 @@ app.use(
 );
 
 console.log("environment", process.env.DATABASE_URL);
-console.log("JWT:", process.env.JWT_SECRET);
-console.log("DB:", process.env.DATABASE_URL);
+console.log("JWT:", process.env.JWT_ACCESS_SECRET);
+console.log("DB:", process.env.JWT_REFRESH_SECRET);
 
 app.use(express.json());
 app.use(cookieParser());
