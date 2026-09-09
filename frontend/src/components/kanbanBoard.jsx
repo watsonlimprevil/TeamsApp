@@ -2,33 +2,39 @@ import { useState } from "react";
 import api from "../api/axios";
 
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
-  const [newTaskTitle, setNewTaskTitle] = useState({
-    pending: "",
-    in_progress: "",
-    done: "",
-  });
+  const [newTask, setNewTask] = useState("");
 
-  const updateStatus = async (taskId, newStatus) => {
-    await api.put(`/tasks/${taskId}/status`, { status: newStatus });
-
+  const refreshTasks = async () => {
     const res = await api.get(`/tasks/project/${projectId}`);
     setTasks(res.data);
   };
 
-  const createTask = async (status) => {
-    const title = newTaskTitle[status];
-    if (!title.trim()) return;
-
+  const createTask = async () => {
+    if (!newTask.trim()) return;
     await api.post("/tasks", {
-      title,
+      title: newTask,
       projectId: Number(projectId),
-      status,
+      status: "pending",
     });
+    setNewTask("");
+    refreshTasks();
+  };
 
-    setNewTaskTitle({ ...newTaskTitle, [status]: "" });
+  const updateStatus = async (taskId, newStatus) => {
+    await api.put(`/tasks/${taskId}/status`, { status: newStatus });
+    refreshTasks();
+  };
 
-    const res = await api.get(`/tasks/project/${projectId}`);
-    setTasks(res.data);
+  const moveLeft = (status) => {
+    if (status === "in_progress") return "pending";
+    if (status === "done") return "in_progress";
+    return status;
+  };
+
+  const moveRight = (status) => {
+    if (status === "pending") return "in_progress";
+    if (status === "in_progress") return "done";
+    return status;
   };
 
   const columns = {
@@ -39,48 +45,59 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
 
   return (
     <div className="kanban">
-      {Object.entries(columns).map(([status, items]) => (
-        <div key={status} className="column">
-          <h3>{status.replace("_", " ")}</h3>
-
-          {items.map((task) => (
+      <div className="add-task-bar">
+        <input
+          type="text"
+          placeholder="Add new task..."
+          value={newTask}
+          onChange={(e) => setNewTask(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && createTask()}
+        />
+        <button onClick={createTask}>Add</button>
+      </div>
+      <div className="columns">
+        {Object.entries(columns).map(([status, items]) => (
+          <div key={status} className="column">
+            <h3>{status.replace("-", "")}</h3>
+            {items.map((task) => (
+              <div
+                key={task.id}
+                className="task"
+                draggable
+                onDragStart={(e) => {
+                  e.dataTransfer.setData("taskId", task.id);
+                }}
+              >
+                <strong>{task.title}</strong>
+                <div className="task-controls">
+                  <button
+                    onClick={() => updateStatus(task.id, moveLeft(task.status))}
+                  >
+                    ⬅️
+                  </button>
+                  <button
+                    onClick={() =>
+                      updateStatus(task.id, moveRight(task.status))
+                    }
+                  >
+                    ➡️
+                  </button>
+                </div>
+              </div>
+            ))}
             <div
-              key={task.id}
-              className="task"
-              draggable
-              onDragStart={(e) => {
-                e.dataTransfer.setData("taskId", task.id);
+              className="dropzone"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                const taskId = e.dataTransfer.getData(taskId);
+                updateStatus(taskId, status);
               }}
             >
-              <strong>{task.title}</strong>
+              Drop here
             </div>
-          ))}
-
-          <div
-            className="dropzone"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              const taskId = e.dataTransfer.getData("taskId");
-              updateStatus(taskId, status);
-            }}
-          >
-            Drop here
           </div>
-
-          <input
-            className="add-task-input"
-            type="text"
-            placeholder="Add task..."
-            value={newTaskTitle[status]}
-            onChange={(e) =>
-              setNewTaskTitle({ ...newTaskTitle, [status]: e.target.value })
-            }
-            onKeyDown={(e) => {
-              if (e.key === "Enter") createTask(status);
-            }}
-          />
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

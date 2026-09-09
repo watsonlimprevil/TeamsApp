@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../api/axios";
+import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 export default function Register() {
   const [name, setName] = useState("");
