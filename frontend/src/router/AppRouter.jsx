@@ -8,8 +8,6 @@ import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
 import Project from "../pages/Projetct";
 export default function AppRouter() {
-  const { user } = useContext(AuthContext);
-
   return (
     <BrowserRouter>
       <Routes>
