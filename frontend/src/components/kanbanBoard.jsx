@@ -11,7 +11,7 @@ export default function KanbanBoard({ projectId }) {
   const updateStatus = async (taskId, newStatus) => {
     await api.patch(`/tasks/${taskId}/status`, { status: newStatus });
 
-    const res = await api.get(`/tasks/${projectId}`);
+    const res = await api.get(`/tasks/project/${projectId}`);
     setTasks(res.data);
   };
 
