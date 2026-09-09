@@ -17,16 +17,11 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: ["http://localhost", "http://localhost:5173"],
+    origin: "http://localhost:5173",
     credentials: true,
   }),
 );
 
-console.log("environment", process.env.DATABASE_URL);
-console.log("JWT:", process.env.JWT_ACCESS_SECRET);
-console.log("DB:", process.env.JWT_REFRESH_SECRET);
-
-app.use(express.json());
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/teams", teamRoutes);
