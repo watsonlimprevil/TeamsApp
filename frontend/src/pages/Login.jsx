@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import api from "../api/axios";
+import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 
 import { AuthContext } from "../context/AuthContext";
