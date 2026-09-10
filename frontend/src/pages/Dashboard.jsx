@@ -4,58 +4,162 @@ import { Link } from "react-router-dom";
 
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
-  const [teamName, setTeamName] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [activity, setActivity] = useState([]);
+  const [teamName, setTeamName] = useState("");
+  const [projectModal, setProjectModal] = useState(false);
+  const [projectName, setProjectName] = useState("");
+  const [projectDescription, setProjectDescription] = useState("");
+  const [projectTeam, setProjectTeam] = useState("");
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
     api.get("/dashboard/stats").then((res) => setStats(res.data));
-
     api.get("/teams/my").then((res) => setTeams(res.data));
+    api.get("/projects/my").then((res) => setProjects(res.data));
+    api.get("/activity/my").then((res) => setActivity(res.data));
   }, []);
 
   const createTeam = async () => {
     if (!teamName.trim()) return;
-
     await api.post("/teams", { name: teamName });
     setTeamName("");
-
     const res = await api.get("/teams/my");
     setTeams(res.data);
   };
 
+  const createProject = async () => {
+    if (!projectName.trim()) return;
+
+    await api.post("/projects", {
+      name: projectName,
+      description: projectDescription,
+      teamId: Number(projectTeam),
+    });
+
+    setProjectModal(false);
+    setProjectName("");
+    setProjectDescription("");
+    setProjectTeam("");
+
+    const res = await api.get("/projects/my");
+    setProjects(res.data);
+  };
+
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="dashboard">
       <h1>Dashboard</h1>
+
+      {/* QUICK STATS */}
       {stats && (
-        <div style={{ marginBottom: "20px" }}>
+        <div className="card">
           <h2>Quick Stats</h2>
-          <div>Total Teams : {stats.team}</div>
-          <div>Total Projects : {stats.projects}</div>
-          <div>Total Tasks : {stats.tasks}</div>
-          <div>Completed Tasks : {stats.tasksCompleted}</div>
+          <div className="stats-grid">
+            <div className="stat-box">Teams: {stats.team}</div>
+            <div className="stat-box">Projects: {stats.projects}</div>
+            <div className="stat-box">Tasks: {stats.tasks}</div>
+            <div className="stat-box">Completed: {stats.tasksCompleted}</div>
+          </div>
         </div>
       )}
 
-      <div style={{ marginBottom: "20px" }}>
+      {/* CREATE TEAM */}
+      <div className="card">
         <h2>Create Team</h2>
-        <input
-          type="text"
-          placeholder="Team Name"
-          value={teamName}
-          onChange={(e) => setTeamName(e.target.value)}
-        />
-        <button onClick={createTeam}>Create Team</button>
+        <div className="form-row">
+          <input
+            type="text"
+            placeholder="Team Name"
+            value={teamName}
+            onChange={(e) => setTeamName(e.target.value)}
+          />
+          <button onClick={createTeam}>Create</button>
+        </div>
       </div>
 
-      <div>
-        <h2>Your Teams</h2>
-        {teams.length === 0 && <p>You have no teams yet</p>}
-        {teams.map((t) => (
-          <Link key={t.id} to={`/team/${t.id}`}>
-            <div>{t.name}</div>
-          </Link>
-        ))}
+      {/* CREATE PROJECT BUTTON */}
+      <div className="card">
+        <h2>Your Projects</h2>
+        <button className="accent-btn" onClick={() => setProjectModal(true)}>
+          + Create Project
+        </button>
+
+        {projects.length === 0 && <p>No projects yet.</p>}
+        <div className="list">
+          {projects.map((p) => (
+            <Link key={p.id} to={`/project/${p.id}`} className="list-item">
+              {p.name}
+            </Link>
+          ))}
+        </div>
       </div>
+
+      {/* TEAMS */}
+      <div className="card">
+        <h2>Your Teams</h2>
+        {teams.length === 0 && <p>No teams yet.</p>}
+        <div className="list">
+          {teams.map((t) => (
+            <Link key={t.id} to={`/team/${t.id}`} className="list-item">
+              {t.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* ACTIVITY FEED */}
+      <div className="card">
+        <h2>Recent Activity</h2>
+        {activity.length === 0 && <p>No recent activity.</p>}
+        <div className="activity-list">
+          {activity.map((a) => (
+            <div key={a.id} className="activity-item">
+              {a.message}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* CREATE PROJECT MODAL */}
+      {projectModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <h2>Create Project</h2>
+
+            <input
+              type="text"
+              placeholder="Project Name"
+              value={projectName}
+              onChange={(e) => setProjectName(e.target.value)}
+            />
+
+            <textarea
+              placeholder="Project Description"
+              value={projectDescription}
+              onChange={(e) => setProjectDescription(e.target.value)}
+            />
+
+            <select
+              value={projectTeam}
+              onChange={(e) => setProjectTeam(e.target.value)}
+            >
+              <option value="">Select Team</option>
+              {teams.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+
+            <div className="modal-actions">
+              <button className="accent-btn" onClick={createProject}>
+                Create
+              </button>
+              <button onClick={() => setProjectModal(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
