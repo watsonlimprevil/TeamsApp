@@ -1,5 +1,5 @@
 import { prisma } from "../prisma/client.js";
-
+import { logActivity } from "../utils/logActivity.js";
 export const createProject = async (req, res) => {
   try {
     const { name, teamId } = req.body;
@@ -22,6 +22,7 @@ export const createProject = async (req, res) => {
         ownerId: req.user.userId,
       },
     });
+    await logActivity(req.user.userId, `Created project: ${name}`);
     return res.status(201).json({ message: "Project created", project });
   } catch (error) {
     console.error(error);
@@ -85,7 +86,10 @@ export const updateProject = async (req, res) => {
       where: { id: Number(projectId) },
       data: { name, description },
     });
-
+    await logActivity(
+      req.user.userId,
+      `Rename project with id :${projectId} to ${name}`,
+    );
     return res.json(updated);
   } catch (error) {
     return res.status(500).json({ message: "error uppdating project" });
@@ -101,6 +105,7 @@ export const deleteProject = async (req, res) => {
     await prisma.project.delete({
       where: { id: Number(projectId) },
     });
+    await logActivity(req.user.userId, `Deleted project:${projectId}`);
     return res.json({ message: "Project deleted" });
   } catch (err) {
     return res.status(500).json({ message: "Error deleting project" });

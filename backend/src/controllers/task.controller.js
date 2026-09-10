@@ -1,5 +1,5 @@
 import { prisma } from "../prisma/client.js";
-
+import { logActivity } from "../utils/logActivity.js";
 export const createTask = async (req, res) => {
   try {
     const { title, projectId } = req.body;
@@ -30,6 +30,7 @@ export const createTask = async (req, res) => {
         projectId: Number(projectId),
       },
     });
+    await logActivity(req.user.userId, `Created task ${title}`);
 
     return res.status(201).json({ message: "Task created", task });
   } catch (err) {
@@ -96,6 +97,8 @@ export const updateTasksStatus = async (req, res) => {
       data: { status },
     });
 
+    await logActivity(req.user.userId, `updated tasks ${taskId} to ${status}`);
+
     return res.json({ message: "Task Updated", updated });
   } catch (err) {
     console.error(err);
@@ -111,6 +114,10 @@ export const updateTaskTitle = async (req, res) => {
       where: { id: Number(taskId) },
       data: { title },
     });
+    await logActivity(
+      req.user.userId,
+      `updated task with id ${taskId} to ${title}`,
+    );
     return res.json(updated);
   } catch (error) {
     return res.status(500).json({ message: "Error updating task" });
@@ -123,7 +130,7 @@ export const deleteTask = async (req, res) => {
     await prisma.task.delete({
       where: { id: Number(taskId) },
     });
-
+    await logActivity(req.user.userId, `Deleted task ${taskId}`);
     return res.json({ message: "Task delete" });
   } catch (error) {
     return res.status(500).json({ message: "Error deleting task" });
