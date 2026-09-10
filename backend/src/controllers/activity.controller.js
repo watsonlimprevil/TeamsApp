@@ -7,7 +7,7 @@ export const getMyActivity = async (req, res) => {
     const activity = await prisma.activity.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
-      take: 20,
+      take: 5,
     });
 
     return res.json(activity);
