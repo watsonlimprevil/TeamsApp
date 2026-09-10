@@ -81,3 +81,12 @@ model UserTeam {
   Team   Team @relation(fields: [teamId], references: [id])
   User   User @relation(fields: [userId], references: [id])
 }
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  message   String
+  userId    Int
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
