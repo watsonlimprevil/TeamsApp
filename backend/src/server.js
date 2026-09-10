@@ -7,6 +7,7 @@ import teamRoutes from "./routes/team.routes.js";
 import projectRoutes from "./routes/project.routes.js";
 import taskRoutes from "./routes/task.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
+import activityRoutes from "./routes/activity.routes.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
 
@@ -29,6 +30,7 @@ app.use("/teams", teamRoutes);
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/dashboard", dashboardRoutes);
+app.use("/activity", activityRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
