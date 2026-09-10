@@ -4,6 +4,8 @@ import {
   createProject,
   getTeamProjects,
   getProjectById,
+  updateProject,
+  deleteProject,
 } from "../controllers/project.controller.js";
 
 const router = express.Router();
