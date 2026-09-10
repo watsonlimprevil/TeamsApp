@@ -106,3 +106,34 @@ export const deleteProject = async (req, res) => {
     return res.status(500).json({ message: "Error deleting project" });
   }
 };
+
+export const getMyProjects = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+
+    const owned = await prisma.project.findMany({
+      where: { ownerId: userId },
+      orderBy: { createdAt: "desc" },
+    });
+    const memberships = await prisma.teamMembership.findMany({
+      where: { userId },
+      select: { teamId: true },
+    });
+
+    const teamIds = memberships.map((m) => m.teamId);
+
+    const teamProjects = await prisma.project.findUnique({
+      where: { teamId: { in: teamIds } },
+      orderBy: { createdAt: "desc" },
+    });
+
+    const allProjects = [...owned, ...teamProjects].filter(
+      (p, idx, arr) => arr.findIndex((x) => x.id === p.id) === idx,
+    );
+
+    return res.json(allProjects);
+  } catch (err) {
+    console.error("Error fetching user Projects", err);
+    return res.status(500).json({ message: "Error fetching Projects" });
+  }
+};
