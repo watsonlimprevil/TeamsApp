@@ -1,5 +1,5 @@
 import { prisma } from "../prisma/client.js";
-
+import { logActivity } from "../utils/logActivity.js";
 export const createTeam = async (req, res) => {
   try {
     const { name } = req.body;
@@ -15,6 +15,7 @@ export const createTeam = async (req, res) => {
         teamId: team.id,
       },
     });
+     await logActivity(req.user.userId , `Created team ${name}`)
     return res.status(201).json({ messgae: "Team created", team });
   } catch (err) {
     console.error(err);
@@ -93,7 +94,7 @@ export const addTeamMember = async (req, res) => {
         teamId,
       },
     });
-
+    
     return res.status(201).json({ message: "Member added" });
   } catch (error) {
     console.error(error);
