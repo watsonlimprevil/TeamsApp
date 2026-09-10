@@ -76,3 +76,33 @@ export const getProjectById = async (req, res) => {
     return res.status(500).json({ message: "Error fetching projects" });
   }
 };
+
+export const updateProject = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { name, description } = req.body;
+    const updated = await prisma.project.update({
+      where: { id: Number(projectId) },
+      data: { name, description },
+    });
+
+    return res.json(updated);
+  } catch (error) {
+    return res.status(500).json({ message: "error uppdating project" });
+  }
+};
+
+export const deleteProject = async (req, res) => {
+  try {
+    const { projectId } = req.params;
+    await prisma.task.deleteMany({
+      where: { projectId: Number(projectId) },
+    });
+    await prisma.project.delete({
+      where: { id: Number(projectId) },
+    });
+    return res.json({ message: "Project deleted" });
+  } catch (err) {
+    return res.status(500).json({ message: "Error deleting project" });
+  }
+};

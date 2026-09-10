@@ -11,4 +11,7 @@ const router = express.Router();
 router.post("/", authMiddleware, createProject);
 router.get("/team/:teamId", authMiddleware, getTeamProjects);
 router.get("/:projectId", authMiddleware, getProjectById);
+router.put("/:projectId", authMiddleware, updateProject);
+router.delete("/:projectId", authMiddleware, deleteProject);
+
 export default router;
