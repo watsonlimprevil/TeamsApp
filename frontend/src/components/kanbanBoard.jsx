@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../api/axios";
+import api from "../api/axios.js";
 
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
@@ -55,8 +55,12 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
   };
 
   const deleteTask = async (taskId) => {
-    await api.delete(`/tasks/${taskId}`);
-    refreshTasks();
+    console.log("Deleting task:", taskId);
+    const res = await api.delete(`/tasks/${taskId}`);
+    console.log("Delete response:", res.data);
+
+    await refreshTasks();
+    console.log("Tasks refreshed");
   };
 
   const columns = {
