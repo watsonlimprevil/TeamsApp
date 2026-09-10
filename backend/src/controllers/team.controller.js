@@ -133,9 +133,6 @@ export const deleteTeam = async (req, res) => {
     });
 
     // Delete activity logs
-    await prisma.activity.deleteMany({
-      where: { teamId },
-    });
 
     // Finally delete the team
     await prisma.team.delete({
