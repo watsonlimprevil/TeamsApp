@@ -108,17 +108,41 @@ export const addTeamMember = async (req, res) => {
     return res.status(500).json({ message: "error adding team member" });
   }
 };
-
 export const deleteTeam = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
 
+    // Delete related projects
+    await prisma.project.deleteMany({
+      where: { teamId },
+    });
+
+    // Delete related tasks
+    await prisma.task.deleteMany({
+      where: { teamId },
+    });
+
+    // Delete team memberships
+    await prisma.teamMembership.deleteMany({
+      where: { teamId },
+    });
+
+    // Delete user-team relations (if used)
+    await prisma.userTeam.deleteMany({
+      where: { teamId },
+    });
+
+    // Delete activity logs
+    await prisma.activity.deleteMany({
+      where: { teamId },
+    });
+
+    // Finally delete the team
     await prisma.team.delete({
       where: { id: teamId },
     });
 
-    await logActivity(req.user.userId, `Deleted team $${teamId}`);
-    return res.status(200).json({ message: "Team deleted succesfully" });
+    return res.status(200).json({ message: "Team deleted" });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: "Error deleting team" });
