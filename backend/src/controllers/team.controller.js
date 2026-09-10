@@ -33,7 +33,13 @@ export const getMyTeams = async (req, res) => {
       },
     });
 
-    return res.json(teams.map((t) => t.team));
+    return res.json(
+      teams.map((tm) => ({
+        id: tm.team.id,
+        name: tm.team.name,
+        role: tm.role,
+      })),
+    );
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: "Error fetching teams" });
