@@ -3,6 +3,8 @@ import api from "../api/axios";
 
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
+  const [editingTask, setEditingTask] = useState(null);
+  const [editingTitle, setEditingTitle] = useState("");
 
   const refreshTasks = async () => {
     const res = await api.get(`/tasks/project/${projectId}`);
@@ -37,6 +39,24 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
     if (status === "pending") return "in_progress";
     if (status === "in_progress") return "done";
     return status;
+  };
+
+  const startRename = (task) => {
+    setEditingTask(task.id);
+    setEditingTitle(task.title);
+  };
+
+  const saveRename = async () => {
+    if (!editingTitle.trim()) return;
+
+    await api.put(`/tasks/${editingTask}`, { title: editingTitle });
+    setEditingTask(null);
+    refreshTasks();
+  };
+
+  const deleteTask = async (taskId) => {
+    await api.delete(`/tasks/${taskId}`);
+    refreshTasks();
   };
 
   const columns = {
@@ -74,10 +94,24 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                   e.dataTransfer.setData("taskId", task.id);
                 }}
               >
-                <strong>{task.title}</strong>
+                {/* Title or Editing Input */}
+                {editingTask === task.id ? (
+                  <input
+                    value={editingTitle}
+                    onChange={(e) => setEditingTitle(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && saveRename()}
+                    onBlur={saveRename}
+                    autoFocus
+                  />
+                ) : (
+                  <strong>{task.title}</strong>
+                )}
 
-                {/* Arrow Controls */}
+                {/* Controls */}
                 <div className="task-controls">
+                  <button onClick={() => startRename(task)}>✎</button>
+                  <button onClick={() => deleteTask(task.id)}>🗑</button>
+
                   <button
                     onClick={() => updateStatus(task.id, moveLeft(task.status))}
                   >
