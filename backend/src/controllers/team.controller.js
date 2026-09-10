@@ -13,9 +13,10 @@ export const createTeam = async (req, res) => {
       data: {
         userId: req.user.userId,
         teamId: team.id,
+        role: "owner",
       },
     });
-     await logActivity(req.user.userId , `Created team ${name}`)
+    await logActivity(req.user.userId, `Created team ${name}`);
     return res.status(201).json({ messgae: "Team created", team });
   } catch (err) {
     console.error(err);
@@ -94,7 +95,7 @@ export const addTeamMember = async (req, res) => {
         teamId,
       },
     });
-    
+
     return res.status(201).json({ message: "Member added" });
   } catch (error) {
     console.error(error);
