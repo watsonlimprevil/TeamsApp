@@ -243,3 +243,22 @@ code {
 .dropzone:hover {
   background: var(--accent-bg);
 }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* <-- FIX */
+}
+
+.modal-content {
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  border: 1px solid var(--border);
+  z-index: 10000; /* <-- FIX */
+}
