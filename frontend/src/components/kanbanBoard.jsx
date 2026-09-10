@@ -1,11 +1,11 @@
 import { useState } from "react";
 import api from "../api/axios.js";
-
+import { useNavigate } from "react-router-dom";
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null);
   const [editingTitle, setEditingTitle] = useState("");
-
+  const nav = useNavigate();
   const refreshTasks = async () => {
     const res = await api.get(`/tasks/project/${projectId}`);
     setTasks(res.data);
@@ -72,6 +72,25 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
   return (
     <div className="kanban">
       {/* Add Task Section */}
+
+      <div className="back-btn">
+        <button
+          onClick={() => nav("/dashboard")}
+          style={{
+            padding: "8px 16px",
+            background: "#1e1e1e",
+            color: "#fff",
+            border: "1px solid #333",
+            borderRadius: "6px",
+            cursor: "pointer",
+            fontSize: "14px",
+            fontWeight: 500,
+            transition: "all 0.2s ease",
+          }}
+        >
+          Back
+        </button>
+      </div>
       <div className="add-task-bar">
         <input
           type="text"
