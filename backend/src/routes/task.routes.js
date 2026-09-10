@@ -4,6 +4,8 @@ import {
   createTask,
   getProjectTasks,
   updateTasksStatus,
+  updateTaskTitle,
+  deleteTask,
 } from "../controllers/task.controller.js";
 
 const router = express.Router();
@@ -11,5 +13,7 @@ const router = express.Router();
 router.post("/", authMiddleware, createTask);
 router.get("/project/:projectId", authMiddleware, getProjectTasks);
 router.put("/:taskId/status", authMiddleware, updateTasksStatus);
+router.delete("/:taskId", authMiddleware, deleteTask);
+router.put("/:taskId", authMiddleware, updateTaskTitle);
 
 export default router;
