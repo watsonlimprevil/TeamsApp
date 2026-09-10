@@ -22,6 +22,8 @@ export const createProject = async (req, res) => {
         ownerId: req.user.userId,
       },
     });
+    console.log("USER ID:", req.user.userId);
+
     await logActivity(req.user.userId, `Created project: ${name}`);
     return res.status(201).json({ message: "Project created", project });
   } catch (error) {
