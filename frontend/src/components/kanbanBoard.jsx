@@ -3,12 +3,19 @@ import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
 import SettingsPanel from "./SettingsPanel.jsx";
+import TaskNotesModal from "./TaskNotesModal.jsx"; // ← NEW IMPORT
+
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null);
   const [editingTitle, setEditingTitle] = useState("");
   const [showSettings, setShowSettings] = useState(false);
+
+  // NEW — modal state
+  const [selectedTask, setSelectedTask] = useState(null);
+
   const nav = useNavigate();
+
   const refreshTasks = async () => {
     const res = await api.get(`/tasks/project/${projectId}`);
     setTasks(res.data);
@@ -77,14 +84,15 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
       <div className="settings-btn">
         <button onClick={() => setShowSettings(true)}>Settings</button>
       </div>
+
       {showSettings && (
         <SettingsPanel
           projectId={projectId}
           onClose={() => setShowSettings(false)}
         />
       )}
-      {/* Add Task Section */}
 
+      {/* Back Button */}
       <div className="back-btn">
         <button
           onClick={() => nav("/dashboard")}
@@ -103,6 +111,8 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
           Back
         </button>
       </div>
+
+      {/* Add Task */}
       <div className="add-task-bar">
         <input
           type="text"
@@ -131,18 +141,33 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                   e.dataTransfer.setData("taskId", task.id);
                 }}
               >
-                {/* Title or Editing Input */}
-                {editingTask === task.id ? (
-                  <input
-                    value={editingTitle}
-                    onChange={(e) => setEditingTitle(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && saveRename()}
-                    onBlur={saveRename}
-                    autoFocus
-                  />
-                ) : (
-                  <strong>{task.title}</strong>
-                )}
+                {/* Title + Notes Icon */}
+                <div className="task-title-row">
+                  {editingTask === task.id ? (
+                    <input
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && saveRename()}
+                      onBlur={saveRename}
+                      autoFocus
+                    />
+                  ) : (
+                    <strong>{task.title}</strong>
+                  )}
+
+                  {/* Notes indicator */}
+                  {task.notes && task.notes.trim() !== "" && (
+                    <span className="task-has-notes">📝</span>
+                  )}
+                </div>
+
+                {/* Notes Button */}
+                <button
+                  className="task-notes-btn"
+                  onClick={() => setSelectedTask(task)}
+                >
+                  Notes
+                </button>
 
                 {/* Controls */}
                 <div className="task-controls">
@@ -180,6 +205,17 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
           </div>
         ))}
       </div>
+
+      {/* Notes Modal */}
+      {selectedTask && (
+        <TaskNotesModal
+          task={selectedTask}
+          teamId={selectedTask.teamId}
+          projectId={selectedTask.projectId}
+          refreshTasks={refreshTasks}
+          onClose={() => setSelectedTask(null)}
+        />
+      )}
     </div>
   );
 }
