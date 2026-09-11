@@ -8,6 +8,7 @@ import {
   getTeamMembers,
   deleteTeam,
 } from "../controllers/team.controller.js";
+import { updateTaskNotes } from "../controllers/task.controller.js";
 import { requireTeamAdmin } from "../middleware/requireTeamAdmin.js";
 import { requireTeamOwner } from "../middleware/teamRoles.js";
 import {
@@ -56,5 +57,10 @@ router.delete(
   authMiddleware,
   requireTeamAdmin,
   removeMember,
+);
+router.put(
+  "/:teamId/projects/:projectId/tasks/:taskId/notes",
+  authMiddleware,
+  updateTaskNotes,
 );
 export default router;
