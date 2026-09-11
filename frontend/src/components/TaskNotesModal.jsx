@@ -3,21 +3,20 @@ import api from "../api/axios";
 
 export default function TaskNotesModal({
   task,
-  teamId,
-  projectId,
   onClose,
   refreshTasks,
+  teamId,
 }) {
   const [notes, setNotes] = useState(task.notes || "");
 
   async function handleSave() {
     try {
       await api.put(
-        `/teams/${task.teamId}/projects/${task.projectId}/tasks/${task.id}/notes`,
+        `/teams/${teamId}/projects/${task.projectId}/tasks/${task.id}/notes`,
         { notes },
       );
 
-      await refreshTasks(); // refresh UI so icon appears
+      await refreshTasks(); // refresh UI so icon updates
       onClose();
     } catch (err) {
       console.error("Failed to save task notes", err);
@@ -27,7 +26,7 @@ export default function TaskNotesModal({
   return (
     <div className="task-notes-modal">
       <div className="modal-content">
-        <h3>{task.title}</h3>
+        <h3>Notes for: {task.title}</h3>
 
         <textarea
           value={notes}

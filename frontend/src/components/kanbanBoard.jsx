@@ -3,16 +3,15 @@ import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
 import SettingsPanel from "./SettingsPanel.jsx";
-import TaskNotesModal from "./TaskNotesModal.jsx"; // ← NEW IMPORT
+import TaskNotesModal from "./TaskNotesModal.jsx"; // ← NEW
 
-export default function KanbanBoard({ tasks, setTasks, projectId }) {
+export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null);
   const [editingTitle, setEditingTitle] = useState("");
   const [showSettings, setShowSettings] = useState(false);
 
-  // NEW — modal state
-  const [selectedTask, setSelectedTask] = useState(null);
+  const [selectedTask, setSelectedTask] = useState(null); // ← NEW
 
   const nav = useNavigate();
 
@@ -65,12 +64,8 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
   };
 
   const deleteTask = async (taskId) => {
-    console.log("Deleting task:", taskId);
     const res = await api.delete(`/tasks/${taskId}`);
-    console.log("Delete response:", res.data);
-
     await refreshTasks();
-    console.log("Tasks refreshed");
   };
 
   const columns = {
@@ -92,7 +87,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
         />
       )}
 
-      {/* Back Button */}
       <div className="back-btn">
         <button
           onClick={() => nav("/dashboard")}
@@ -112,7 +106,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
         </button>
       </div>
 
-      {/* Add Task */}
       <div className="add-task-bar">
         <input
           type="text"
@@ -126,7 +119,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
 
       <AnalyticsPanel tasks={tasks} />
 
-      {/* Columns */}
       <div className="columns">
         {Object.entries(columns).map(([status, items]) => (
           <div key={status} className="column">
@@ -141,7 +133,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                   e.dataTransfer.setData("taskId", task.id);
                 }}
               >
-                {/* Title + Notes Icon */}
                 <div className="task-title-row">
                   {editingTask === task.id ? (
                     <input
@@ -155,13 +146,11 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                     <strong>{task.title}</strong>
                   )}
 
-                  {/* Notes indicator */}
                   {task.notes && task.notes.trim() !== "" && (
                     <span className="task-has-notes">📝</span>
                   )}
                 </div>
 
-                {/* Notes Button */}
                 <button
                   className="task-notes-btn"
                   onClick={() => setSelectedTask(task)}
@@ -169,7 +158,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
                   Notes
                 </button>
 
-                {/* Controls */}
                 <div className="task-controls">
                   <button onClick={() => startRename(task)}>✎</button>
                   <button onClick={() => deleteTask(task.id)}>🗑</button>
@@ -191,7 +179,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
               </div>
             ))}
 
-            {/* Dropzone */}
             <div
               className="dropzone"
               onDragOver={(e) => e.preventDefault()}
@@ -206,13 +193,11 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
         ))}
       </div>
 
-      {/* Notes Modal */}
       {selectedTask && (
         <TaskNotesModal
           task={selectedTask}
-          teamId={selectedTask.teamId}
-          projectId={selectedTask.projectId}
           refreshTasks={refreshTasks}
+          teamId={teamId}
           onClose={() => setSelectedTask(null)}
         />
       )}

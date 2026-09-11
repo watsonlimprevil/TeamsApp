@@ -18,9 +18,12 @@ export default function Project() {
   // Delete modal
   const [showDelete, setShowDelete] = useState(false);
 
+  const [teamId, setTeamId] = useState(null);
+
   const refreshProject = async () => {
     const res = await api.get(`/projects/${id}`);
     setProject(res.data);
+    setTeamId(res.data.teamId); // ← ADD THIS
     setProjectName(res.data.name);
     setProjectDescription(res.data.description || "");
   };
@@ -72,7 +75,12 @@ export default function Project() {
 
       <h2>Kanban Board</h2>
 
-      <KanbanBoard tasks={tasks} setTasks={setTasks} projectId={id} />
+      <KanbanBoard
+        tasks={tasks}
+        setTasks={setTasks}
+        projectId={id}
+        teamId={teamId}
+      />
 
       {/* EDIT PROJECT MODAL */}
       {editing && (
