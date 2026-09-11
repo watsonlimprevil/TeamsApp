@@ -576,3 +576,64 @@ textarea {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
+
+.settings-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 100vh;
+  background: #1a1a1a;
+  border-right: 1px solid #333;
+  padding: 20px;
+  color: white;
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.settings-section {
+  margin-bottom: 25px;
+}
+
+.member-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.settings-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.settings-btn button {
+  background: #3a8dff;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.settings-btn button:hover {
+  transform: translateY(-3px);
+}
