@@ -12,9 +12,7 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="settings-header">
         <h1>Settings</h1>
-        <button onClick={() => navigate("/kanbanboard")}>
-          Back to Dashboard
-        </button>
+        <button onClick={() => navigate("/kanbanboard")}>Back</button>
       </div>
 
       {/* Layout */}
