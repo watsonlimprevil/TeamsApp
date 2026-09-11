@@ -387,7 +387,7 @@ code {
 
 .projects-list {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 12px;
   margin-top: 10px;
   align-items: flex-start; /* or center */
