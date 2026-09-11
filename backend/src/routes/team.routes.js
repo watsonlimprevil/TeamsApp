@@ -50,5 +50,10 @@ router.patch(
   transferOwnership,
 );
 
-router.delete("/:teamId", authMiddleware, requireTeamAdmin, deleteTeam);
+router.delete(
+  "/:teamId/members/:userId",
+  authMiddleware,
+  requireTeamAdmin,
+  deleteTeam,
+);
 export default router;
