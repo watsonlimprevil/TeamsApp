@@ -77,7 +77,7 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
   return (
     <div className="kanban">
       <div className="settings-btn">
-        <button onClick={() => setShowSettings(true)}>Settings</button>
+        <button onClick={() => nav("/settings")}>Settings</button>
       </div>
 
       {showSettings && (
