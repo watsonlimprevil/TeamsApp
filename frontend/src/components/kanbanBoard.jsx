@@ -1,6 +1,7 @@
 import { useState } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
+import AnalyticsPanel from "./AnalyticsPanel.jsx";
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null);
@@ -101,6 +102,8 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
         />
         <button onClick={createTask}>Add</button>
       </div>
+
+      <AnalyticsPanel tasks={tasks} />
 
       {/* Columns */}
       <div className="columns">

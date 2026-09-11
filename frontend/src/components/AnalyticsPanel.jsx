@@ -1,7 +1,7 @@
 export default function AnalyticsPanel({ tasks }) {
   const total = tasks.length;
   const pending = tasks.filter((t) => t.status === "pending").length;
-  const progress = tasks.filter((t) => t.status === "in-progress").length;
+  const progress = tasks.filter((t) => t.status === "in_progress").length;
   const done = tasks.filter((t) => t.status === "done").length;
 
   const completion = total > 0 ? Math.round((done / total) * 100) : 0;
