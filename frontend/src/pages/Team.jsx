@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { Link, useParams } from "react-router-dom";
+import TeamMemberRow from "../components/TeamMemberRow";
 
 export default function Team() {
   const { id } = useParams();
@@ -10,6 +11,10 @@ export default function Team() {
   const [members, setMembers] = useState([]);
   const [memberEmail, setMemberEmail] = useState("");
 
+  // You MUST know your role in this team
+  // You already fetch team details, so team.role is available
+  const teamRole = team?.role; // owner/admin/member
+
   useEffect(() => {
     api.get(`/teams/${id}`).then((res) => setTeam(res.data));
     api.get(`/projects/team/${id}`).then((res) => setProjects(res.data));
@@ -17,7 +22,13 @@ export default function Team() {
 
   useEffect(() => {
     api.get(`/teams/${id}/members`).then((res) => setMembers(res.data));
-  });
+  }, [id]);
+
+  const refreshMembers = async () => {
+    const res = await api.get(`/teams/${id}/members`);
+    setMembers(res.data);
+  };
+
   const createProject = async () => {
     if (!projectName.trim()) return;
 
@@ -37,14 +48,34 @@ export default function Team() {
     await api.post(`/teams/${id}/members`, { email: memberEmail });
 
     setMemberEmail("");
+    refreshMembers();
+  };
 
-    const res = await api.get(`/teams/${id}/members`);
-    setMembers(res.data);
+  // ⭐ ROLE MANAGEMENT FUNCTIONS
+  const promoteMember = async (userId) => {
+    await api.patch(`/teams/${id}/members/${userId}/promote`);
+    refreshMembers();
+  };
+
+  const demoteMember = async (userId) => {
+    await api.patch(`/teams/${id}/members/${userId}/demote`);
+    refreshMembers();
+  };
+
+  const transferOwnership = async (userId) => {
+    await api.patch(`/teams/${id}/transfer/${userId}`);
+    refreshMembers();
+  };
+
+  const removeMember = async (teamId) => {
+    await api.delete(`/teams/${teamId}`);
+    refreshMembers();
   };
 
   return (
     <div>
       <h2>Team members</h2>
+
       <input
         type="text"
         placeholder="User email"
@@ -52,17 +83,29 @@ export default function Team() {
         onChange={(e) => setMemberEmail(e.target.value)}
       />
       <button onClick={addMember}>Add Member</button>
-      <ul>
+
+      {/* ⭐ MODULAR MEMBER LIST */}
+      <div>
         {members.map((m) => (
-          <li key={m.user.id}>{m.user.name || m.user.email}</li>
+          <TeamMemberRow
+            key={m.id}
+            member={m}
+            teamRole={teamRole}
+            onPromote={promoteMember}
+            onDemote={demoteMember}
+            onTransfer={transferOwnership}
+            onRemove={removeMember}
+          />
         ))}
-      </ul>
+      </div>
+
       {team && (
         <div>
           <h1>{team.name}</h1>
           <p>Created: {new Date(team.createdAt).toLocaleDateString()}</p>
         </div>
       )}
+
       <h1>Projects</h1>
       <input
         type="text"
@@ -71,6 +114,7 @@ export default function Team() {
         onChange={(e) => setProjectName(e.target.value)}
       />
       <button onClick={createProject}>Create Project</button>
+
       {projects.map((p) => (
         <Link key={p.id} to={`/project/${p.id}`}>
           <div>{p.name}</div>
