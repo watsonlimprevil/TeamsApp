@@ -7,6 +7,7 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
 import Project from "../pages/Projetct";
+import SettingsPage from "../pages/SettingsPage";
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -16,6 +17,7 @@ export default function AppRouter() {
         <Route path="/team/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Routes>
     </BrowserRouter>
   );
