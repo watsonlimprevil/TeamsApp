@@ -114,11 +114,13 @@ export default function Team() {
       />
       <button onClick={createProject}>Create Project</button>
 
-      {projects.map((p) => (
-        <Link key={p.id} to={`/project/${p.id}`}>
-          <div>{p.name}</div>
-        </Link>
-      ))}
+      <div className="projects-list">
+        {projects.map((p) => (
+          <Link key={p.id} to={`/project/${p.id}`} className="project-item">
+            <div>{p.name}</div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
