@@ -9,18 +9,46 @@ import {
   deleteTeam,
 } from "../controllers/team.controller.js";
 import { requireTeamAdmin } from "../middleware/requireTeamAdmin.js";
+import { requireTeamOwner } from "../middleware/teamRoles.js";
+import {
+  promoteMember,
+  demoteMember,
+  transferOwnership,
+} from "../controllers/teamRole.controller.js";
 
 const router = express.Router();
 
 router.post("/", authMiddleware, createTeam);
 router.get("/my", authMiddleware, getMyTeams);
 router.get("/:teamId", authMiddleware, getTeamById);
-router.get("/:teamId/members", authMiddleware, getTeamMembers);
 router.post(
   "/:teamId/members",
   authMiddleware,
   requireTeamAdmin,
   addTeamMember,
 );
+router.get("/:teamId/members", authMiddleware, getTeamMembers);
+
+router.patch(
+  "/:teamId/members/:userId/promote",
+  authMiddleware,
+  requireTeamOwner,
+  promoteMember,
+);
+
+router.patch(
+  "/:teamId/members/:userId/demote",
+  authMiddleware,
+  requireTeamOwner,
+  demoteMember,
+);
+
+router.patch(
+  "/:teamId/transfer/:userId",
+  authMiddleware,
+  requireTeamOwner,
+  transferOwnership,
+);
+
 router.delete("/:teamId", authMiddleware, requireTeamAdmin, deleteTeam);
 export default router;
