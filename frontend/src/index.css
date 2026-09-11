@@ -457,3 +457,44 @@ code {
   background: #27ae60;
   transform: translateY(-2px);
 }
+
+.analytics-panel {
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+}
+
+.analytics-panel h2 {
+  margin: 0 0 12px 0;
+  color: #fff;
+}
+
+.analytics-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.analytic-card {
+  background: #2a2a2a;
+  padding: 16px;
+  border-radius: 10px;
+  width: 150px;
+  text-align: center;
+  border: 1px solid #444;
+}
+
+.analytic-card h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.analytic-card p {
+  margin: 8px 0 0 0;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+}
