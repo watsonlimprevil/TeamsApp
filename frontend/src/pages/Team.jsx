@@ -66,9 +66,8 @@ export default function Team() {
     await api.patch(`/teams/${id}/transfer/${userId}`);
     refreshMembers();
   };
-
-  const removeMember = async (teamId) => {
-    await api.delete(`/teams/${teamId}`);
+  const removeMember = async (userId) => {
+    await api.delete(`/teams/${id}/members/${userId}`);
     refreshMembers();
   };
 
