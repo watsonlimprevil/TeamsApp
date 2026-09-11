@@ -49,12 +49,30 @@ export const getMyTeams = async (req, res) => {
 export const getTeamById = async (req, res) => {
   try {
     const { teamId } = req.params;
+
     const team = await prisma.team.findUnique({
       where: { id: Number(teamId) },
+      include: {
+        members: {
+          where: { userId: req.user.userId },
+          select: { role: true },
+        },
+      },
     });
 
-    if (!team) return res.status(404).json({ message: "team  not found" });
-    return res.json(team);
+    if (!team) {
+      return res.status(404).json({ message: "team not found" });
+    }
+
+    // Extract the logged-in user's role in this team
+    const userRole = team.members[0]?.role || "member";
+
+    return res.json({
+      id: team.id,
+      name: team.name,
+      createdAt: team.createdAt,
+      role: userRole, // ⭐ THIS FIXES YOUR FRONTEND
+    });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "error fetching team" });
