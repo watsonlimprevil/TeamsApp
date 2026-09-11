@@ -3,7 +3,7 @@ import { prisma } from "../prisma/client.js";
 export const promoteMember = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
-    const userId = Number(req.parasm.userId);
+    const userId = Number(req.params.userId);
     await prisma.teamMembership.updateMany({
       where: { teamId, userId },
       data: { role: "admin" },
