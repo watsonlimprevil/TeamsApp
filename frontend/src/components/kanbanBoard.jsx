@@ -2,10 +2,12 @@ import { useState } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
+import SettingsPanel from "./SettingsPanel.jsx";
 export default function KanbanBoard({ tasks, setTasks, projectId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null);
   const [editingTitle, setEditingTitle] = useState("");
+  const [showSettings, setShowSettings] = useState(false);
   const nav = useNavigate();
   const refreshTasks = async () => {
     const res = await api.get(`/tasks/project/${projectId}`);
@@ -72,6 +74,15 @@ export default function KanbanBoard({ tasks, setTasks, projectId }) {
 
   return (
     <div className="kanban">
+      <div className="settings-btn">
+        <button onClick={() => setShowSettings(true)}>Settings</button>
+      </div>
+      {showSettings && (
+        <SettingsPanel
+          projectId={projectId}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
       {/* Add Task Section */}
 
       <div className="back-btn">
