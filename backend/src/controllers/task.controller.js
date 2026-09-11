@@ -136,3 +136,19 @@ export const deleteTask = async (req, res) => {
     return res.status(500).json({ message: "Error deleting task" });
   }
 };
+
+export const updateTaskNotes = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const { notes } = req.body;
+    const updated = await prisma.task.update({
+      where: { id: Number(taskId) },
+      data: { notes },
+    });
+
+    res.json(updated);
+  } catch (err) {
+    console.error("Failed to update tasks notes", err);
+    res.status(500).json({ message: "Faile to update task notes" });
+  }
+};

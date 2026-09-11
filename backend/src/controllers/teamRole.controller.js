@@ -53,3 +53,19 @@ export const transferOwnership = async (req, res) => {
     return res.status(500).json({ message: "Error transfering ownership" });
   }
 };
+
+export const removeMember = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const userId = Number(req.params.userId);
+
+    await prisma.teamMembership.deleteMany({
+      where: { teamId, userId },
+    });
+
+    return res.json({ message: "Member removed from team" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Error removing team member" });
+  }
+};

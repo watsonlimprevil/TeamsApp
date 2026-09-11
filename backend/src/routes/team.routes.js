@@ -14,6 +14,7 @@ import {
   promoteMember,
   demoteMember,
   transferOwnership,
+  removeMember,
 } from "../controllers/teamRole.controller.js";
 
 const router = express.Router();
@@ -50,5 +51,10 @@ router.patch(
   transferOwnership,
 );
 
-router.delete("/:teamId", authMiddleware, requireTeamAdmin, deleteTeam);
+router.delete(
+  "/:teamId/members/:userId",
+  authMiddleware,
+  requireTeamAdmin,
+  removeMember,
+);
 export default router;

@@ -76,7 +76,7 @@ model Task {
   teamId      Int?     // optional
   updatedAt   DateTime @updatedAt
   ownerId     Int?     // optional
-
+  notes     String?   // ← NEW
   assigned    User?    @relation("TaskAssigned", fields: [assignedTo], references: [id])
   owner       User?    @relation("TaskOwner", fields: [ownerId], references: [id])
   project     Project  @relation(fields: [projectId], references: [id])
