@@ -106,13 +106,19 @@ export default function Team() {
       )}
 
       <h1>Projects</h1>
-      <input
-        type="text"
-        placeholder="project name"
-        value={projectName}
-        onChange={(e) => setProjectName(e.target.value)}
-      />
-      <button onClick={createProject}>Create Project</button>
+      <div className="project-form">
+        <input
+          type="text"
+          placeholder="project name"
+          value={projectName}
+          onChange={(e) => setProjectName(e.target.value)}
+          className="project-input"
+        />
+
+        <button onClick={createProject} className="project-btn">
+          Create Project
+        </button>
+      </div>
 
       <div className="projects-list">
         {projects.map((p) => (
