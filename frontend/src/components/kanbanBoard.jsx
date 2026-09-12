@@ -2,7 +2,7 @@ import { useState } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
-import SettingsPanel from "./SettingsPanel.jsx";
+import SettingsPage from "../pages/SettingsPage.jsx";
 import TaskNotesModal from "./TaskNotesModal.jsx"; // ← NEW
 
 export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
@@ -80,12 +80,7 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
         <button onClick={() => nav("/settings")}>Settings</button>
       </div>
 
-      {showSettings && (
-        <SettingsPanel
-          projectId={projectId}
-          onClose={() => setShowSettings(false)}
-        />
-      )}
+      {showSettings && <SettingsPage />}
 
       <div className="back-btn">
         <button
