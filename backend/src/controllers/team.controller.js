@@ -163,3 +163,45 @@ export const deleteTeam = async (req, res) => {
     return res.status(500).json({ message: "Error deleting team" });
   }
 };
+
+export const removeTeamMember = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const memberId = Number(req.params.memberId);
+
+    const membership = await prisma.teamMembership.findUnique({
+      where: { id: memberId },
+    });
+
+    if (!membership || membership.teamId !== teamId) {
+      return res.status(404).json({ message: "Member not found" });
+    }
+    await prisma.teamMembership.delete({
+      where: { id: memberId },
+    });
+
+    return res.json({ message: "Member removed" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error removing team member" });
+  }
+};
+
+export const updateTeam = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const { name } = req.body;
+
+    if (!name) return res.status(400).json({ message: "Team name required" });
+
+    const updated = await prisma.team.update({
+      where: { id: teamId },
+      data: { name },
+    });
+
+    return res.json(updated);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: " error updating team" });
+  }
+};
