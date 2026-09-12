@@ -6,8 +6,8 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
-import Project from "../pages/Projetct";
-import SettingsPage from "../pages/SettingsPage";
+import Project from "../settings/Projetct";
+import SettingsPage from "../settings/SettingsPage";
 export default function AppRouter() {
   return (
     <BrowserRouter>

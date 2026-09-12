@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/axios.js";
-import KanbanBoard from "../components/kanbanBoard";
+import KanbanBoard from "../components/kanbanBoard.jsx";
 
 export default function Project() {
   const { id } = useParams();
