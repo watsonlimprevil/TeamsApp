@@ -48,34 +48,44 @@ export const getMyTeams = async (req, res) => {
 
 export const getTeamById = async (req, res) => {
   try {
-    const { teamId } = req.params;
+    const teamId = Number(req.params.teamId);
 
     const team = await prisma.team.findUnique({
-      where: { id: Number(teamId) },
+      where: { id: teamId },
       include: {
         members: {
-          where: { userId: req.user.userId },
-          select: { role: true },
+          include: {
+            user: {
+              select: { id: true, name: true, email: true, avatarUrl: true },
+            },
+          },
         },
+        projects: true,
+        Task: true,
       },
     });
 
     if (!team) {
-      return res.status(404).json({ message: "team not found" });
+      return res.status(404).json({ message: "Team not found" });
     }
 
-    // Extract the logged-in user's role in this team
-    const userRole = team.members[0]?.role || "member";
+    const userMembership = team.members.find(
+      (m) => m.userId === req.user.userId,
+    );
 
     return res.json({
       id: team.id,
       name: team.name,
       createdAt: team.createdAt,
-      role: userRole, // ⭐ THIS FIXES YOUR FRONTEND
+      role: userMembership?.role || "member",
+      memberCount: team.members.length,
+      projectCount: team.projects.length,
+      taskCount: team.Task.length,
+      owner: team.members.find((m) => m.role === "owner")?.user || null,
     });
   } catch (error) {
     console.error(error);
-    return res.status(500).json({ message: "error fetching team" });
+    return res.status(500).json({ message: "Error fetching team" });
   }
 };
 
@@ -203,5 +213,42 @@ export const updateTeam = async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: " error updating team" });
+  }
+};
+
+export const transferTeamOwner = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const { newOwnerUserId } = req.body;
+    const currentUserId = req.user.userId;
+    const currentOwner = await prisma.teamMembership.first({
+      where: { teamId, userId: currentUserId, role: "owner" },
+    });
+    if (!currentOwner) {
+      return res
+        .status(403)
+        .json({ message: "Only owner can transfer new ownership" });
+    }
+
+    const newOwner = await prisma.teamMembership.findFirst({
+      where: { teamId, userId: newOwnerUserId },
+    });
+
+    if (!newOwner) {
+      return res.status(404).json({ message: "Nw Owener required" });
+    }
+
+    await prisma.teamMembership.update({
+      where: { id: currentOwner.id },
+      data: { role: "owner" },
+    });
+    await prisma.teamMembership.update({
+      where: { id: newOwner.id },
+      data: { role: "owner" },
+    });
+    return res.json({ message: "Ownership transferred" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error transferring ownership" });
   }
 };
