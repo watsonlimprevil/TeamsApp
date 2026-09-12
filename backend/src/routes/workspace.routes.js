@@ -1,0 +1,34 @@
+import express from "express";
+import { authMiddleware } from "../middleware/auth.js";
+import { requireTeamOwner } from "../middleware/teamRoles.js";
+import {
+  getWorkspaceOverview,
+  updateWorkspaceSettings,
+  getWorkspaceMembers,
+  getWorkspaceProjects,
+  leaveWorkspace,
+  transferWorkspaceOwnership,
+  deleteWorkspace,
+} from "../controllers/workspace.controller.js";
+
+const router = express.Router();
+
+router.get("/:teamId/overview", authMiddleware, getWorkspaceOverview);
+
+router.put("/:teamId/settings", authMiddleware, updateWorkspaceSettings);
+
+router.get("/:teamId/members", authMiddleware, getWorkspaceMembers);
+
+router.get("/:teamId/projects", authMiddleware, getWorkspaceProjects);
+router.delete("/:teamId/leave", authMiddleware, leaveWorkspace);
+
+router.patch(
+  "/:teamId/transfer/:userId",
+  authMiddleware,
+  requireTeamOwner,
+  transferWorkspaceOwnership,
+);
+
+router.delete(":/teamId", authMiddleware, requireTeamOwner, deleteWorkspace);
+
+export default router;
