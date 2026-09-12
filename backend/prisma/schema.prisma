@@ -19,6 +19,7 @@ model User {
   email         String           @unique
   password      String
   name          String?
+  avatarUrl     String?          // <-- Add this
   createdAt     DateTime         @default(now())
   refreshToken  String?
   role          String           @default("User")
@@ -29,6 +30,7 @@ model User {
   UserTeam      UserTeam[]
   activity      Activity[]
 }
+
 
 model Team {
   id        Int              @id @default(autoincrement())
