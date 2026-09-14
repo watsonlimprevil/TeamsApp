@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import AIAssistantSettings from "./AIAssistantSettings";
+import WorkspaceSettings from "./WorskspaceSettings";
+import ProfileSettings from "./ProfileSettings";
+import ProjectSettings from "./ProjectSettings";
+import TaskSettings from "./TaskSettings";
+import DangerZoneSettings from "./DangerZoneSettings";
 
-export default function SettingsPage() {
+export default function SettingsPage({ workspaceId }) {
   const navigate = useNavigate();
-
-  // Which section is active
   const [section, setSection] = useState("profile");
 
   return (
@@ -49,24 +53,10 @@ export default function SettingsPage() {
             </li>
 
             <li
-              className={section === "notes" ? "active" : ""}
-              onClick={() => setSection("notes")}
-            >
-              Notes
-            </li>
-
-            <li
               className={section === "appearance" ? "active" : ""}
               onClick={() => setSection("appearance")}
             >
               Appearance
-            </li>
-
-            <li
-              className={section === "integrations" ? "active" : ""}
-              onClick={() => setSection("integrations")}
-            >
-              Integrations
             </li>
 
             <li
@@ -87,15 +77,19 @@ export default function SettingsPage() {
 
         {/* Content Panel */}
         <main className="settings-content">
-          {section === "profile" && <h2>Profile Settings</h2>}
-          {section === "workspace" && <h2>Workspace Settings</h2>}
-          {section === "projects" && <h2>Manage Projects</h2>}
-          {section === "tasks" && <h2>Manage Tasks</h2>}
-          {section === "notes" && <h2>Notes & Documentation</h2>}
-          {section === "appearance" && <h2>Appearance Settings</h2>}
-          {section === "integrations" && <h2>Integrations</h2>}
-          {section === "ai" && <h2>AI Assistant</h2>}
-          {section === "danger" && <h2>Danger Zone</h2>}
+          {section === "profile" && <ProfileSettings />}
+          {section === "workspace" && (
+            <WorkspaceSettings workspaceId={workspaceId} />
+          )}
+          {section === "projects" && (
+            <ProjectSettings workspaceId={workspaceId} />
+          )}
+          {section === "tasks" && <TaskSettings workspaceId={workspaceId} />}
+          {section === "appearance" && <AppearenceSettings />}
+          {section === "ai" && <AIAssistantSettings />}
+          {section === "danger" && (
+            <DangerZoneSettings workspaceId={workspaceId} />
+          )}
         </main>
       </div>
     </div>

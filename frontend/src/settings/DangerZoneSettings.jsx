@@ -51,7 +51,7 @@ export default function DangerZoneSettings({ workspaceId }) {
             disabled={loading}
             onClick={() =>
               handleDangerAction("reset the workspace", async () => {
-                await api.delete(`/api/workspace/${workspaceId}/reset`);
+                await api.delete(`/workspace/${workspaceId}/reset`);
               })
             }
           >
@@ -66,7 +66,7 @@ export default function DangerZoneSettings({ workspaceId }) {
             disabled={loading}
             onClick={() =>
               handleDangerAction("delete all projects", async () => {
-                await api.delete(`/api/projects/all/${workspaceId}`);
+                await api.delete(`/workspace/projects/all/${workspaceId}`);
               })
             }
           >
@@ -80,7 +80,7 @@ export default function DangerZoneSettings({ workspaceId }) {
               disabled={loading}
               onClick={() =>
                 handleDangerAction("delete all tasks", async (req, res) => {
-                  await api.delete(`/api/tasks/all/${workspaceId}`);
+                  await api.delete(`/workspace/tasks/all/${workspaceId}`);
                 })
               }
             >
