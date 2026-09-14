@@ -9,6 +9,9 @@ import {
   leaveWorkspace,
   transferWorkspaceOwnership,
   deleteWorkspace,
+  deleteAllTasks,
+  resetWorkspace,
+  deleteAllProjects,
 } from "../controllers/workspace.controller.js";
 
 const router = express.Router();
@@ -28,6 +31,10 @@ router.patch(
   requireTeamOwner,
   transferWorkspaceOwnership,
 );
+
+router.delete("/:workspaceId/reset", authMiddleware, resetWorkspace);
+router.delete("/projects/all/:workspaceId", authMiddleware, deleteAllProjects);
+router.delete("/tasks/all/:workspaceId", authMiddleware, deleteAllTasks);
 
 router.delete(":/teamId", authMiddleware, requireTeamOwner, deleteWorkspace);
 
