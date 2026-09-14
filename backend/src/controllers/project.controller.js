@@ -149,3 +149,30 @@ export const getMyProjects = async (req, res) => {
     return res.status(500).json({ message: "Error fetching Projects" });
   }
 };
+
+export const getProjectSettings = async (req, res) => {
+  try {
+    const { workspaceId } = req.params;
+    let settings = await prisma.projectSettings.findUnique({
+      where: { workspaceId: Number(workspaceId) },
+    });
+
+    if (!settings) {
+      settings = await prisma.projectSettings.create({
+        data: {
+          workspaceId: Number(workspaceId),
+          templates: [],
+          permissions: {
+            create: "everyone",
+            delete: "owner",
+            edit: "admins",
+          },
+        },
+      });
+    }
+    res.json(settings);
+  } catch (err) {
+    console.error("Failed to load projects settings", err);
+    res.status(500).json({ error: "Faile to load project settings" });
+  }
+};
