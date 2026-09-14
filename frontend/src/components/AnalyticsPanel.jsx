@@ -1,6 +1,5 @@
 export default function AnalyticsPanel({ tasks }) {
   const total = tasks.length;
-  const pending = tasks.filter((t) => t.status === "pending").length;
   const progress = tasks.filter((t) => t.status === "in_progress").length;
   const done = tasks.filter((t) => t.status === "done").length;
 
