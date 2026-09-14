@@ -225,3 +225,38 @@ export const deleteWorkspace = async (req, res) => {
     return res.status(500).json({ message: "Error deleting workspace" });
   }
 };
+
+export const resetWorkspace = async (req, res) => {
+  try {
+    const workspaceId = Number(req.params.workspaceId);
+    await prisma.task.deleteMany({
+      where: { teamId: workspaceId },
+    });
+
+    await prisma.project.deleteMany({
+      where: { teamId: workspaceId },
+    });
+
+    return res.json({ message: "Workspace reset succesful" });
+  } catch (err) {
+    console.error("Failed to reset workspacce", err);
+    return res.status(500).json({ message: "Failed to reset workspace" });
+  }
+};
+
+export const deleteAllProjects = async (req, res) => {
+  try {
+    const workspaceId = Number(req.params.workspaceId);
+    await prisma.task.deleteMany({
+      where: { teamId: workspaceId },
+    });
+    await prisma.project.deleteMany({
+      where: { teamId: workspaceId },
+    });
+
+    return res.json({ message: "All Projects deleted" });
+  } catch (err) {
+    console.error("Failed to delete all projects", err);
+    return res.status(500).json({ message: "Failed to delete all projects" });
+  }
+};
