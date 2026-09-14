@@ -1,36 +1,76 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import api from "../../api/axios"; // adjust path if needed
 
-export default function ProjectSettings() {
-  // Default project settings
+export default function ProjectSettings({ workspaceId }) {
   const [defaultView, setDefaultView] = useState("kanban");
   const [defaultColor, setDefaultColor] = useState("#4f46e5");
   const [autoArchive, setAutoArchive] = useState(false);
 
-  // Project templates
-  const [templates, setTemplates] = useState([
-    {
-      id: 1,
-      name: "Basic Template",
-      statuses: ["Todo", "In Progress", "Done"],
-      labels: ["Low", "Medium", "High"],
-    },
-  ]);
-
+  const [templates, setTemplates] = useState([]);
   const [newTemplateName, setNewTemplateName] = useState("");
 
-  // Permissions
   const [permissions, setPermissions] = useState({
     create: "everyone",
     delete: "owner",
     edit: "admins",
   });
 
-  // Sorting & filtering
   const [sortBy, setSortBy] = useState("created");
   const [showArchived, setShowArchived] = useState(false);
 
-  // Danger zone
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
+
+  // Load project settings from backend
+  useEffect(() => {
+    async function loadSettings() {
+      try {
+        const res = await api.get(`/api/projects/settings/${workspaceId}`);
+        const data = res.data;
+
+        setDefaultView(data.defaultView);
+        setDefaultColor(data.defaultColor);
+        setAutoArchive(data.autoArchive);
+
+        setTemplates(data.templates || []);
+
+        setPermissions(data.permissions);
+        setSortBy(data.sortBy);
+        setShowArchived(data.showArchived);
+      } catch (err) {
+        console.error("Failed to load project settings:", err);
+        alert("Failed to load project settings.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadSettings();
+  }, [workspaceId]);
+
+  // Save settings to backend
+  async function handleSave() {
+    setSaving(true);
+    try {
+      await api.put(`/api/projects/settings/${workspaceId}`, {
+        defaultView,
+        defaultColor,
+        autoArchive,
+        templates,
+        permissions,
+        sortBy,
+        showArchived,
+      });
+
+      alert("Project settings saved successfully.");
+    } catch (err) {
+      console.error("Failed to save project settings:", err);
+      alert("Failed to save project settings.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   // Add new template
   function handleAddTemplate() {
@@ -47,7 +87,7 @@ export default function ProjectSettings() {
     setNewTemplateName("");
   }
 
-  // Delete archived projects (placeholder)
+  // Delete archived projects (real backend call)
   async function handleDeleteArchived() {
     const confirmDelete = window.confirm(
       "Delete all archived projects? This cannot be undone.",
@@ -56,12 +96,17 @@ export default function ProjectSettings() {
 
     setResetting(true);
     try {
-      // TODO: backend call
-      console.log("Archived projects deleted");
+      await api.delete(`/api/projects/archived/${workspaceId}`);
+      alert("All archived projects deleted.");
+    } catch (err) {
+      console.error("Failed to delete archived projects:", err);
+      alert("Failed to delete archived projects.");
     } finally {
       setResetting(false);
     }
   }
+
+  if (loading) return <p>Loading project settings...</p>;
 
   return (
     <div className="settings-panel">
@@ -202,6 +247,10 @@ export default function ProjectSettings() {
           disabled={resetting}
         >
           {resetting ? "Deleting..." : "Delete All Archived Projects"}
+        </button>
+
+        <button onClick={handleSave} disabled={saving}>
+          {saving ? "Saving..." : "Save All Settings"}
         </button>
       </section>
     </div>
