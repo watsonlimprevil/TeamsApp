@@ -260,3 +260,17 @@ export const deleteAllProjects = async (req, res) => {
     return res.status(500).json({ message: "Failed to delete all projects" });
   }
 };
+
+export const deleteAllTasks = async (req, res) => {
+  try {
+    const workspaceId = Number(req.params.workspaceId);
+
+    await prisma.task.deleteMany({
+      where: { teamId: workspaceId },
+    });
+    return res.json({ message: "All tasks deleted" });
+  } catch (err) {
+    console.error("Failed to delete all tasks", err);
+    return res.status(500).json({ message: "Failed to delete all tasks" });
+  }
+};
