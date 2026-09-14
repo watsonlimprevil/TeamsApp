@@ -176,3 +176,17 @@ export const getProjectSettings = async (req, res) => {
     res.status(500).json({ error: "Faile to load project settings" });
   }
 };
+
+export const updateProjectSettings = async (req, res) => {
+  try {
+    const { workspaceId } = req.params;
+    const updated = await prisma.projectSettings.update({
+      where: { workspaceId: Number(workspaceId) },
+      data: req.body,
+    });
+    res.json(updated);
+  } catch (err) {
+    console.error("Failed to update project settings", err);
+    res.status(500).json({ error: "Failed to update project settings" });
+  }
+};
