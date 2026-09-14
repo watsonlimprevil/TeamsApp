@@ -30,7 +30,7 @@ export default function TaskSettings({ workspaceId }) {
   useEffect(() => {
     async function loadSettings() {
       try {
-        const res = await api.get(`/api/tasks/settings/${workspaceId}`);
+        const res = await api.get(`/tasks/settings/${workspaceId}`);
         const data = res.data;
 
         setDefaultView(data.defaultView);
@@ -57,7 +57,7 @@ export default function TaskSettings({ workspaceId }) {
   async function handleSave() {
     setSaving(true);
     try {
-      await api.put(`/api/tasks/settings/${workspaceId}`, {
+      await api.put(`/tasks/settings/${workspaceId}`, {
         defaultView,
         sortBy,
         priorityColors,
@@ -96,7 +96,7 @@ export default function TaskSettings({ workspaceId }) {
     setDeletingCompleted(true);
 
     try {
-      await api.delete(`/api/tasks/completed/${workspaceId}`);
+      await api.delete(`/tasks/completed/${workspaceId}`);
       alert("All completed tasks deleted.");
     } catch (err) {
       console.error("Failed to delete completed tasks:", err);
