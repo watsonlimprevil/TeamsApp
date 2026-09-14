@@ -1,20 +1,23 @@
 import { useState } from "react";
+import api from "../api/axios";
 
-export default function DangerZoneSettings() {
+export default function DangerZoneSettings({ workspaceId }) {
   const [loading, setLoading] = useState(false);
 
-  // Generic handler for dangerous actions
   async function handleDangerAction(actionName, callback) {
     const confirmAction = window.confirm(
-      `Are you sure you want to ${actionName}? This cannot be undone.`,
+      `Are you sure you want to ${actionName}? this cannot be undone`,
     );
     if (!confirmAction) return;
 
     setLoading(true);
+
     try {
       await callback();
+      alert(`${actionName} completed successfulyy`);
     } catch (err) {
-      console.error(`Failed to ${actionName}:`, err);
+      console.error(`Failed to ${actionName}`, err);
+      alert(`Failed to ${actionName}. check console for error`);
     } finally {
       setLoading(false);
     }
@@ -24,10 +27,8 @@ export default function DangerZoneSettings() {
     <div className="settings-panel danger-zone">
       <h2>Danger Zone</h2>
       <p style={{ color: "red", fontWeight: "bold" }}>
-        These actions are permanent. Proceed carefully.
+        These actions are permanent. Procedd carefully
       </p>
-
-      {/* Delete Account */}
       <section>
         <h3>Delete Account</h3>
         <button
@@ -35,82 +36,58 @@ export default function DangerZoneSettings() {
           disabled={loading}
           onClick={() =>
             handleDangerAction("delete your account", async () => {
-              // TODO: backend call
-              console.log("Account deleted");
+              await api.delete("/api/user/account");
               window.location.href = "/goodbye";
             })
           }
         >
-          Delete Account
+          Delete Acccount
         </button>
-      </section>
 
-      {/* Reset Workspace */}
-      <section>
-        <h3>Reset Workspace</h3>
-        <button
-          className="danger"
-          disabled={loading}
-          onClick={() =>
-            handleDangerAction("reset the workspace", async () => {
-              // TODO: backend call
-              console.log("Workspace reset");
-            })
-          }
-        >
-          Reset Workspace
-        </button>
-      </section>
+        <section>
+          <h3>Reset Workspace</h3>
+          <button
+            className="danger"
+            disabled={loading}
+            onClick={() =>
+              handleDangerAction("reset the workspace", async () => {
+                await api.delete(`/api/workspace/${workspaceId}/reset`);
+              })
+            }
+          >
+            Reset workspace
+          </button>
+        </section>
 
-      {/* Reset Projects */}
-      <section>
-        <h3>Delete All Projects</h3>
-        <button
-          className="danger"
-          disabled={loading}
-          onClick={() =>
-            handleDangerAction("delete all projects", async () => {
-              // TODO: backend call
-              console.log("All projects deleted");
-            })
-          }
-        >
-          Delete All Projects
-        </button>
-      </section>
+        <section>
+          <h3>Delete All Projects</h3>
+          <button
+            className="danger"
+            disabled={loading}
+            onClick={() =>
+              handleDangerAction("delete all projects", async () => {
+                await api.delete(`/api/projects/all/${workspaceId}`);
+              })
+            }
+          >
+            Delete All Projects
+          </button>
 
-      {/* Reset Tasks */}
-      <section>
-        <h3>Delete All Tasks</h3>
-        <button
-          className="danger"
-          disabled={loading}
-          onClick={() =>
-            handleDangerAction("delete all tasks", async () => {
-              // TODO: backend call
-              console.log("All tasks deleted");
-            })
-          }
-        >
-          Delete All Tasks
-        </button>
-      </section>
-
-      {/* Reset Notes */}
-      <section>
-        <h3>Delete All Notes</h3>
-        <button
-          className="danger"
-          disabled={loading}
-          onClick={() =>
-            handleDangerAction("delete all notes", async () => {
-              // TODO: backend call
-              console.log("All notes deleted");
-            })
-          }
-        >
-          Delete All Notes
-        </button>
+          <section>
+            <h3>Delete all Tasks</h3>
+            <button
+              className="danger"
+              disabled={loading}
+              onClick={() =>
+                handleDangerAction("delete all tasks", async (req, res) => {
+                  await api.delete(`/api/tasks/all/${workspaceId}`);
+                })
+              }
+            >
+              Delete All Tasks
+            </button>
+          </section>
+        </section>
       </section>
     </div>
   );

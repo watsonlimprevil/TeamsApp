@@ -1,33 +1,26 @@
 import { useState, useEffect } from "react";
+import api from "../../api/axios"; // adjust path if needed
 
 export default function ProfileSettings() {
-  // Local state for editable fields
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Fetch user profile on mount (placeholder)
+  // Fetch user profile on mount
   useEffect(() => {
     async function fetchProfile() {
       try {
-        // TODO: Replace with your backend call
-        // const res = await fetch("/api/user/profile");
-        // const data = await res.json();
+        const res = await api.get("/api/user/me");
+        const data = res.data;
 
-        // Mock data for now
-        const data = {
-          displayName: "Watson",
-          email: "watson@example.com",
-          avatarUrl: "https://i.pravatar.cc/150?img=3",
-        };
-
-        setDisplayName(data.displayName);
-        setEmail(data.email);
-        setAvatarUrl(data.avatarUrl);
+        setDisplayName(data.name || "");
+        setEmail(data.email || "");
+        setAvatarUrl(data.avatarUrl || "");
       } catch (err) {
         console.error("Failed to load profile:", err);
+        alert("Failed to load profile.");
       } finally {
         setLoading(false);
       }
@@ -40,16 +33,16 @@ export default function ProfileSettings() {
   async function handleSave() {
     setSaving(true);
     try {
-      // TODO: Replace with backend call
-      // await fetch("/api/user/profile", {
-      //   method: "PUT",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ displayName, email, avatarUrl }),
-      // });
+      await api.put("/api/user/update", {
+        name: displayName,
+        email,
+        avatarUrl,
+      });
 
-      console.log("Saved:", { displayName, email, avatarUrl });
+      alert("Profile updated successfully.");
     } catch (err) {
-      console.error("Failed to save profile:", err);
+      console.error("Failed to update profile:", err);
+      alert("Failed to update profile.");
     } finally {
       setSaving(false);
     }
