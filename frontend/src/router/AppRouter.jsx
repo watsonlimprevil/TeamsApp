@@ -19,7 +19,6 @@ export default function AppRouter() {
         <Route path="/team/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
-        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/team/:id/settings" element={<SettingsPageWrapper />} />
       </Routes>
     </BrowserRouter>

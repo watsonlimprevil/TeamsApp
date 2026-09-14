@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../../api/axios"; // adjust path if needed
+import api from "../api/axios"; // adjust path if needed
 
 export default function ProjectSettings({ workspaceId }) {
   const [defaultView, setDefaultView] = useState("kanban");
@@ -26,7 +26,7 @@ export default function ProjectSettings({ workspaceId }) {
   useEffect(() => {
     async function loadSettings() {
       try {
-        const res = await api.get(`/api/projects/settings/${workspaceId}`);
+        const res = await api.get(`/projects/settings/${workspaceId}`);
         const data = res.data;
 
         setDefaultView(data.defaultView);

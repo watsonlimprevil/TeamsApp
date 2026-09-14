@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../api/axios";
+import api from "../api/axios.js";
 
 export default function DangerZoneSettings({ workspaceId }) {
   const [loading, setLoading] = useState(false);

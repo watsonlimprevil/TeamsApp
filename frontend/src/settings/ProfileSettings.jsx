@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../../api/axios"; // adjust path if needed
+import api from "../api/axios.js"; // adjust path if needed
 
 export default function ProfileSettings() {
   const [displayName, setDisplayName] = useState("");
