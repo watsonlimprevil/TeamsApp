@@ -101,3 +101,17 @@ model Activity {
 
   user      User     @relation(fields: [userId], references: [id])
 }
+
+model ProjectSettings {
+  id           Int      @id @default(autoincrement())
+  workspaceId  Int      @unique
+  defaultView  String   @default("kanban")
+  defaultColor String   @default("#4f46e5")
+  autoArchive  Boolean  @default(false)
+
+  templates    Json     @default("[]")
+  permissions  Json     @default("{\"create\":\"everyone\",\"delete\":\"owner\",\"edit\":\"admins\"}")
+
+  sortBy       String   @default("created")
+  showArchived Boolean  @default(false)
+}
