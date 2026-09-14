@@ -152,3 +152,107 @@ export const updateTaskNotes = async (req, res) => {
     res.status(500).json({ message: "Faile to update task notes" });
   }
 };
+
+export const getTaskById = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+
+    const task = await prisma.task.findUnique({
+      where: { id: Number(taskId) },
+      include: {
+        assigned: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        owner: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        project: true,
+      },
+    });
+    if (!task) return res.status(404).json({ message: "Task not found" });
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId: req.user.userId,
+        teamId: task.project.teamId,
+      },
+    });
+    if (!membership)
+      return res.status(403).json({ message: "Not a member of this team" });
+    return res.json(task);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error fetching task" });
+  }
+};
+
+export const assignTask = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const { userId } = req.body;
+
+    const task = await prisma.task.findUnique({
+      where: { id: Number(taskId) },
+      include: { project: true },
+    });
+
+    if (!task) return res.status(404).json({ message: "Task not found" });
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId,
+        teamId: task.project.teamId,
+      },
+    });
+
+    if (!membership)
+      return res.status(403).json({ message: "User Not in this team" });
+
+    const updated = await prisma.task.update({
+      where: { id: Number(taskId) },
+      date: { assignedTo: userId },
+    });
+
+    await logActivity(
+      req.user.userId,
+      `Assigned task ${taskId} to user ${userId}`,
+    );
+    return res.json(updated);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error assigning task" });
+  }
+};
+
+export const completeTask = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+
+    const task = await prisma.task.findUnique({
+      wher: { id: Number(taskId) },
+      include: { project: true },
+    });
+
+    if (!task) return res.status(404).json({ message: "task not found" });
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId: req.user.userId,
+        teamId: task.project.teamId,
+      },
+    });
+
+    if (!membership)
+      return res.status(403).json({ message: "Not a member of this team" });
+
+    const updated = await prisma.task.update({
+      where: { id: Number(taskId) },
+      data: { completed: true, status: "completed" },
+    });
+
+    await logActivity(req.user.userId, `Complted task ${taskId}`);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error completing tasks" });
+  }
+};

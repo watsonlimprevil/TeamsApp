@@ -38,3 +38,22 @@ export async function updateProfile(req, res) {
     res.status(500).json({ error: "Failed to update profile" });
   }
 }
+
+export async function deleteAccount(req, res) {
+  try {
+    const userId = req.user.userId;
+
+    await prisma.task.deleteMany({ where: { assignedTo: userId } });
+    await prisma.project.deleteMany({ where: { ownerId: userId } });
+    await prisma.teamMembership.deleteMany({ where: { userId } });
+
+    await prisma.user.delete({
+      where: { id: userId },
+    });
+
+    res.json({ message: "Account deleted succesfully" });
+  } catch (err) {
+    console.error("Failed to delete account", err);
+    res.status(500).json({ error: "Failed to delete account" });
+  }
+}
