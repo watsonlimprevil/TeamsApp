@@ -1,57 +1,46 @@
 import { useState, useEffect } from "react";
+import api from "../../api/axios"; // adjust path if needed
 
-export default function WorkspaceSettings() {
+export default function WorkspaceSettings({ workspaceId }) {
   const [workspace, setWorkspace] = useState(null);
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Editable fields
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
 
-  // Invite member
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviting, setInviting] = useState(false);
 
-  // Update workspace
   const [savingWorkspace, setSavingWorkspace] = useState(false);
-
-  // Leave workspace
   const [leaving, setLeaving] = useState(false);
 
-  // Transfer ownership
   const [newOwnerId, setNewOwnerId] = useState("");
 
+  // Load workspace + members
   useEffect(() => {
     async function loadWorkspace() {
       try {
-        // TODO: Replace with backend call
-        const workspaceData = {
-          id: 1,
-          name: "Engineering Team",
-          description: "Main development workspace",
-          ownerId: 1,
-        };
+        const wsRes = await api.get(`/api/workspace/${workspaceId}`);
+        const membersRes = await api.get(
+          `/api/workspace/${workspaceId}/members`,
+        );
 
-        const memberData = [
-          { id: 1, name: "Watson", role: "Owner" },
-          { id: 2, name: "Sarah", role: "Member" },
-          { id: 3, name: "John", role: "Member" },
-        ];
+        setWorkspace(wsRes.data);
+        setMembers(membersRes.data);
 
-        setWorkspace(workspaceData);
-        setMembers(memberData);
-        setName(workspaceData.name);
-        setDescription(workspaceData.description);
+        setName(wsRes.data.name);
+        setDescription(wsRes.data.description);
       } catch (err) {
         console.error("Failed to load workspace:", err);
+        alert("Failed to load workspace.");
       } finally {
         setLoading(false);
       }
     }
 
     loadWorkspace();
-  }, []);
+  }, [workspaceId]);
 
   // Invite member
   async function handleInvite() {
@@ -59,17 +48,15 @@ export default function WorkspaceSettings() {
 
     setInviting(true);
     try {
-      // TODO: backend call
-      const newMember = {
-        id: Date.now(),
-        name: inviteEmail,
-        role: "Member",
-      };
+      const res = await api.post(`/api/workspace/${workspaceId}/invite`, {
+        email: inviteEmail,
+      });
 
-      setMembers((prev) => [...prev, newMember]);
+      setMembers((prev) => [...prev, res.data]);
       setInviteEmail("");
     } catch (err) {
       console.error("Failed to invite member:", err);
+      alert("Failed to invite member.");
     } finally {
       setInviting(false);
     }
@@ -81,10 +68,11 @@ export default function WorkspaceSettings() {
     if (!confirmRemove) return;
 
     try {
-      // TODO: backend call
+      await api.delete(`/api/workspace/${workspaceId}/members/${id}`);
       setMembers((prev) => prev.filter((m) => m.id !== id));
     } catch (err) {
       console.error("Failed to remove member:", err);
+      alert("Failed to remove member.");
     }
   }
 
@@ -92,14 +80,16 @@ export default function WorkspaceSettings() {
   async function handleSaveWorkspace() {
     setSavingWorkspace(true);
     try {
-      // TODO: backend call
-      setWorkspace((prev) => ({
-        ...prev,
+      const res = await api.put(`/api/workspace/${workspaceId}`, {
         name,
         description,
-      }));
+      });
+
+      setWorkspace(res.data);
+      alert("Workspace updated successfully.");
     } catch (err) {
       console.error("Failed to update workspace:", err);
+      alert("Failed to update workspace.");
     } finally {
       setSavingWorkspace(false);
     }
@@ -112,10 +102,11 @@ export default function WorkspaceSettings() {
 
     setLeaving(true);
     try {
-      // TODO: backend call
+      await api.post(`/api/workspace/${workspaceId}/leave`);
       window.location.href = "/dashboard";
     } catch (err) {
       console.error("Failed to leave workspace:", err);
+      alert("Failed to leave workspace.");
     } finally {
       setLeaving(false);
     }
@@ -129,7 +120,11 @@ export default function WorkspaceSettings() {
     if (!confirmTransfer) return;
 
     try {
-      // TODO: backend call
+      await api.post(`/api/workspace/${workspaceId}/transfer`, {
+        newOwnerId: Number(newOwnerId),
+      });
+
+      // Update UI
       setWorkspace((prev) => ({
         ...prev,
         ownerId: Number(newOwnerId),
@@ -142,8 +137,11 @@ export default function WorkspaceSettings() {
             : { ...m, role: "Member" },
         ),
       );
+
+      alert("Ownership transferred.");
     } catch (err) {
       console.error("Failed to transfer ownership:", err);
+      alert("Failed to transfer ownership.");
     }
   }
 
@@ -155,10 +153,11 @@ export default function WorkspaceSettings() {
     if (!confirmDelete) return;
 
     try {
-      // TODO: backend call
+      await api.delete(`/api/workspace/${workspaceId}`);
       window.location.href = "/dashboard";
     } catch (err) {
       console.error("Failed to delete workspace:", err);
+      alert("Failed to delete workspace.");
     }
   }
 
