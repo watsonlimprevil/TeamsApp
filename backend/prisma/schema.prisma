@@ -115,3 +115,19 @@ model ProjectSettings {
   sortBy       String   @default("created")
   showArchived Boolean  @default(false)
 }
+
+model TaskSettings {
+  id               Int     @id @default(autoincrement())
+  workspaceId      Int     @unique
+
+  defaultView      String  @default("list")
+  sortBy           String  @default("priority")
+
+  priorityColors   Json    @default("{\"low\":\"#4ade80\",\"medium\":\"#facc15\",\"high\":\"#f97316\",\"critical\":\"#ef4444\"}")
+
+  autoMoveCompleted Boolean @default(false)
+  autoAssignCreator Boolean @default(true)
+  autoDueDate       Int     @default(0)
+
+  notifications     Json    @default("{\"assigned\":true,\"updated\":false,\"completed\":false}")
+}
