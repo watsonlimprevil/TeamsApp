@@ -9,7 +9,7 @@ import DangerZoneSettings from "./DangerZoneSettings";
 
 export default function SettingsPage({ workspaceId }) {
   const navigate = useNavigate();
-  const [section, setSection] = useState("profile");
+  const [section, setSection] = useState(null);
 
   return (
     <div className="settings-container">
