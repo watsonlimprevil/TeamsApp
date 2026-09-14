@@ -36,6 +36,6 @@ router.delete("/:workspaceId/reset", authMiddleware, resetWorkspace);
 router.delete("/projects/all/:workspaceId", authMiddleware, deleteAllProjects);
 router.delete("/tasks/all/:workspaceId", authMiddleware, deleteAllTasks);
 
-router.delete(":/teamId", authMiddleware, requireTeamOwner, deleteWorkspace);
+router.delete("/:teamId", authMiddleware, requireTeamOwner, deleteWorkspace);
 
 export default router;
