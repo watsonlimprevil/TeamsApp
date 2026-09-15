@@ -1,5 +1,6 @@
 import { prisma } from "../prisma/client.js";
 import { logActivity } from "../utils/logActivity.js";
+import { loginUser } from "./auth.controller.js";
 
 // -------------------------------------------------------------
 // 1. Workspace Overview
@@ -321,5 +322,50 @@ export const inviteMember = async (req, res) => {
   } catch (err) {
     console.error("Failed to invite member", err);
     return res.status(500).json({ message: "Failed to invite member" });
+  }
+};
+
+export const removeWorkspaceMember = async (req, res) => {
+  try {
+    const teamId = Number(req.params.workspaceId);
+    const userId = Number(req.params.userId);
+    const currentUserId = req.user.userId;
+
+    const currentMembership = await prisma.teamMembership.findFirst({
+      where: { teamId, userId: currentUserId },
+    });
+    if (
+      !currentMembership ||
+      (currentMembership.role !== "owner" &&
+        currentMembership.role !== "adimin")
+    ) {
+      return res
+        .status(403)
+        .json({ message: "Only owners and admins can remove members" });
+    }
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: { teamId, userId },
+    });
+    if (!membership) {
+      return res
+        .status(404)
+        .json({ message: "User is not a member of this workspace" });
+    }
+    if (membership.role === "owner") {
+      return res.status(400).json({ message: "Cannot remove owner" });
+    }
+
+    await prisma.teamMembership.delete({
+      where: { id: membership.id },
+    });
+    await logActivity(
+      currentUserId,
+      `Removed user ${userId} from workspace ${teamId}`,
+    );
+    return res.json({ message: "Member removed succefully" });
+  } catch (err) {
+    console.error("Failed to remove member:", err);
+    return res.status(500).json({ message: "Failed to remove member" });
   }
 };
