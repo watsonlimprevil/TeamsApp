@@ -78,7 +78,7 @@ export default function WorkspaceSettings({ workspaceId }) {
   async function handleSaveWorkspace() {
     setSavingWorkspace(true);
     try {
-      const res = await api.put(`/workspace/${workspaceId}`, {
+      const res = await api.put(`/workspace/${workspaceId}/settings`, {
         name,
         description,
       });
