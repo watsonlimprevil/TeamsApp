@@ -3,12 +3,12 @@ import { prisma } from "../prisma/client.js";
 export const getTaskSettings = async (req, res) => {
   try {
     const { workspaceId } = req.params;
-    let settings = await prisma.Tasksettings.findUnique({
+    let settings = await prisma.taskSettings.findUnique({
       where: { workspaceId: Number(workspaceId) },
     });
 
     if (!settings) {
-      settings = await prisma.Tasksettings.create({
+      settings = await prisma.taskSettings.create({
         data: {
           workspaceId: Number(workspaceId),
         },
@@ -24,7 +24,7 @@ export const getTaskSettings = async (req, res) => {
 export const updateTaskSettings = async (req, res) => {
   try {
     const { workspaceId } = req.params;
-    const updated = await prisma.Tasksettings.updated({
+    const updated = await prisma.taskSettings.updated({
       where: { workspaceId: Number(workspaceId) },
       data: req.body,
     });
