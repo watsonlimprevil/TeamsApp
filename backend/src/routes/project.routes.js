@@ -18,7 +18,7 @@ router.get("/team/:teamId", authMiddleware, getTeamProjects);
 router.get("/:projectId", authMiddleware, getProjectById);
 router.put("/:projectId", authMiddleware, updateProject);
 router.delete("/:projectId", authMiddleware, deleteProject);
-router.get("/settings/:workspaceId", authMiddleware, getMyProjects);
-router.put("/settings/:workspaceId", authMiddleware, updateProject);
+router.get("/settings/:workspaceId", authMiddleware, getProjectSettings);
+router.put("/settings/:workspaceId", authMiddleware, updateProjectSettings);
 
 export default router;

@@ -33,11 +33,7 @@ router.patch(
   requireTeamOwner,
   transferWorkspaceOwnership,
 );
-router.delete(
-  "/:workspaceId/members/:userId",
-  authMiddleware,
-  removeWorkspaceMember,
-);
+router.delete("/:workspaceId/members", authMiddleware, removeWorkspaceMember);
 
 router.delete("/:workspaceId/reset", authMiddleware, resetWorkspace);
 router.delete("/projects/all/:workspaceId", authMiddleware, deleteAllProjects);

@@ -328,7 +328,7 @@ export const inviteMember = async (req, res) => {
 export const removeWorkspaceMember = async (req, res) => {
   try {
     const teamId = Number(req.params.workspaceId);
-    const userId = Number(req.params.userId);
+    const userId = Number(req.user.userId);
     const currentUserId = req.user.userId;
 
     const currentMembership = await prisma.teamMembership.findFirst({
