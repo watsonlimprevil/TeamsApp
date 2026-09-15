@@ -7,7 +7,7 @@ import AIAssistantSettings from "./AIAssistantSettings.jsx";
 import DangerZoneSettings from "./DangerZoneSettings.jsx";
 
 export default function SettingsPage({ workspaceId }) {
-  const [section, setSection] = useState("workspace");
+  const [section, setSection] = useState(null);
 
   return (
     <main className="settings-page">
