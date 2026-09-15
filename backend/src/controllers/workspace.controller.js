@@ -274,3 +274,52 @@ export const deleteAllTasks = async (req, res) => {
     return res.status(500).json({ message: "Failed to delete all tasks" });
   }
 };
+
+export const inviteMember = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const { email } = req.body;
+    const inviterId = req.user.userId;
+    if (!email || !email.trim() === "") {
+      return res.status(400).json({ message: "Email is required" });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const existingMembership = await prisma.teamMembership.findFirst({
+      where: { teamId, userId: user.id },
+    });
+    if (existingMembership) {
+      return res.status(400).json({ message: "User is already a member" });
+    }
+
+    const membership = await prisma.teamMembership.create({
+      data: {
+        teamId,
+        userId: user.id,
+        role: "member",
+      },
+    });
+
+    await logActivity(inviterId, `Invited ${email} to workspace ${teamId}`);
+
+    return res.json({
+      message: "User invited successfully",
+      member: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        avatarUrl: user.avatarUrl,
+        role: "member",
+      },
+    });
+  } catch (err) {
+    console.error("Failed to invite member", err);
+    return res.status(500).json({ message: "Failed to invite member" });
+  }
+};
