@@ -36,7 +36,6 @@ router.patch(
 router.delete(
   "/:workspaceId/members/:userId",
   authMiddleware,
-  requireTeamOwner,
   removeWorkspaceMember,
 );
 
