@@ -278,7 +278,7 @@ export const deleteAllTasks = async (req, res) => {
 
 export const inviteMember = async (req, res) => {
   try {
-    const teamId = Number(req.params.teamId);
+    const teamId = Number(req.params.workspaceId);
     const { email } = req.body;
     const inviterId = req.user.userId;
     if (!email || !email.trim() === "") {
