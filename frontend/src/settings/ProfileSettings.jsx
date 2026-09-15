@@ -7,7 +7,7 @@ export default function ProfileSettings() {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-
+  const [uploading, setUploading] = useState(false);
   // Fetch user profile on mount
   useEffect(() => {
     async function fetchProfile() {
@@ -29,6 +29,26 @@ export default function ProfileSettings() {
     fetchProfile();
   }, []);
 
+  async function handleAvatarUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("avatar", file);
+    setUploading(true);
+    try {
+      const res = await api.post("/users/me/avatar", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      setAvatarUrl(res.data.url);
+      alert("Avatar updated");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to upload avatar");
+    } finally {
+      setLoading(false);
+    }
+  }
   // Save profile changes
   async function handleSave() {
     setSaving(true);
@@ -52,6 +72,20 @@ export default function ProfileSettings() {
 
   return (
     <div className="settings-panel">
+      <div>
+        <h2>Profile</h2>
+        <section>
+          <h3>Profile Photo</h3>
+          <img
+            src={avatarUrl || "/default-avatar.png"}
+            alt="Avatar"
+            className="avatar-preview"
+          />
+
+          <input type="file" accept="image/*" onChange={handleAvatarUpload} />
+          {uploading && <p>Uploading...</p>}
+        </section>
+      </div>
       <h2>Profile Settings</h2>
 
       {/* Avatar */}
