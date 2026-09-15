@@ -336,8 +336,7 @@ export const removeWorkspaceMember = async (req, res) => {
     });
     if (
       !currentMembership ||
-      (currentMembership.role !== "owner" &&
-        currentMembership.role !== "adimin")
+      (currentMembership.role !== "owner" && currentMembership.role !== "admin")
     ) {
       return res
         .status(403)
