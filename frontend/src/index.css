@@ -693,56 +693,99 @@ textarea {
   background: #2980b9;
 }
 
-.settings-container {
-  padding: 20px;
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #222;
+}
+
+.settings-tabs button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.settings-tabs button.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.settings-body {
+  padding-top: 1rem;
+}
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.settings-body {
+  padding-top: 1rem;
+}
+
+/* The panel that keeps things tight and non-blocking */
+.settings-panel {
+  max-width: 720px;
+  background: #0f0f0f;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #1f1f1f;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+.settings-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.settings-panel section {
+  margin-bottom: 2rem;
+}
+
+.settings-panel section:last-child {
+  margin-bottom: 0;
+}
+
+.settings-panel label {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.settings-panel input,
+.settings-panel textarea,
+.settings-panel select {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 0.6rem;
+  border-radius: 6px;
   color: #fff;
 }
 
-.settings-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.settings-layout {
-  display: flex;
-  gap: 24px;
-}
-
-.settings-sidebar {
-  width: 240px;
-  background: #1e1e1e;
-  padding: 16px;
-  border-radius: 8px;
-}
-
-.settings-sidebar ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.settings-sidebar li {
-  padding: 10px 12px;
+.settings-panel button {
+  background: #3b82f6;
+  border: none;
+  padding: 0.6rem 1rem;
   border-radius: 6px;
+  color: #fff;
   cursor: pointer;
-  margin-bottom: 6px;
-  font-size: 15px;
-  transition: background 0.2s;
+  margin-top: 0.5rem;
 }
 
-.settings-sidebar li:hover {
-  background: #2a2a2a;
-}
-
-.settings-sidebar li.active {
-  background: #3498db;
-}
-
-.settings-content {
-  flex: 1;
-  background: #1e1e1e;
-  padding: 20px;
-  border-radius: 8px;
+.settings-panel button:hover {
+  background: #2563eb;
 }

@@ -1,98 +1,113 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import AIAssistantSettings from "./AIAssistantSettings";
-import WorkspaceSettings from "./WorskspaceSettings";
-import ProfileSettings from "./ProfileSettings";
-import ProjectSettings from "./ProjectSettings";
-import TaskSettings from "./TaskSettings";
-import DangerZoneSettings from "./DangerZoneSettings";
-import AppearanceSettings from "./AppearenceSettings";
+import WorkspaceSettings from "./WorskspaceSettings.jsx";
+import ProjectSettings from "./ProjectSettings.jsx";
+import TaskSettings from "./TaskSettings.jsx";
+import AppearanceSettings from "./AppearenceSettings.jsx";
+import AIAssistantSettings from "./AIAssistantSettings.jsx";
+import DangerZoneSettings from "./DangerZoneSettings.jsx";
 
 export default function SettingsPage({ workspaceId }) {
-  const navigate = useNavigate();
-  const [section, setSection] = useState(null);
+  const [section, setSection] = useState("workspace");
 
   return (
-    <div className="settings-container">
-      {/* Header */}
-      <div className="settings-header">
-        <h1>Settings</h1>
-        <button onClick={() => navigate("/dashboard")}>Back</button>
+    <main className="settings-page">
+      <SettingsTabs section={section} setSection={setSection} />
+
+      <div className="settings-body">
+        <SettingsContent section={section} workspaceId={workspaceId} />
       </div>
+    </main>
+  );
+}
 
-      {/* Layout */}
-      <div className="settings-layout">
-        {/* Sidebar */}
-        <aside className="settings-sidebar">
-          <ul>
-            <li
-              className={section === "profile" ? "active" : ""}
-              onClick={() => setSection("profile")}
-            >
-              Profile
-            </li>
+/* ---------------------- PANEL WRAPPER ---------------------- */
 
-            <li
-              className={section === "workspace" ? "active" : ""}
-              onClick={() => setSection("workspace")}
-            >
-              Workspace
-            </li>
+function SettingsPanel({ children }) {
+  return <div className="settings-panel">{children}</div>;
+}
 
-            <li
-              className={section === "projects" ? "active" : ""}
-              onClick={() => setSection("projects")}
-            >
-              Projects
-            </li>
+/* ---------------------- TABS ---------------------- */
 
-            <li
-              className={section === "tasks" ? "active" : ""}
-              onClick={() => setSection("tasks")}
-            >
-              Tasks
-            </li>
+function SettingsTabs({ section, setSection }) {
+  const tabs = [
+    { key: "profile", label: "Profile" },
+    { key: "workspace", label: "Workspace" },
+    { key: "projects", label: "Projects" },
+    { key: "tasks", label: "Tasks" },
+    { key: "appearance", label: "Appearance" },
+    { key: "ai", label: "AI Assistant" },
+    { key: "danger", label: "Danger Zone" },
+  ];
 
-            <li
-              className={section === "appearance" ? "active" : ""}
-              onClick={() => setSection("appearance")}
-            >
-              Appearance
-            </li>
-
-            <li
-              className={section === "ai" ? "active" : ""}
-              onClick={() => setSection("ai")}
-            >
-              AI Assistant
-            </li>
-
-            <li
-              className={section === "danger" ? "active" : ""}
-              onClick={() => setSection("danger")}
-            >
-              Danger Zone
-            </li>
-          </ul>
-        </aside>
-
-        {/* Content Panel */}
-        <main className="settings-content">
-          {section === "profile" && <ProfileSettings />}
-          {section === "workspace" && (
-            <WorkspaceSettings workspaceId={workspaceId} />
-          )}
-          {section === "projects" && (
-            <ProjectSettings workspaceId={workspaceId} />
-          )}
-          {section === "tasks" && <TaskSettings workspaceId={workspaceId} />}
-          {section === "appearance" && <AppearanceSettings />}
-          {section === "ai" && <AIAssistantSettings />}
-          {section === "danger" && (
-            <DangerZoneSettings workspaceId={workspaceId} />
-          )}
-        </main>
-      </div>
+  return (
+    <div className="settings-tabs">
+      {tabs.map((t) => (
+        <button
+          key={t.key}
+          className={section === t.key ? "active" : ""}
+          onClick={() => setSection(t.key)}
+        >
+          {t.label}
+        </button>
+      ))}
     </div>
   );
+}
+
+/* ---------------------- CONTENT SWITCHER ---------------------- */
+
+function SettingsContent({ section, workspaceId }) {
+  switch (section) {
+    case "profile":
+      return (
+        <SettingsPanel>
+          <div>Profile settings coming soon.</div>
+        </SettingsPanel>
+      );
+
+    case "workspace":
+      return (
+        <SettingsPanel>
+          <WorkspaceSettings workspaceId={workspaceId} />
+        </SettingsPanel>
+      );
+
+    case "projects":
+      return (
+        <SettingsPanel>
+          <ProjectSettings workspaceId={workspaceId} />
+        </SettingsPanel>
+      );
+
+    case "tasks":
+      return (
+        <SettingsPanel>
+          <TaskSettings workspaceId={workspaceId} />
+        </SettingsPanel>
+      );
+
+    case "appearance":
+      return (
+        <SettingsPanel>
+          <AppearanceSettings />
+        </SettingsPanel>
+      );
+
+    case "ai":
+      return (
+        <SettingsPanel>
+          <AIAssistantSettings />
+        </SettingsPanel>
+      );
+
+    case "danger":
+      return (
+        <SettingsPanel>
+          <DangerZoneSettings workspaceId={workspaceId} />
+        </SettingsPanel>
+      );
+
+    default:
+      return null;
+  }
 }
