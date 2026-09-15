@@ -17,7 +17,7 @@ import {
 } from "../controllers/workspace.controller.js";
 
 const router = express.Router();
-router.post("/:workspaceId/invite", authMiddleware, inviteMember);
+router.post("/:teamId/invite", authMiddleware, inviteMember);
 router.get("/:teamId/overview", authMiddleware, getWorkspaceOverview);
 
 router.put("/:teamId/settings", authMiddleware, updateWorkspaceSettings);
