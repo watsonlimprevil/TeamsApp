@@ -21,10 +21,8 @@ export default function WorkspaceSettings({ workspaceId }) {
   useEffect(() => {
     async function loadWorkspace() {
       try {
-        const wsRes = await api.get(`/api/workspace/${workspaceId}`);
-        const membersRes = await api.get(
-          `/api/workspace/${workspaceId}/members`,
-        );
+        const wsRes = await api.get(`/workspace/${workspaceId}/overview`);
+        const membersRes = await api.get(`/workspace/${workspaceId}/members`);
 
         setWorkspace(wsRes.data);
         setMembers(membersRes.data);
@@ -48,7 +46,7 @@ export default function WorkspaceSettings({ workspaceId }) {
 
     setInviting(true);
     try {
-      const res = await api.post(`/api/workspace/${workspaceId}/invite`, {
+      const res = await api.post(`/workspace/${workspaceId}/invite`, {
         email: inviteEmail,
       });
 
@@ -80,7 +78,7 @@ export default function WorkspaceSettings({ workspaceId }) {
   async function handleSaveWorkspace() {
     setSavingWorkspace(true);
     try {
-      const res = await api.put(`/api/workspace/${workspaceId}`, {
+      const res = await api.put(`/workspace/${workspaceId}`, {
         name,
         description,
       });
