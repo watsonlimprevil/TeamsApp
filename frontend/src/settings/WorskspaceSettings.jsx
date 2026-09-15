@@ -100,7 +100,7 @@ export default function WorkspaceSettings({ workspaceId }) {
 
     setLeaving(true);
     try {
-      await api.post(`/api/workspace/${workspaceId}/leave`);
+      await api.post(`/workspace/${workspaceId}/leave`);
       window.location.href = "/dashboard";
     } catch (err) {
       console.error("Failed to leave workspace:", err);
