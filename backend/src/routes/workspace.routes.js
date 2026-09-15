@@ -13,6 +13,7 @@ import {
   resetWorkspace,
   deleteAllProjects,
   inviteMember,
+  removeWorkspaceMember,
 } from "../controllers/workspace.controller.js";
 
 const router = express.Router();
@@ -31,6 +32,12 @@ router.patch(
   authMiddleware,
   requireTeamOwner,
   transferWorkspaceOwnership,
+);
+router.delete(
+  "/:workspaceId/members/:userId",
+  authMiddleware,
+  requireTeamOwner,
+  removeWorkspaceMember,
 );
 
 router.delete("/:workspaceId/reset", authMiddleware, resetWorkspace);

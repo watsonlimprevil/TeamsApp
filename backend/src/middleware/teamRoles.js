@@ -1,7 +1,7 @@
 import { prisma } from "../prisma/client.js";
 export const requireTeamOwner = async (req, res, next) => {
   try {
-    const teamId = Number(req.params.teamId);
+    const teamId = Number(req.params.teamId || req.params.workspaceId);
     const membership = await prisma.teamMembership.findFirst({
       where: {
         userId: req.user.userId,
