@@ -24,14 +24,16 @@ export const getTaskSettings = async (req, res) => {
 export const updateTaskSettings = async (req, res) => {
   try {
     const { workspaceId } = req.params;
-    const updated = await prisma.taskSettings.updated({
+
+    const updated = await prisma.taskSettings.update({
       where: { workspaceId: Number(workspaceId) },
       data: req.body,
     });
+
     res.json(updated);
   } catch (err) {
     console.error("Failed to update task settings", err);
-    res.status(500).json({ error: "Feiled to update task settings" });
+    res.status(500).json({ error: "Failed to update task settings" });
   }
 };
 
