@@ -5,6 +5,7 @@ import TaskSettings from "./TaskSettings.jsx";
 import AppearanceSettings from "./AppearenceSettings.jsx";
 import AIAssistantSettings from "./AIAssistantSettings.jsx";
 import DangerZoneSettings from "./DangerZoneSettings.jsx";
+import { useNavigate } from "react-router-dom";
 
 export default function SettingsPage({ workspaceId }) {
   const [section, setSection] = useState(null);
@@ -38,9 +39,21 @@ function SettingsTabs({ section, setSection }) {
     { key: "ai", label: "AI Assistant" },
     { key: "danger", label: "Danger Zone" },
   ];
+  const navigate = useNavigate();
 
   return (
     <div className="settings-tabs">
+      <button
+        style={{
+          background: "#4f46e5",
+          color: "white",
+          padding: "10px",
+          cursor: "pointer",
+        }}
+        onClick={() => navigate("/dashboard")}
+      >
+        Back
+      </button>
       {tabs.map((t) => (
         <button
           key={t.key}
