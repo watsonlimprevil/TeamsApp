@@ -6,6 +6,7 @@ import ProfileSettings from "./ProfileSettings";
 import ProjectSettings from "./ProjectSettings";
 import TaskSettings from "./TaskSettings";
 import DangerZoneSettings from "./DangerZoneSettings";
+import AppearanceSettings from "./AppearenceSettings";
 
 export default function SettingsPage({ workspaceId }) {
   const navigate = useNavigate();
@@ -85,7 +86,7 @@ export default function SettingsPage({ workspaceId }) {
             <ProjectSettings workspaceId={workspaceId} />
           )}
           {section === "tasks" && <TaskSettings workspaceId={workspaceId} />}
-          {section === "appearance" && <AppearenceSettings />}
+          {section === "appearance" && <AppearanceSettings />}
           {section === "ai" && <AIAssistantSettings />}
           {section === "danger" && (
             <DangerZoneSettings workspaceId={workspaceId} />

@@ -66,7 +66,7 @@ export default function WorkspaceSettings({ workspaceId }) {
     if (!confirmRemove) return;
 
     try {
-      await api.delete(`/workspace/${workspaceId}/members/${id}`);
+      await api.delete(`/workspace/${workspaceId}/members`);
       setMembers((prev) => prev.filter((m) => m.id !== id));
     } catch (err) {
       console.error("Failed to remove member:", err);
@@ -195,7 +195,7 @@ export default function WorkspaceSettings({ workspaceId }) {
         <ul>
           {members.map((m) => (
             <li key={m.id}>
-              {m.name} — <strong>{m.role}</strong>
+              {m.name} — <strong>{m.email}</strong>
               {m.role !== "Owner" && (
                 <button onClick={() => handleRemoveMember(m.id)}>Remove</button>
               )}
