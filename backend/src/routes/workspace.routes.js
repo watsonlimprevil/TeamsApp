@@ -12,10 +12,11 @@ import {
   deleteAllTasks,
   resetWorkspace,
   deleteAllProjects,
+  inviteMember,
 } from "../controllers/workspace.controller.js";
 
 const router = express.Router();
-
+router.post(":/workspaceId/invite", authMiddleware, inviteMember);
 router.get("/:teamId/overview", authMiddleware, getWorkspaceOverview);
 
 router.put("/:teamId/settings", authMiddleware, updateWorkspaceSettings);
