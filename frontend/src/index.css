@@ -789,3 +789,11 @@ textarea {
 .settings-panel button:hover {
   background: #2563eb;
 }
+
+.avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}

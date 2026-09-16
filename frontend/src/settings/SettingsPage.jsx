@@ -5,6 +5,7 @@ import TaskSettings from "./TaskSettings.jsx";
 import AppearanceSettings from "./AppearenceSettings.jsx";
 import AIAssistantSettings from "./AIAssistantSettings.jsx";
 import DangerZoneSettings from "./DangerZoneSettings.jsx";
+import ProfileSettings from "./ProfileSettings.jsx";
 import { useNavigate } from "react-router-dom";
 
 export default function SettingsPage({ workspaceId }) {
@@ -74,7 +75,7 @@ function SettingsContent({ section, workspaceId }) {
     case "profile":
       return (
         <SettingsPanel>
-          <div>Profile settings coming soon.</div>
+          <ProfileSettings />
         </SettingsPanel>
       );
 
