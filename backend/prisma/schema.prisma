@@ -132,3 +132,13 @@ model TaskSettings {
 
   notifications     Json    @default("{\"assigned\":true,\"updated\":false,\"completed\":false}")
 }
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  user      User     @relation(fields: [userId], references: [id])
+}
