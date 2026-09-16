@@ -13,6 +13,8 @@ export default function Dashboard() {
   const [projectTeam, setProjectTeam] = useState("");
   const [stats, setStats] = useState(null);
   const [user, setUser] = useState(null);
+
+  const [openMenu, setOpenMenu] = useState(false);
   useEffect(() => {
     api.get("/dashboard/stats").then((res) => setStats(res.data));
     api.get("/teams/my").then((res) => setTeams(res.data));
@@ -60,13 +62,29 @@ export default function Dashboard() {
     <div className="dashboard">
       <h1>Dashboard</h1>
 
-      {user && (
-        <div className="user-avatar">
+      <div className="user-avatar" onClick={() => setOpenMenu(!openMenu)}>
+        {user && (
           <img
             src={user.avatarUrl || "/default-avatar.png"}
             alt="User Avatar"
             className="avatar-small"
           />
+        )}
+      </div>
+      {openMenu && (
+        <div className="user-dropdown">
+          <Link to={"/profile"} className="dropdown-item">
+            Profile
+          </Link>
+          <button
+            className="dropdown-iem"
+            onClick={() => {
+              localStorage.removeItem("token");
+              window.location.href = "/";
+            }}
+          >
+            Logout
+          </button>
         </div>
       )}
 

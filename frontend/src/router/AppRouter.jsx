@@ -8,7 +8,7 @@ import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
 import Project from "../settings/Projetct";
 import SettingsPageWrapper from "../settings/SettingsPageWrapper";
-import SettingsPage from "../settings/SettingsPage";
+import ProfileSettings from "../settings/ProfileSettings";
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -19,6 +19,7 @@ export default function AppRouter() {
         <Route path="/team/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
+        <Route path="/profile" element={<ProfileSettings />} />
         <Route path="/team/:id/settings" element={<SettingsPageWrapper />} />
       </Routes>
     </BrowserRouter>
