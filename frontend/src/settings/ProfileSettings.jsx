@@ -37,7 +37,7 @@ export default function ProfileSettings() {
     formData.append("avatar", file);
     setUploading(true);
     try {
-      const res = await api.post("/users/me/avatar", formData, {
+      const res = await api.post("/api/user/avatar", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setAvatarUrl(res.data.url);
