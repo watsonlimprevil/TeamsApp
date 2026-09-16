@@ -60,13 +60,15 @@ export default function Dashboard() {
     <div className="dashboard">
       <h1>Dashboard</h1>
 
-      <div className="user-avatar">
-        <img
-          src={user.avatarUrl || "/default-avatar.png"}
-          alt="User Avatar"
-          className="avatar-small"
-        />
-      </div>
+      {user && (
+        <div className="user-avatar">
+          <img
+            src={user.avatarUrl || "/default-avatar.png"}
+            alt="User Avatar"
+            className="avatar-small"
+          />
+        </div>
+      )}
 
       {/* QUICK STATS */}
       {stats && (
