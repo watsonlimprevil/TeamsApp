@@ -10,7 +10,7 @@ import cloudinary from "../utils/cloudinary.js";
 const router = express.Router();
 const upload = multer({ dest: "uploads/" });
 
-router.post("/me/avatar", upload.single("avatar"), async (req, res) => {
+router.post("/avatar", upload.single("avatar"), async (req, res) => {
   try {
     const result = await cloudinary.v2.uploader.upload(req.file.path);
 
