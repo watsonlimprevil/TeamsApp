@@ -12,12 +12,13 @@ export default function Dashboard() {
   const [projectDescription, setProjectDescription] = useState("");
   const [projectTeam, setProjectTeam] = useState("");
   const [stats, setStats] = useState(null);
-
+  const [user, setUser] = useState(null);
   useEffect(() => {
     api.get("/dashboard/stats").then((res) => setStats(res.data));
     api.get("/teams/my").then((res) => setTeams(res.data));
     api.get("/projects/my").then((res) => setProjects(res.data));
     api.get("/activity/my").then((res) => setActivity(res.data));
+    api.get("/api/user/me").then((res) => setUser(res.data));
   }, []);
 
   const createTeam = async () => {
@@ -58,6 +59,14 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <h1>Dashboard</h1>
+
+      <div className="user-avatar">
+        <img
+          src={user.avatarUrl || "/default-avatar.png"}
+          alt="User Avatar"
+          className="avatar-small"
+        />
+      </div>
 
       {/* QUICK STATS */}
       {stats && (

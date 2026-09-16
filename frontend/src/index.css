@@ -797,3 +797,17 @@ textarea {
   object-fit: cover;
   margin-bottom: 1rem;
 }
+
+.user-avatar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
