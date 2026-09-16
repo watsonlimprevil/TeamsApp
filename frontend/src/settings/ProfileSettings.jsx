@@ -73,6 +73,9 @@ export default function ProfileSettings() {
   return (
     <div className="settings-panel">
       <div>
+        <button onClick={() => window.history.back()}>❌</button>
+      </div>
+      <div>
         <h2>Profile</h2>
         <section>
           <h3>Profile Photo</h3>

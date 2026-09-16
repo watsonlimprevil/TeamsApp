@@ -20,7 +20,7 @@ export default function AppRouter() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
         <Route path="/profile" element={<ProfileSettings />} />
-        <Route path="/team/:id/settings" element={<SettingsPageWrapper />} />
+        <Route path="/settings" element={<SettingsPageWrapper />} />
       </Routes>
     </BrowserRouter>
   );

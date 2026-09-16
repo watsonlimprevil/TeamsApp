@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import WorkspaceSettings from "./WorskspaceSettings.jsx";
 import ProjectSettings from "./ProjectSettings.jsx";
 import TaskSettings from "./TaskSettings.jsx";
@@ -16,7 +16,11 @@ export default function SettingsPage({ workspaceId }) {
       <SettingsTabs section={section} setSection={setSection} />
 
       <div className="settings-body">
-        <SettingsContent section={section} workspaceId={workspaceId} />
+        <SettingsContent
+          section={section}
+          workspaceId={workspaceId}
+          onClose={() => setSection(null)}
+        />
       </div>
     </main>
   );
@@ -24,8 +28,15 @@ export default function SettingsPage({ workspaceId }) {
 
 /* ---------------------- PANEL WRAPPER ---------------------- */
 
-function SettingsPanel({ children }) {
-  return <div className="settings-panel">{children}</div>;
+function SettingsPanel({ children, onClose }) {
+  return (
+    <div className="settings-panel">
+      <button className="close-btn" onClick={onClose}>
+        ✕
+      </button>
+      {children}
+    </div>
+  );
 }
 
 /* ---------------------- TABS ---------------------- */
@@ -55,6 +66,7 @@ function SettingsTabs({ section, setSection }) {
       >
         Back
       </button>
+
       {tabs.map((t) => (
         <button
           key={t.key}
@@ -70,53 +82,53 @@ function SettingsTabs({ section, setSection }) {
 
 /* ---------------------- CONTENT SWITCHER ---------------------- */
 
-function SettingsContent({ section, workspaceId }) {
+function SettingsContent({ section, workspaceId, onClose }) {
   switch (section) {
     case "profile":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <ProfileSettings />
         </SettingsPanel>
       );
 
     case "workspace":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <WorkspaceSettings workspaceId={workspaceId} />
         </SettingsPanel>
       );
 
     case "projects":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <ProjectSettings workspaceId={workspaceId} />
         </SettingsPanel>
       );
 
     case "tasks":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <TaskSettings workspaceId={workspaceId} />
         </SettingsPanel>
       );
 
     case "appearance":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <AppearanceSettings />
         </SettingsPanel>
       );
 
     case "ai":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <AIAssistantSettings />
         </SettingsPanel>
       );
 
     case "danger":
       return (
-        <SettingsPanel>
+        <SettingsPanel onClose={onClose}>
           <DangerZoneSettings workspaceId={workspaceId} />
         </SettingsPanel>
       );
