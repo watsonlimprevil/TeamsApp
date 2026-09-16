@@ -7,6 +7,7 @@ import {
 import { authMiddleware } from "../middleware/auth.js";
 import multer from "multer";
 import cloudinary from "../utils/cloudinary.js";
+import { prisma } from "../prisma/client.js";
 const router = express.Router();
 const upload = multer({ dest: "uploads/" });
 
