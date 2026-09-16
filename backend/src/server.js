@@ -10,6 +10,7 @@ import dashboardRoutes from "./routes/dashboard.routes.js";
 import activityRoutes from "./routes/activity.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import workspceRoutes from "./routes/workspace.routes.js";
+import notificationRoutes from "./routes/notification.routes.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
 
@@ -35,6 +36,7 @@ app.use("/dashboard", dashboardRoutes);
 app.use("/api/user", userRoutes);
 app.use("/activity", activityRoutes);
 app.use("/workspace", workspceRoutes);
+app.use("/notify", notificationRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
