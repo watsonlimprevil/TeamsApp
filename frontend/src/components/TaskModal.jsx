@@ -13,7 +13,7 @@ export default function TaskModal({ task, onClose, refreshTasks }) {
     setSaving(true);
 
     try {
-      await api.put(`/tasks/${task.id}`, {
+      await api.put(`/tasks/${task.id}/update`, {
         title,
         description,
         dueDate: dueDate || null,

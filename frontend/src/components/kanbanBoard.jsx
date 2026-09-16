@@ -2,15 +2,15 @@ import { useState } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
-import TaskNotesModal from "./TaskNotesModal.jsx"; // ← NEW
+import TaskNotesModal from "./TaskNotesModal.jsx";
+import TaskModal from "./TaskModal.jsx";
 
 export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
   const [newTask, setNewTask] = useState("");
-  const [editingTask, setEditingTask] = useState(null);
-  const [editingTitle, setEditingTitle] = useState("");
+  const [editingTask, setEditingTask] = useState(null); // ← NEW (full modal)
   const [showSettings, setShowSettings] = useState(false);
 
-  const [selectedTask, setSelectedTask] = useState(null); // ← NEW
+  const [selectedTask, setSelectedTask] = useState(null); // notes modal
 
   const nav = useNavigate();
 
@@ -49,22 +49,9 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
     return status;
   };
 
-  const startRename = (task) => {
-    setEditingTask(task.id);
-    setEditingTitle(task.title);
-  };
-
-  const saveRename = async () => {
-    if (!editingTitle.trim()) return;
-
-    await api.put(`/tasks/${editingTask}`, { title: editingTitle });
-    setEditingTask(null);
-    refreshTasks();
-  };
-
   const deleteTask = async (taskId) => {
-    const res = await api.delete(`/tasks/${taskId}`);
-    await refreshTasks();
+    await api.delete(`/tasks/${taskId}`);
+    refreshTasks();
   };
 
   const columns = {
@@ -128,20 +115,16 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
                 }}
               >
                 <div className="task-title-row">
-                  {editingTask === task.id ? (
-                    <input
-                      value={editingTitle}
-                      onChange={(e) => setEditingTitle(e.target.value)}
-                      onKeyDown={(e) => e.key === "Enter" && saveRename()}
-                      onBlur={saveRename}
-                      autoFocus
-                    />
-                  ) : (
-                    <strong>{task.title}</strong>
-                  )}
+                  <strong>{task.title}</strong>
 
                   {task.notes && task.notes.trim() !== "" && (
                     <span className="task-has-notes">📝</span>
+                  )}
+
+                  {task.dueDate && (
+                    <span className="task-due-date">
+                      {new Date(task.dueDate).toLocaleDateString()}
+                    </span>
                   )}
                 </div>
 
@@ -153,7 +136,7 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
                 </button>
 
                 <div className="task-controls">
-                  <button onClick={() => startRename(task)}>✎</button>
+                  <button onClick={() => setEditingTask(task)}>⚙</button>
                   <button onClick={() => deleteTask(task.id)}>🗑</button>
 
                   <button
@@ -193,6 +176,14 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
           refreshTasks={refreshTasks}
           teamId={teamId}
           onClose={() => setSelectedTask(null)}
+        />
+      )}
+
+      {editingTask && (
+        <TaskModal
+          task={editingTask}
+          refreshTasks={refreshTasks}
+          onClose={() => setEditingTask(null)}
         />
       )}
     </div>
