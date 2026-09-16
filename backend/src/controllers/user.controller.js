@@ -1,5 +1,4 @@
 import { prisma } from "../prisma/client.js";
-
 export async function getProfile(req, res) {
   try {
     const userId = req.user.userId;

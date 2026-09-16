@@ -5,9 +5,25 @@ import {
   deleteAccount,
 } from "../controllers/user.controller.js";
 import { authMiddleware } from "../middleware/auth.js";
-
+import multer from "multer";
+import cloudinary from "../utils/cloudinary.js";
 const router = express.Router();
+const upload = multer({ dest: "uploads/" });
 
+router.post("/me/avatar", upload.single("avatar"), async (req, res) => {
+  try {
+    const result = await cloudinary.v2.uploader.upload(req.file.path);
+
+    await prisma.user.update({
+      where: { id: req.user.id },
+      data: { avatarUrl: result.secure_url },
+    });
+    res.json({ url: result.secure_url });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Upload failed" });
+  }
+});
 router.get("/me", authMiddleware, getProfile);
 router.put("/update", authMiddleware, updateProfile);
 router.delete("/account", authMiddleware, deleteAccount);
