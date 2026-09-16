@@ -46,7 +46,7 @@ export default function ProfileSettings() {
       console.error(err);
       alert("Failed to upload avatar");
     } finally {
-      setLoading(false);
+      setUploading(false);
     }
   }
   // Save profile changes
