@@ -7,7 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 enum TeamRole {
   owner
   admin
@@ -19,7 +18,7 @@ model User {
   email         String           @unique
   password      String
   name          String?
-  avatarUrl     String?          // <-- Add this
+  avatarUrl     String? // <-- Add this
   createdAt     DateTime         @default(now())
   refreshToken  String?
   role          String           @default("User")
@@ -29,18 +28,18 @@ model User {
   teams         TeamMembership[]
   UserTeam      UserTeam[]
   activity      Activity[]
+  notifications Notification[]
 }
 
-
 model Team {
-  id        Int              @id @default(autoincrement())
-  name      String
-  createdAt DateTime         @default(now())
-  projects  Project[]
-   description String?  // ← ADD THIS
-  Task      Task[]
-  members   TeamMembership[]
-  UserTeam  UserTeam[]
+  id          Int              @id @default(autoincrement())
+  name        String
+  createdAt   DateTime         @default(now())
+  projects    Project[]
+  description String? // ← ADD THIS
+  Task        Task[]
+  members     TeamMembership[]
+  UserTeam    UserTeam[]
 }
 
 model TeamMembership {
@@ -50,21 +49,21 @@ model TeamMembership {
   createdAt DateTime @default(now())
   role      TeamRole @default(member)
 
-  team      Team     @relation(fields: [teamId], references: [id])
-  user      User     @relation(fields: [userId], references: [id])
+  team Team @relation(fields: [teamId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
 
 model Project {
-  id        Int      @id @default(autoincrement())
-  name      String
-  createdAt DateTime @default(now())
-  teamId    Int
-  updatedAt DateTime @updatedAt
+  id          Int      @id @default(autoincrement())
+  name        String
+  createdAt   DateTime @default(now())
+  teamId      Int
+  updatedAt   DateTime @updatedAt
   description String?
-  ownerId   Int
-  owner     User     @relation(fields: [ownerId], references: [id])
-  team      Team     @relation(fields: [teamId], references: [id])
-  tasks     Task[]
+  ownerId     Int
+  owner       User     @relation(fields: [ownerId], references: [id])
+  team        Team     @relation(fields: [teamId], references: [id])
+  tasks       Task[]
 }
 
 model Task {
@@ -76,10 +75,10 @@ model Task {
   assignedTo  Int?
   completed   Boolean? @default(false)
   description String?
-  teamId      Int?     // optional
+  teamId      Int? // optional
   updatedAt   DateTime @updatedAt
-  ownerId     Int?     // optional
-  notes     String?   // ← NEW
+  ownerId     Int? // optional
+  notes       String? // ← NEW
   assigned    User?    @relation("TaskAssigned", fields: [assignedTo], references: [id])
   owner       User?    @relation("TaskOwner", fields: [ownerId], references: [id])
   project     Project  @relation(fields: [projectId], references: [id])
@@ -100,37 +99,37 @@ model Activity {
   userId    Int
   createdAt DateTime @default(now())
 
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
 
 model ProjectSettings {
-  id           Int      @id @default(autoincrement())
-  workspaceId  Int      @unique
-  defaultView  String   @default("kanban")
-  defaultColor String   @default("#4f46e5")
-  autoArchive  Boolean  @default(false)
+  id           Int     @id @default(autoincrement())
+  workspaceId  Int     @unique
+  defaultView  String  @default("kanban")
+  defaultColor String  @default("#4f46e5")
+  autoArchive  Boolean @default(false)
 
-  templates    Json     @default("[]")
-  permissions  Json     @default("{\"create\":\"everyone\",\"delete\":\"owner\",\"edit\":\"admins\"}")
+  templates   Json @default("[]")
+  permissions Json @default("{\"create\":\"everyone\",\"delete\":\"owner\",\"edit\":\"admins\"}")
 
-  sortBy       String   @default("created")
-  showArchived Boolean  @default(false)
+  sortBy       String  @default("created")
+  showArchived Boolean @default(false)
 }
 
 model TaskSettings {
-  id               Int     @id @default(autoincrement())
-  workspaceId      Int     @unique
+  id          Int @id @default(autoincrement())
+  workspaceId Int @unique
 
-  defaultView      String  @default("list")
-  sortBy           String  @default("priority")
+  defaultView String @default("list")
+  sortBy      String @default("priority")
 
-  priorityColors   Json    @default("{\"low\":\"#4ade80\",\"medium\":\"#facc15\",\"high\":\"#f97316\",\"critical\":\"#ef4444\"}")
+  priorityColors Json @default("{\"low\":\"#4ade80\",\"medium\":\"#facc15\",\"high\":\"#f97316\",\"critical\":\"#ef4444\"}")
 
   autoMoveCompleted Boolean @default(false)
   autoAssignCreator Boolean @default(true)
   autoDueDate       Int     @default(0)
 
-  notifications     Json    @default("{\"assigned\":true,\"updated\":false,\"completed\":false}")
+  notifications Json @default("{\"assigned\":true,\"updated\":false,\"completed\":false}")
 }
 
 model Notification {
@@ -140,5 +139,5 @@ model Notification {
   createdAt DateTime @default(now())
   read      Boolean  @default(false)
 
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
