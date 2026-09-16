@@ -56,3 +56,16 @@ export async function deleteAccount(req, res) {
     res.status(500).json({ error: "Failed to delete account" });
   }
 }
+
+export async function getUploaded(req, res) {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.userId },
+      select: { avatarUrl: true },
+    });
+    res.json({ avatarUrl: user.avatarUrl });
+  } catch (err) {
+    console.error("Failed to load avatar:", err);
+    res.status(500).json({ error: "Failed to load avatar" });
+  }
+}

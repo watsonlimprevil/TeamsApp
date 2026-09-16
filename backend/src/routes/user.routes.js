@@ -3,6 +3,7 @@ import {
   getProfile,
   updateProfile,
   deleteAccount,
+  getUploaded,
 } from "../controllers/user.controller.js";
 import { authMiddleware } from "../middleware/auth.js";
 import multer from "multer";
@@ -30,6 +31,7 @@ router.post(
     }
   },
 );
+router.get("/avatar", authMiddleware, getUploaded);
 router.get("/me", authMiddleware, getProfile);
 router.put("/update", authMiddleware, updateProfile);
 router.delete("/account", authMiddleware, deleteAccount);
