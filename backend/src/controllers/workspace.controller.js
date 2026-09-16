@@ -1,7 +1,7 @@
 import { prisma } from "../prisma/client.js";
 import { logActivity } from "../utils/logActivity.js";
 import { loginUser } from "./auth.controller.js";
-
+import { createNotification } from "../services/notification.service.js";
 // -------------------------------------------------------------
 // 1. Workspace Overview
 // -------------------------------------------------------------

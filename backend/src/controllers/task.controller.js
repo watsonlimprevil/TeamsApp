@@ -256,3 +256,42 @@ export const completeTask = async (req, res) => {
     return res.status(500).json({ message: "Error completing tasks" });
   }
 };
+
+export const updateTask = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const { title, description, dueDate } = req.body;
+    const task = await prisma.task.findUnique({
+      where: { id: Number(taskId) },
+      include: { project: true },
+    });
+    if (!task) return req.status(404).json({ message: "Task not found" });
+
+    const membership = await prisma.teamMembership.findFirst({
+      where: {
+        userId: req.user.userId,
+        teamId: task.project.teamId,
+      },
+    });
+    if (!membership)
+      return res.status(403).json({ message: "Not a member of this team" });
+
+    const updated = await prisma.task.update({
+      where: { id: Number(taskId) },
+      data: {
+        title,
+        description,
+        dueDate: dueDate ? new Date(dueDate) : null,
+      },
+    });
+
+    await logActivity(
+      req.user.userId,
+      `Updated task ${taskId} (title/description/dueDate)`,
+    );
+    return res.json(updated);
+  } catch (err) {
+    console.error("Failed to update  task:", err);
+    return res.status(500).json({ message: "Error updating tasks" });
+  }
+};

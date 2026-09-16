@@ -15,6 +15,7 @@ import {
   completeTask,
   deleteTask,
   updateTaskNotes,
+  updateTask,
 } from "../controllers/task.controller.js";
 
 const router = express.Router();
@@ -41,6 +42,7 @@ router.put("/settings/:workspaceId", authMiddleware, updateTaskSettings);
 // Update task title
 router.put("/:taskId", authMiddleware, updateTaskTitle);
 
+router.put("/:taskId/update", authMiddleware, updateTask);
 // Assign a task to a user
 router.put("/:taskId/assign", authMiddleware, assignTask);
 
