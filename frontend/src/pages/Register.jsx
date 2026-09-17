@@ -27,24 +27,137 @@ export default function Register() {
   }
 
   return (
-    <div className="registration-page">
-      <input
-        value={name}
-        placeholder="enter name"
-        onChange={(e) => setName(e.target.value)}
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundImage: "url('/login-wallpaper.jpg')", // ⭐ your wallpaper
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        position: "relative",
+        padding: "20px",
+      }}
+    >
+      {/* ⭐ Dark overlay for readability */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "rgba(0,0,0,0.55)",
+          backdropFilter: "blur(2px)",
+        }}
       />
-      <input
-        value={email}
-        type="email"
-        placeholder="enter email"
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <input
-        value={password}
-        type="password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button onClick={handleSignup}>Register</button>
+
+      {/* ⭐ Registration Card */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          maxWidth: "420px",
+          background: "rgba(0,0,0,0.65)",
+          backdropFilter: "blur(12px)",
+          padding: "40px",
+          borderRadius: "16px",
+          boxShadow: "0px 8px 25px rgba(0,0,0,0.45)",
+          color: "white",
+        }}
+      >
+        <h1
+          style={{
+            marginBottom: "25px",
+            textAlign: "center",
+            fontSize: "32px",
+            fontWeight: "700",
+            letterSpacing: "1px",
+          }}
+        >
+          Create Account
+        </h1>
+
+        <input
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "15px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
+
+        <input
+          placeholder="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "15px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
+
+        <input
+          placeholder="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "20px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
+
+        <button
+          onClick={handleSignup}
+          style={{
+            width: "100%",
+            padding: "14px",
+            borderRadius: "10px",
+            border: "none",
+            background: "linear-gradient(135deg, #6a11cb, #2575fc)",
+            color: "white",
+            fontSize: "18px",
+            fontWeight: "600",
+            cursor: "pointer",
+            transition: "0.2s",
+          }}
+        >
+          Register
+        </button>
+
+        <span
+          onClick={() => nav("/")}
+          style={{
+            display: "block",
+            marginTop: "20px",
+            textAlign: "center",
+            cursor: "pointer",
+            color: "#cfcfcf",
+            fontSize: "15px",
+          }}
+        >
+          Already have an account? Login
+        </span>
+      </div>
     </div>
   );
 }
