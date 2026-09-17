@@ -1,5 +1,7 @@
 import { prisma } from "../prisma/client.js";
 import { logActivity } from "../utils/logActivity.js";
+import { prisma } from "../prisma/client.js";
+import cloudinary from "../utils/cloudinary.js";
 export const createTeam = async (req, res) => {
   try {
     const { name } = req.body;
@@ -250,5 +252,31 @@ export const transferTeamOwner = async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: "Error transferring ownership" });
+  }
+};
+
+export const updateTeamBackground = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    if (!req.file) {
+      return res.status(400).json({ message: "no file uploade" });
+    }
+
+    const result = await cloudinary.v2.uploader.upload(req.file.path, {
+      folder: "team-background",
+    });
+
+    const updatedTeam = await prisma.team.update({
+      where: { id: teamId },
+      data: { backgroundUrl: result.secure_url },
+    });
+
+    return res.json({
+      message: "Backgroud updated",
+      backgroundUrl: updateTeam.backgroundUrl,
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Background upload failed" });
   }
 };
