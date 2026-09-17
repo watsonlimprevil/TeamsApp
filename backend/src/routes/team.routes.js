@@ -7,6 +7,7 @@ import {
   addTeamMember,
   getTeamMembers,
   deleteTeam,
+  updateTeamBackground,
 } from "../controllers/team.controller.js";
 import { updateTaskNotes } from "../controllers/task.controller.js";
 import { requireTeamAdmin } from "../middleware/requireTeamAdmin.js";
@@ -62,5 +63,11 @@ router.put(
   "/:teamId/projects/:projectId/tasks/:taskId/notes",
   authMiddleware,
   updateTaskNotes,
+);
+
+router.post(
+  "/:teamId/background",
+  Upload.single("background"),
+  updateTeamBackground,
 );
 export default router;
