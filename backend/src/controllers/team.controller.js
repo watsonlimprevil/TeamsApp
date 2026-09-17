@@ -1,6 +1,5 @@
 import { prisma } from "../prisma/client.js";
 import { logActivity } from "../utils/logActivity.js";
-import { prisma } from "../prisma/client.js";
 import cloudinary from "../utils/cloudinary.js";
 export const createTeam = async (req, res) => {
   try {
