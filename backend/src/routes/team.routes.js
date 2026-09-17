@@ -64,10 +64,11 @@ router.put(
   authMiddleware,
   updateTaskNotes,
 );
+import upload from "../middleware/upload.js";
 
 router.post(
   "/:teamId/background",
-  Upload.single("background"),
+  upload.single("background"),
   updateTeamBackground,
 );
 export default router;

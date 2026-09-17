@@ -257,8 +257,9 @@ export const transferTeamOwner = async (req, res) => {
 export const updateTeamBackground = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
+
     if (!req.file) {
-      return res.status(400).json({ message: "no file uploade" });
+      return res.status(400).json({ message: "No file uploaded" });
     }
 
     const result = await cloudinary.v2.uploader.upload(req.file.path, {
@@ -271,8 +272,8 @@ export const updateTeamBackground = async (req, res) => {
     });
 
     return res.json({
-      message: "Backgroud updated",
-      backgroundUrl: updateTeam.backgroundUrl,
+      message: "Background updated",
+      backgroundUrl: updatedTeam.backgroundUrl,
     });
   } catch (err) {
     console.error(err);
