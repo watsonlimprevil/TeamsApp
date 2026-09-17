@@ -10,6 +10,7 @@ export default function Team() {
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
   const [memberEmail, setMemberEmail] = useState("");
+  const background = team.backgroundUrl || "/team-default-bg .jpg";
 
   // You MUST know your role in this team
   // You already fetch team details, so team.role is available
@@ -99,9 +100,31 @@ export default function Team() {
       </div>
 
       {team && (
-        <div>
-          <h1>{team.name}</h1>
-          <p>Created: {new Date(team.createdAt).toLocaleDateString()}</p>
+        <div
+          className="team-cover"
+          style={{
+            backgroundImage: `url(${background})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            height: "220px",
+            borderRadius: "12px",
+            position: "relative",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              bottom: "20px",
+              left: "20px",
+              color: "white",
+              fontSize: "28px",
+              fontWeight: "600",
+              textShadow: "0px 2px 6px rgba(0,0,0,0.4)",
+            }}
+          >
+            {team.name}
+          </div>
         </div>
       )}
 
