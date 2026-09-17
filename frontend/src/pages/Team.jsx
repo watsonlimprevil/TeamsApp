@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
 import { Link, useParams } from "react-router-dom";
 import TeamMemberRow from "../components/TeamMemberRow";
@@ -10,11 +10,29 @@ export default function Team() {
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
   const [memberEmail, setMemberEmail] = useState("");
-  const background = team.backgroundUrl || "/team-default-bg .jpg";
+  const background = team?.backgroundUrl || "/team-default-bg.jpg";
+  const fileInputRef = useRef(null);
+  function triggerUpload() {
+    fileInputRef.current.click();
+  }
 
   // You MUST know your role in this team
   // You already fetch team details, so team.role is available
   const teamRole = team?.role; // owner/admin/member
+
+  async function handleBackgroundUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("background", file);
+
+    const res = await api.post(`/teams/${team.id}/background`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    setTeam((prev) => ({ ...prev, backgroundUrl: res.data.backgroundUrl }));
+  }
 
   useEffect(() => {
     api.get(`/teams/${id}`).then((res) => setTeam(res.data));
@@ -102,6 +120,7 @@ export default function Team() {
       {team && (
         <div
           className="team-cover"
+          onClick={triggerUpload}
           style={{
             backgroundImage: `url(${background})`,
             backgroundSize: "cover",
@@ -127,6 +146,13 @@ export default function Team() {
           </div>
         </div>
       )}
+      <input
+        type="file"
+        accept="image/*"
+        ref={fileInputRef}
+        style={{ display: "none" }}
+        onChange={handleBackgroundUpload}
+      />
 
       <h1>Projects</h1>
       <div className="project-form">

@@ -1,7 +1,6 @@
 import { useState, useContext } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
-
 import { AuthContext } from "../context/AuthContext";
 
 export default function Login() {
@@ -18,17 +17,106 @@ export default function Login() {
   };
 
   return (
-    <div className="login-page">
-      <h1>Login</h1>
-      <input placeholder="email" onChange={(e) => setEmail(e.target.value)} />
-      <input
-        placeholder="password"
-        type="password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button onClick={handlelogin}>Login</button>
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundImage: "url('/login-wallpaper.jpg')", // ⭐ your wallpaper here
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        padding: "20px",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "420px",
+          background: "rgba(0,0,0,0.65)",
+          backdropFilter: "blur(10px)",
+          padding: "40px",
+          borderRadius: "16px",
+          boxShadow: "0px 8px 25px rgba(0,0,0,0.4)",
+          color: "white",
+        }}
+      >
+        <h1
+          style={{
+            marginBottom: "25px",
+            textAlign: "center",
+            fontSize: "32px",
+            fontWeight: "700",
+          }}
+        >
+          Login
+        </h1>
 
-      <span onClick={() => nav("/register")}>Dont have a account</span>
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "15px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
+
+        <input
+          placeholder="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "20px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
+
+        <button
+          onClick={handlelogin}
+          style={{
+            width: "100%",
+            padding: "14px",
+            borderRadius: "10px",
+            border: "none",
+            background: "linear-gradient(135deg, #6a11cb, #2575fc)",
+            color: "white",
+            fontSize: "18px",
+            fontWeight: "600",
+            cursor: "pointer",
+            transition: "0.2s",
+          }}
+        >
+          Login
+        </button>
+
+        <span
+          onClick={() => nav("/register")}
+          style={{
+            display: "block",
+            marginTop: "20px",
+            textAlign: "center",
+            cursor: "pointer",
+            color: "#cfcfcf",
+            fontSize: "15px",
+          }}
+        >
+          Don’t have an account? Register
+        </span>
+      </div>
     </div>
   );
 }

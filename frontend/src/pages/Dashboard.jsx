@@ -13,6 +13,7 @@ export default function Dashboard() {
   const [projectTeam, setProjectTeam] = useState("");
   const [stats, setStats] = useState(null);
   const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
 
   const [openMenu, setOpenMenu] = useState(false);
   useEffect(() => {
@@ -21,6 +22,7 @@ export default function Dashboard() {
     api.get("/projects/my").then((res) => setProjects(res.data));
     api.get("/activity/my").then((res) => setActivity(res.data));
     api.get("/api/user/avatar").then((res) => setUser(res.data));
+    api.get("/api/user/me").then((res) => setProfile(res.data));
   }, []);
 
   const createTeam = async () => {
@@ -59,8 +61,9 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="dashboard">
-      <h1>Dashboard</h1>
+    <div className="dashboard-hero">
+      <h1>Welcome back {profile?.name} !</h1>
+      <p>Your workspace overview</p>
 
       <div className="user-avatar" onClick={() => setOpenMenu(!openMenu)}>
         {user && (
