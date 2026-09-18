@@ -12,6 +12,7 @@ import userRoutes from "./routes/user.routes.js";
 import workspceRoutes from "./routes/workspace.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
 import assistantRoutes from "./routes/assistant.routes.js";
+import settingsRoutes from "./routes/settingsRoutes.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
 
@@ -36,6 +37,7 @@ app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/dashboard", dashboardRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/settings", settingsRoutes);
 app.use("/activity", activityRoutes);
 app.use("/workspace", workspceRoutes);
 app.use("/notify", notificationRoutes);
