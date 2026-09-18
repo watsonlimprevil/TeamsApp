@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { Link } from "react-router-dom";
-
+import AssistantBubble from "../components/AssistantBubble";
+import AssistantWindow from "../components/AssistantWindow";
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
   const [projects, setProjects] = useState([]);
@@ -14,6 +15,10 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+
+  const userState =
+    teams.length === 0 && projects.length === 0 ? "empty" : "active";
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   const [openMenu, setOpenMenu] = useState(false);
   useEffect(() => {
@@ -206,6 +211,14 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+      )}
+      {assistantOpen ? (
+        <AssistantWindow
+          userState={userState}
+          onClose={() => setAssistantOpen(false)}
+        />
+      ) : (
+        <AssistantBubble onOpen={() => setAssistantOpen(true)} />
       )}
     </div>
   );
