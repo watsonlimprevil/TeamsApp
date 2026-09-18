@@ -81,3 +81,26 @@ export const getMe = async (req, res) => {
     return res.status(500).json({ message: "Error fetching profile" });
   }
 };
+
+export const changePassword = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { oldPassword, newPassword } = req.body;
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+
+    const valid = await bcrypt.compare(oldPassword, user.password);
+    if (!valid)
+      return res.status(400).json({ message: "password doesnt match" });
+
+    const hashed = await bcrypt.hash(newPassword, 10);
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { password: hashed },
+    });
+
+    res.json({ message: "Password updated successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to update password" });
+  }
+};
