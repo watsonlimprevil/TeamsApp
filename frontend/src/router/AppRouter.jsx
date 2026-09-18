@@ -1,6 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AppSettings from "../pages/AppSettings";
 import KanbanBoard from "../components/kanbanBoard";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
@@ -21,6 +20,7 @@ export default function AppRouter() {
         <Route path="/project/:id" element={<Project />} />
         <Route path="/profile" element={<ProfileSettings />} />
         <Route path="team/:id/settings" element={<SettingsPageWrapper />} />
+        <Route path="/settings" element={<AppSettings />} />
       </Routes>
     </BrowserRouter>
   );
