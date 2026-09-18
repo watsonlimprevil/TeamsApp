@@ -25,7 +25,7 @@ export const getDashboardStats = async (req, res) => {
         project: {
           ownerId: userId,
         },
-        completed: true,
+        status: "done", // 👈 THIS FIXES YOUR DASHBOARD
       },
     });
 
