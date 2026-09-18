@@ -3,6 +3,10 @@ import api from "../api/axios";
 import { Link } from "react-router-dom";
 import AssistantBubble from "../components/AssistantBubble";
 import AssistantWindow from "../components/AssistantWindow";
+
+// ⭐ FIXED IMPORT
+import OnboardingModal from "../components/OnboardingModal.jsx";
+
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
   const [projects, setProjects] = useState([]);
@@ -14,13 +18,17 @@ export default function Dashboard() {
   const [projectTeam, setProjectTeam] = useState("");
   const [stats, setStats] = useState(null);
   const [user, setUser] = useState(null);
+  const [done, setDone] = useState("");
   const [profile, setProfile] = useState(null);
+
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   const userState =
     teams.length === 0 && projects.length === 0 ? "empty" : "active";
-  const [assistantOpen, setAssistantOpen] = useState(false);
 
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
+
   useEffect(() => {
     api.get("/dashboard/stats").then((res) => setStats(res.data));
     api.get("/teams/my").then((res) => setTeams(res.data));
@@ -29,6 +37,16 @@ export default function Dashboard() {
     api.get("/api/user/avatar").then((res) => setUser(res.data));
     api.get("/api/user/me").then((res) => setProfile(res.data));
   }, []);
+
+  // ⭐ FIXED ONBOARDING CHECK — runs AFTER teams/projects load
+  useEffect(() => {
+    const userState =
+      teams?.length === 0 && projects?.length === 0 ? "empty" : "active";
+
+    if (userState === "empty" && !localStorage.getItem("onboardingDone")) {
+      setShowOnboarding(true);
+    }
+  }, [teams, projects]);
 
   const createTeam = async () => {
     if (!teamName.trim()) return;
@@ -67,6 +85,16 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard-hero">
+      {/* ⭐ FIXED LOCALSTORAGE KEY */}
+      {showOnboarding && (
+        <OnboardingModal
+          onFinish={() => {
+            localStorage.setItem("onboardingDone", "true");
+            setShowOnboarding(false);
+          }}
+        />
+      )}
+
       <h1>Welcome back {profile?.name} !</h1>
       <p>Your workspace overview</p>
 
@@ -79,6 +107,7 @@ export default function Dashboard() {
           />
         )}
       </div>
+
       {openMenu && (
         <div className="user-dropdown">
           <Link to={"/profile"} className="dropdown-item">
@@ -96,7 +125,6 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* QUICK STATS */}
       {stats && (
         <div className="card">
           <h2>Quick Stats</h2>
@@ -109,7 +137,6 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* CREATE TEAM */}
       <div className="card">
         <h2>Create Team</h2>
         <div className="form-row">
@@ -123,7 +150,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* CREATE PROJECT BUTTON */}
       <div className="card">
         <h2>Your Projects</h2>
         <button className="accent-btn" onClick={() => setProjectModal(true)}>
@@ -140,7 +166,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* TEAMS */}
       <div className="card">
         <h2>Your Teams</h2>
         <div className="list">
@@ -159,7 +184,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ACTIVITY FEED */}
       <div className="card">
         <h2>Recent Activity</h2>
         {activity.length === 0 && <p>No recent activity.</p>}
@@ -172,7 +196,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* CREATE PROJECT MODAL */}
       {projectModal && (
         <div className="modal">
           <div className="modal-content">
@@ -212,6 +235,7 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
       {assistantOpen ? (
         <AssistantWindow
           userState={userState}
