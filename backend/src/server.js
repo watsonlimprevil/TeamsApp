@@ -30,6 +30,7 @@ app.use(
 
 app.use(cookieParser());
 app.use("/auth", authRoutes);
+app.use("/assistant", assistantRoutes);
 app.use("/teams", teamRoutes);
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
@@ -38,7 +39,6 @@ app.use("/api/user", userRoutes);
 app.use("/activity", activityRoutes);
 app.use("/workspace", workspceRoutes);
 app.use("/notify", notificationRoutes);
-app.use("/assistant", activityRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));

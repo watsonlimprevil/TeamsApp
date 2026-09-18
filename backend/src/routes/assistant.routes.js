@@ -1,11 +1,11 @@
 import express from "express";
-import { authMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth.js";
 import OpenAI from "openai";
 import { prisma } from "../prisma/client.js";
 
 const router = express.Router();
 
-const openai = new OpenAI({ apikey: process.env.OPENAI_KEY });
+const openai = new OpenAI({ apiKey: process.env.OPENAI_KEY });
 
 router.post("/ask", authMiddleware, async (req, res) => {
   try {
@@ -22,24 +22,26 @@ router.post("/ask", authMiddleware, async (req, res) => {
       include: { tasks: true },
     });
 
-    const activity = prisma.activity.findMany({
+    const activity = await prisma.activity.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
       take: 20,
     });
-    const context = `
-        User message : ${message}  
-        User Teams : ${JSON.stringify(teams)} 
-        User Projects : ${JSON.stringify(projects)} 
-        User Activity: ${JSON.stringify(activity)}`;
 
-    const completion = await openai.chat.completion.create({
-      model: "gpt-40-mini",
+    const context = `
+User message: ${message}
+User Teams: ${JSON.stringify(teams)}
+User Projects: ${JSON.stringify(projects)}
+User Activity: ${JSON.stringify(activity)}
+    `;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
       messages: [
         {
           role: "system",
           content:
-            "You are a helpful assistant inside a project management app",
+            "You are a helpful assistant inside a project management app.",
         },
         { role: "user", content: context },
       ],
@@ -48,7 +50,7 @@ router.post("/ask", authMiddleware, async (req, res) => {
     res.json({ reply: completion.choices[0].message.content });
   } catch (error) {
     console.error(error);
-    req.statusCode(500).json({ message: "AI failed" });
+    res.status(500).json({ message: "AI failed" });
   }
 });
 
