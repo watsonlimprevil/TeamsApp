@@ -1,204 +1,83 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
+import { useState } from "react";
+import api from "../api/axios";
 
 export default function AppSettings() {
-  const [profile, setProfile] = useState({
-    name: "",
-    email: "",
-    avatarUrl: "",
+  const [passwordForm, setPasswordForm] = useState({
+    oldPassword: "",
+    newPassword: "",
   });
 
-  const [preferences, setPreferences] = useState({
-    theme: "light",
-    accentColor: "#6366f1",
-  });
+  // -------------------------------
+  // ACCOUNT HANDLERS (clean architecture)
+  // -------------------------------
 
-  const [notifications, setNotifications] = useState({
-    emailUpdates: true,
-    taskUpdates: true,
-    teamInvites: true,
-  });
-
-  const [aiSettings, setAiSettings] = useState({
-    aiAssistantEnabled: true,
-  });
-
-  // Fetch user settings on mount
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await axios.get("/api/settings/global");
-        const data = res.data;
-
-        setProfile(data.profile);
-        setPreferences(data.preferences);
-        setNotifications(data.notifications);
-        setAiSettings(data.aiSettings);
-      } catch (err) {
-        console.error("Failed to load settings", err);
-      }
-    };
-
-    fetchSettings();
-  }, []);
-
-  const handleSave = async () => {
+  const handleChangePassword = async () => {
     try {
-      await axios.put("/api/settings/global", {
-        profile,
-        preferences,
-        notifications,
-        aiSettings,
-      });
-
-      alert("Settings saved successfully");
+      await api.put("/auth/change-password", passwordForm);
+      alert("Password changed successfully");
+      setPasswordForm({ oldPassword: "", newPassword: "" });
     } catch (err) {
-      console.error("Failed to save settings", err);
-      alert("Failed to save settings");
+      alert("Failed to change password");
     }
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
+    window.location.href = "/";
+  };
+
+  const handleDeleteAccount = async () => {
+    try {
+      await api.delete("/auth/delete-account");
+      localStorage.clear();
+      window.location.href = "/";
+    } catch (err) {
+      alert("Failed to delete account");
+    }
+  };
+
+  // -------------------------------
+  // JSX
+  // -------------------------------
+
   return (
-    <div className="settings-page">
-      <h1 className="settings-title">Settings</h1>
+    <section className="settings-section">
+      <h2>Account</h2>
 
-      {/* Profile Section */}
-      <section className="settings-section">
-        <h2>Profile</h2>
+      <div className="settings-field">
+        <label>Old Password</label>
+        <input
+          type="password"
+          value={passwordForm.oldPassword}
+          onChange={(e) =>
+            setPasswordForm({ ...passwordForm, oldPassword: e.target.value })
+          }
+        />
+      </div>
 
-        <div className="settings-field">
-          <label>Name</label>
-          <input
-            type="text"
-            value={profile.name}
-            onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-          />
-        </div>
+      <div className="settings-field">
+        <label>New Password</label>
+        <input
+          type="password"
+          value={passwordForm.newPassword}
+          onChange={(e) =>
+            setPasswordForm({ ...passwordForm, newPassword: e.target.value })
+          }
+        />
+      </div>
 
-        <div className="settings-field">
-          <label>Email</label>
-          <input
-            type="email"
-            value={profile.email}
-            onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-          />
-        </div>
-
-        <div className="settings-field">
-          <label>Avatar URL</label>
-          <input
-            type="text"
-            value={profile.avatarUrl}
-            onChange={(e) =>
-              setProfile({ ...profile, avatarUrl: e.target.value })
-            }
-          />
-        </div>
-      </section>
-
-      {/* Preferences Section */}
-      <section className="settings-section">
-        <h2>Preferences</h2>
-
-        <div className="settings-field">
-          <label>Theme</label>
-          <select
-            value={preferences.theme}
-            onChange={(e) =>
-              setPreferences({ ...preferences, theme: e.target.value })
-            }
-          >
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-            <option value="system">System</option>
-          </select>
-        </div>
-
-        <div className="settings-field">
-          <label>Accent Color</label>
-          <input
-            type="color"
-            value={preferences.accentColor}
-            onChange={(e) =>
-              setPreferences({
-                ...preferences,
-                accentColor: e.target.value,
-              })
-            }
-          />
-        </div>
-      </section>
-
-      {/* Notifications Section */}
-      <section className="settings-section">
-        <h2>Notifications</h2>
-
-        <div className="settings-toggle">
-          <label>Email Updates</label>
-          <input
-            type="checkbox"
-            checked={notifications.emailUpdates}
-            onChange={(e) =>
-              setNotifications({
-                ...notifications,
-                emailUpdates: e.target.checked,
-              })
-            }
-          />
-        </div>
-
-        <div className="settings-toggle">
-          <label>Task Updates</label>
-          <input
-            type="checkbox"
-            checked={notifications.taskUpdates}
-            onChange={(e) =>
-              setNotifications({
-                ...notifications,
-                taskUpdates: e.target.checked,
-              })
-            }
-          />
-        </div>
-
-        <div className="settings-toggle">
-          <label>Team Invites</label>
-          <input
-            type="checkbox"
-            checked={notifications.teamInvites}
-            onChange={(e) =>
-              setNotifications({
-                ...notifications,
-                teamInvites: e.target.checked,
-              })
-            }
-          />
-        </div>
-      </section>
-
-      {/* AI Assistant Section */}
-      <section className="settings-section">
-        <h2>AI Assistant</h2>
-
-        <div className="settings-toggle">
-          <label>Enable AI Assistant</label>
-          <input
-            type="checkbox"
-            checked={aiSettings.aiAssistantEnabled}
-            onChange={(e) =>
-              setAiSettings({
-                ...aiSettings,
-                aiAssistantEnabled: e.target.checked,
-              })
-            }
-          />
-        </div>
-      </section>
-
-      {/* Save Button */}
-      <button className="settings-save-btn" onClick={handleSave}>
-        Save Settings
+      <button className="settings-btn" onClick={handleChangePassword}>
+        Change Password
       </button>
-    </div>
+
+      <button className="settings-btn" onClick={handleLogout}>
+        Logout
+      </button>
+
+      <button className="danger-btn" onClick={handleDeleteAccount}>
+        Delete Account
+      </button>
+    </section>
   );
 }

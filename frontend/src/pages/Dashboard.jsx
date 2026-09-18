@@ -3,7 +3,7 @@ import api from "../api/axios";
 import { Link } from "react-router-dom";
 import AssistantBubble from "../components/AssistantBubble";
 import AssistantWindow from "../components/AssistantWindow";
-import { Link } from "react-router-dom";
+
 // ⭐ FIXED IMPORT
 import OnboardingModal from "../components/OnboardingModal.jsx";
 
