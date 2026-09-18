@@ -1,12 +1,15 @@
+import { useState } from "react";
+import api from "../api/axios";
+
 const btnStyle = {
   width: "100%",
   padding: "10px",
   marginBottom: "10px",
   borderRadius: "10px",
   border: "none",
-  backgroud: "#1e1e1e",
+  background: "#1e1e1e",
   color: "white",
-  cursor: " pointer",
+  cursor: "pointer",
   fontSize: "14px",
 };
 
@@ -14,15 +17,38 @@ export default function AssistantWindow({ userState, onClose }) {
   const messages =
     userState === "empty"
       ? [
-          "Hey! looks like youre just getting started",
-          "You dont have any teams or projects yet",
-          "Want help created your first team or projects",
+          "Hey! Looks like you're just getting started.",
+          "You don't have any teams or projects yet.",
+          "Want help creating your first team or project?",
         ]
       : [
           "Welcome back!",
           "Need help with your teams or projects?",
-          "I can suggest actions to keep things moving",
+          "I can suggest actions to keep things moving.",
         ];
+
+  const [input, setInput] = useState("");
+  const [reply, setReply] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  async function askAI(customMessage) {
+    try {
+      setLoading(true);
+
+      const messageToSend = customMessage || input;
+
+      const res = await api.post("/assistant/ask", {
+        message: messageToSend,
+      });
+
+      setReply(res.data.reply);
+      setInput("");
+    } catch (err) {
+      setReply("Something went wrong talking to the assistant.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div
@@ -36,7 +62,7 @@ export default function AssistantWindow({ userState, onClose }) {
         padding: "20px",
         borderRadius: "16px",
         color: "white",
-        boxShadow: "opx 8px 25px rgba(0,0,0,0.45)",
+        boxShadow: "0px 8px 25px rgba(0,0,0,0.45)",
         zIndex: 60,
       }}
     >
@@ -49,26 +75,114 @@ export default function AssistantWindow({ userState, onClose }) {
       >
         Assistant
       </div>
-      {messages.msp((m, i) => (
+
+      {messages.map((m, i) => (
         <div key={i} style={{ marginBottom: "8px", fontSize: "14px" }}>
           {m}
         </div>
       ))}
+
       {userState === "empty" ? (
         <>
-          <button style={btnStyle}>Create Your first Team</button>
-          <button style={btnStyle}>Create your first Project</button>
-          <button style={btnStyle}>Show me around</button>
+          <button
+            style={btnStyle}
+            onClick={() => askAI("Help me create my first team")}
+          >
+            Create your first team
+          </button>
+
+          <button
+            style={btnStyle}
+            onClick={() => askAI("Help me create my first project")}
+          >
+            Create your first project
+          </button>
+
+          <button
+            style={btnStyle}
+            onClick={() => askAI("Show me around the app")}
+          >
+            Show me around
+          </button>
         </>
       ) : (
         <>
-          <button style={btnStyle}>Suggest new actions</button>
-          <button style={btnStyle}>Summarize my activity</button>
-          <button style={btnStyle}>Help plan a proiject</button>
+          <button
+            style={btnStyle}
+            onClick={() =>
+              askAI("Suggest next actions for my teams and projects")
+            }
+          >
+            Suggest next actions
+          </button>
+
+          <button
+            style={btnStyle}
+            onClick={() => askAI("Summarize my recent activity")}
+          >
+            Summarize my activity
+          </button>
+
+          <button
+            style={btnStyle}
+            onClick={() => askAI("Help me plan a project")}
+          >
+            Help plan a project
+          </button>
         </>
       )}
+
+      {/* AI Reply */}
+      {reply && (
+        <div
+          style={{
+            marginTop: "15px",
+            padding: "12px",
+            background: "rgba(255,255,255,0.1)",
+            borderRadius: "10px",
+            fontSize: "14px",
+            lineHeight: "1.4",
+          }}
+        >
+          {reply}
+        </div>
+      )}
+
+      {/* Input + Ask AI */}
+      <div style={{ marginTop: "15px" }}>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask me anything..."
+          style={{
+            width: "100%",
+            padding: "10px",
+            borderRadius: "10px",
+            border: "none",
+            marginBottom: "10px",
+            fontSize: "14px",
+          }}
+        />
+
+        <button
+          onClick={() => askAI()}
+          style={{
+            width: "100%",
+            padding: "10px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#2575fc",
+            color: "white",
+            cursor: "pointer",
+            fontSize: "14px",
+          }}
+        >
+          {loading ? "Thinking..." : "Ask AI"}
+        </button>
+      </div>
+
       <button
-        onClick={onclose}
+        onClick={onClose}
         style={{
           marginTop: "10px",
           background: "transparent",
