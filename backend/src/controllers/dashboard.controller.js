@@ -3,6 +3,7 @@ import { prisma } from "../prisma/client.js";
 export const getDashboardStats = async (req, res) => {
   try {
     const userId = req.user.userId;
+
     const team = await prisma.teamMembership.count({
       where: { userId },
     });
@@ -12,12 +13,22 @@ export const getDashboardStats = async (req, res) => {
     });
 
     const tasks = await prisma.task.count({
-      where: { ownerId: userId },
+      where: {
+        project: {
+          ownerId: userId,
+        },
+      },
     });
 
     const tasksCompleted = await prisma.task.count({
-      where: { ownerId: userId, status: "Done" },
+      where: {
+        project: {
+          ownerId: userId,
+        },
+        status: "Done",
+      },
     });
+
     return res.json({
       team,
       projects,

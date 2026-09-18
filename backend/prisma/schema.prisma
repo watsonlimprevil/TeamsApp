@@ -85,7 +85,6 @@ model Task {
   project     Project  @relation(fields: [projectId], references: [id])
   Team        Team?    @relation(fields: [teamId], references: [id])
   dueDate DateTime?
-
 }
 
 model UserTeam {
