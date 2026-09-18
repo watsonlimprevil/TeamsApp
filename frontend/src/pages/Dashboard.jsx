@@ -3,7 +3,7 @@ import api from "../api/axios";
 import { Link } from "react-router-dom";
 import AssistantBubble from "../components/AssistantBubble";
 import AssistantWindow from "../components/AssistantWindow";
-
+import { Link } from "react-router-dom";
 // ⭐ FIXED IMPORT
 import OnboardingModal from "../components/OnboardingModal.jsx";
 
@@ -97,6 +97,7 @@ export default function Dashboard() {
 
       <h1>Welcome back {profile?.name} !</h1>
       <p>Your workspace overview</p>
+      <Link to={"/settings"}>Settings</Link>
 
       <div className="user-avatar" onClick={() => setOpenMenu(!openMenu)}>
         {user && (
