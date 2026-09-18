@@ -18,7 +18,7 @@ router.post("/ask", authMiddleware, async (req, res) => {
     });
 
     const projects = await prisma.project.findMany({
-      where: { userId },
+      where: { ownerId: userId },
       include: { tasks: true },
     });
 
