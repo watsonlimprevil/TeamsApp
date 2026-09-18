@@ -29,6 +29,8 @@ model User {
   UserTeam      UserTeam[]
   activity      Activity[]
   notifications Notification[]
+  preferences UserPreferences?
+
 }
 
 model Team {
