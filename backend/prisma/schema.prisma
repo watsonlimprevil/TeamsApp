@@ -143,3 +143,13 @@ model Notification {
 
   user User @relation(fields: [userId], references: [id])
 }
+
+model UserPreferences {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @unique
+  preferences   Json?    // theme, accentColor, etc.
+  notifications Json?    // emailUpdates, taskUpdates, teamInvites
+  aiSettings    Json?    // aiAssistantEnabled, tone, etc.
+
+  user User @relation(fields: [userId], references: [id])
+}
