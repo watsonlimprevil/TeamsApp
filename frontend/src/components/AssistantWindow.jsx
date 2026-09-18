@@ -64,6 +64,8 @@ export default function AssistantWindow({ userState, onClose }) {
         color: "white",
         boxShadow: "0px 8px 25px rgba(0,0,0,0.45)",
         zIndex: 60,
+        maxHeight: "60vh",
+        overflowY: "auto",
       }}
     >
       <div

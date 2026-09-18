@@ -6,7 +6,7 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const nav = useNavigate();
-  const apiUrl = "http://localhost:5000";
+  const apiUrl = "http://localhost:3000";
   async function handleSignup() {
     try {
       const res = await fetch(`${apiUrl}/auth/register`, {
