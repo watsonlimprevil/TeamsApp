@@ -154,3 +154,56 @@ export const verifyEmail = async (req, res) => {
     res.status(500).json({ message: "Error verifying email" });
   }
 };
+
+export const requestPasswordReset = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user) return res.json({ message: " code sent" });
+
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+
+    await prisma.passwordResetCode.create({
+      data: {
+        email,
+        code,
+        expiresAt: new Date(Date.now() * 1000 * 60 * 10),
+      },
+    });
+
+    await transporter.sendMail({
+      to: email,
+      subject: "password reset code",
+      text: `Your reset code is ${code}`,
+    });
+    res.json({ message: "Reset code sent" });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Error sente reset password" });
+  }
+};
+
+export const resetPassword = async (req, res) => {
+  try {
+    const { email, code, newPassword } = req.body;
+
+    const record = await prisma.passwordResetCode.findFirst({
+      where: { email, code },
+    });
+    if (!record) return res.status(400).json({ message: "Invalid code" });
+    if (record.expiresAt < new Date())
+      return res.status(400).json({ message: "Code expired already" });
+
+    const hashed = await bcrypt.hash(newPassword, 10);
+
+    await prisma.user.update({
+      where: { email },
+      data: { password: hashed },
+    });
+    res.json({ message: "Password updated" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error resetting password" });
+  }
+};
