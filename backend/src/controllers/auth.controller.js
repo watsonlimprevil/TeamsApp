@@ -133,3 +133,24 @@ export const sendVerificationCode = async (req, res) => {
     res.status(500).json({ message: "Error sending verification" });
   }
 };
+
+export const verifyEmail = async (req, res) => {
+  try {
+    const { email, code } = req.body;
+    const record = await prisma.verificationCode.findFirst({
+      where: { email, code },
+    });
+    if (!record) return res.status(400).json({ message: "Invalid code" });
+    if (record.expiresAt < new Date())
+      return res.status(400).json({ message: " code expired already" });
+
+    await prisma.user.update({
+      where: { email },
+      data: { verified: true },
+    });
+    res.json({ message: "Email verified" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error verifying email" });
+  }
+};
