@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { prisma } from "../prisma/client.js";
+import { transporter } from "../prisma/email.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -102,5 +103,33 @@ export const changePassword = async (req, res) => {
     res.json({ message: "Password updated successfully" });
   } catch (err) {
     res.status(500).json({ message: "Failed to update password" });
+  }
+};
+
+export const sendVerificationCode = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user) return res.status(400).json({ message: "User not found" });
+
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    await prisma.verificationCode.create({
+      data: {
+        email,
+        code,
+        xepiresAt: new Date(Date.now() + 1000 * 60 * 10),
+      },
+    });
+
+    await transporter.sendMail({
+      to: email,
+      subject: "Verify your email",
+      text: `Your verification code is: ${code}`,
+    });
+    res.json({ message: "Verification code sent" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error sending verification" });
   }
 };
