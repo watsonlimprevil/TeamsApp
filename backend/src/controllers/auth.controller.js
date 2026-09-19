@@ -34,8 +34,14 @@ export const loginUser = async (req, res) => {
 
     if (!user) return res.status(400).json({ message: "Invalid credentials" });
 
-    const match = await bcrypt.compare(password, user.password);
+    // 🔹 NEW: block unverified users
+    if (!user.verified) {
+      return res
+        .status(403)
+        .json({ message: "Please verify your email first" });
+    }
 
+    const match = await bcrypt.compare(password, user.password);
     if (!match) return res.status(400).json({ message: "Invalid Credential" });
 
     const accessToken = jwt.sign(
@@ -43,10 +49,6 @@ export const loginUser = async (req, res) => {
       process.env.JWT_ACCESS_SECRET,
       { expiresIn: "15m" },
     );
-    console.log("LOGIN BODY:", req.body);
-    console.log("HEADERS:", req.headers);
-
-    console.log("unable to log in");
 
     const refreshToken = jwt.sign(
       { userId: user.id },
@@ -65,6 +67,7 @@ export const loginUser = async (req, res) => {
       secure: false,
       sameSite: "lax",
     });
+
     return res.json({ message: "Logged in" });
   } catch (err) {
     return res.status(500).json({ message: "Error logging in" });
