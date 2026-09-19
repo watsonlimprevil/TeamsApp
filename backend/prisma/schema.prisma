@@ -160,16 +160,17 @@ model UserPreferences {
 
 
 model VerificationCode {
-  id        String   @id @default(uuid())
+  id        Int      @id @default(autoincrement())
   email     String
   code      String
   expiresAt DateTime
 }
 
 model PasswordResetCode {
-  id        String   @id @default(uuid())
+  id        Int      @id @default(autoincrement())
   email     String
   code      String
   expiresAt DateTime
 }
+
 
