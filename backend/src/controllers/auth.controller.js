@@ -9,17 +9,21 @@ export const registerUser = async (req, res) => {
     if (!email || !password || !name) {
       return res.status(400).json({ message: "Missing fields" });
     }
-    console.log("REGISTER BODY:", req.body);
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing)
       return res.status(400).json({ message: "Email already in use" });
+
     const hashed = await bcrypt.hash(password, 10);
 
     const user = await prisma.user.create({
-      data: { email, password: hashed, name },
+      data: { email, password: hashed, name, verified: false },
     });
-    return res.status(201).json({ message: "User registered", user });
+
+    return res.status(201).json({
+      message: "User registered successfully",
+      user: { id: user.id, email: user.email, name: user.name },
+    });
   } catch (error) {
     console.error("REGISTER ERROR:", error);
     return res.status(500).json({ message: "Error registering user" });
