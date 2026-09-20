@@ -141,29 +141,27 @@ export const deleteTeam = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
 
-    // Delete related projects
-    await prisma.project.deleteMany({
-      where: { teamId },
-    });
-
-    // Delete related tasks
+    // 1. Delete tasks FIRST (they reference projects)
     await prisma.task.deleteMany({
       where: { teamId },
     });
 
-    // Delete team memberships
+    // 2. Delete projects (now safe)
+    await prisma.project.deleteMany({
+      where: { teamId },
+    });
+
+    // 3. Delete team memberships
     await prisma.teamMembership.deleteMany({
       where: { teamId },
     });
 
-    // Delete user-team relations (if used)
+    // 4. Delete user-team relations
     await prisma.userTeam.deleteMany({
       where: { teamId },
     });
 
-    // Delete activity logs
-
-    // Finally delete the team
+    // 5. Delete the team
     await prisma.team.delete({
       where: { id: teamId },
     });
