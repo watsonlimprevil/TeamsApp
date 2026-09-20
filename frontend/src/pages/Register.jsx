@@ -27,20 +27,24 @@ export default function Register() {
       console.log("registration failed", error);
     }
   }
-
   async function handleVerify() {
     try {
-      const res = await api.post("/auth/verify-email", { email, code });
-      if (res.data.message === "Email verified") {
-        const loginRes = await api.post("/auth/login", { email, password });
+      const res = await api.post("/auth/verify-email", {
+        email,
+        code,
+        name,
+        password,
+      });
+
+      if (res.data.message === "Email verified and user created") {
         const me = await api.get("/auth/me");
         setUser(me.data);
         nav("/dashboard");
       } else {
-        setError("Invalid or expired code");
+        setError(res.data.message || "Verification failed");
       }
     } catch (err) {
-      setError("Verification falied");
+      setError("Verification failed");
     }
   }
 
@@ -67,7 +71,7 @@ export default function Register() {
         backgroundPosition: "center",
         position: "relative",
         padding: "20px",
-        filter: showVerify ? "blur(4px)" : "none",
+        filter: showVerify ? "blur(0px)" : "none",
         transition: "filter 0.3s ease",
       }}
     >

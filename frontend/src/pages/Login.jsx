@@ -7,28 +7,61 @@ export default function Login() {
   const { setUser } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const nav = useNavigate();
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showReset, setShowReset] = useState(false);
+  const [resetCode, setResetCode] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [sending, setSending] = useState(false);
+  const nav = useNavigate();
 
-  const handlelogin = async () => {
+  // 🔹 Login logic
+  const handleLogin = async () => {
     try {
       setLoading(true);
       setError("");
-
       const res = await api.post("/auth/login", { email, password });
-
-      if (res.ok) {
-        Alert("login successfull");
-      }
       const me = await api.get("/auth/me");
       setUser(me.data);
       nav("/dashboard");
     } catch (err) {
-      setError(err.response?.data?.message || "Login Failed");
+      setError(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // 🔹 Request reset code
+  const handleSendResetCode = async () => {
+    try {
+      setSending(true);
+      await api.post("/auth/request-password-reset", { email });
+      setShowReset(true);
+    } catch {
+      setError("Failed to send reset code");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  // 🔹 Verify code + reset password
+  const handleResetPassword = async () => {
+    try {
+      const res = await api.post("/auth/reset-password", {
+        email,
+        code: resetCode,
+        newPassword,
+      });
+      if (res.data.message === "Password updated") {
+        alert("Password reset successful");
+        setShowReset(false);
+        setResetCode("");
+        setNewPassword("");
+      } else {
+        setError(res.data.message || "Reset failed");
+      }
+    } catch {
+      setError("Reset failed");
     }
   };
 
@@ -43,8 +76,114 @@ export default function Login() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         padding: "20px",
+        filter: showReset ? "blur(1.5px)" : "none",
+        transition: "filter 0.3s ease",
       }}
     >
+      {/* 🔹 Popup for password reset */}
+      {showReset && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "rgba(0,0,0,0.75)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 10,
+          }}
+        >
+          <div
+            style={{
+              background: "rgba(255,255,255,0.1)",
+              backdropFilter: "blur(3px)",
+              padding: "30px",
+              borderRadius: "12px",
+              width: "90%",
+              maxWidth: "400px",
+              color: "white",
+              textAlign: "center",
+              position: "relative",
+            }}
+          >
+            <button
+              onClick={() => {
+                setShowReset(false);
+                setResetCode("");
+                setNewPassword("");
+                setError("");
+              }}
+              style={{
+                position: "absolute",
+                top: "10px",
+                right: "15px",
+                background: "transparent",
+                border: "none",
+                fontSize: "20px",
+                cursor: "pointer",
+              }}
+            >
+              ❌
+            </button>
+            <h2 style={{ marginBottom: "15px" }}>Reset Password</h2>
+            <p style={{ marginBottom: "20px", color: "#ccc" }}>
+              Enter the 6‑digit code sent to <strong>{email}</strong>
+            </p>
+            <input
+              placeholder="Verification code"
+              value={resetCode}
+              onChange={(e) => setResetCode(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "8px",
+                border: "none",
+                background: "#1e1e1e",
+                color: "white",
+                fontSize: "16px",
+                marginBottom: "15px",
+              }}
+            />
+            <input
+              placeholder="New password"
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "8px",
+                border: "none",
+                background: "#1e1e1e",
+                color: "white",
+                fontSize: "16px",
+                marginBottom: "20px",
+              }}
+            />
+            <button
+              onClick={handleResetPassword}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "8px",
+                border: "none",
+                background: "linear-gradient(135deg , #6a11cb , #2575fc)",
+                color: "white",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
+            >
+              Reset Password
+            </button>
+            {error && (
+              <div style={{ color: "#ff6b6b", marginTop: "10px" }}>{error}</div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 🔹 Login card */}
       <div
         style={{
           width: "100%",
@@ -102,7 +241,7 @@ export default function Login() {
         />
 
         <span
-          onClick={() => nav("/forgot-password")}
+          onClick={handleSendResetCode}
           style={{
             display: "block",
             marginBottom: "20px",
@@ -116,7 +255,7 @@ export default function Login() {
         </span>
 
         <button
-          onClick={handlelogin}
+          onClick={handleLogin}
           style={{
             width: "100%",
             padding: "14px",
@@ -159,38 +298,6 @@ export default function Login() {
         >
           Don’t have an account? Register
         </span>
-
-        <div
-          style={{
-            marginTop: "40px",
-            textAlign: "center",
-            color: "#cfcfcf",
-            fontSize: "14px",
-          }}
-        >
-          Built by{" "}
-          <span style={{ color: "white", fontWeight: "600" }}>Watson</span>
-          <div
-            style={{
-              marginTop: "8px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            <img
-              src="/instagram-icon.png"
-              style={{ width: "18px", height: "18px" }}
-            />
-            <a
-              href="https://instagram.com/watson_649"
-              style={{ color: "#6a11cb", textDecoration: "none" }}
-            >
-              Follow me
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   );
