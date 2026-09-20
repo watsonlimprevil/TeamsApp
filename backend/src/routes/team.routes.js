@@ -26,12 +26,7 @@ const router = express.Router();
 router.post("/", authMiddleware, createTeam);
 router.get("/my", authMiddleware, getMyTeams);
 router.get("/:teamId", authMiddleware, getTeamById);
-router.post(
-  "/:teamId/members",
-  authMiddleware,
-  requireTeamAdmin,
-  addTeamMember,
-);
+router.post("/:teamId/members", authMiddleware, addTeamMember);
 router.put("/:teamId/members", authMiddleware, updateMemberRole);
 router.put(
   "/:teamId/members/:memberId/title",
@@ -61,12 +56,7 @@ router.patch(
   transferOwnership,
 );
 
-router.delete(
-  "/:teamId/members/:userId",
-  authMiddleware,
-  requireTeamAdmin,
-  removeMember,
-);
+router.delete("/:teamId/members/:userId", authMiddleware, removeMember);
 router.put(
   "/:teamId/projects/:projectId/tasks/:taskId/notes",
   authMiddleware,
