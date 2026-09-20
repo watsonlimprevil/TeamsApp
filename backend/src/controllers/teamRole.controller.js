@@ -100,3 +100,26 @@ export const updateMemberRole = async (req, res) => {
     return res.status(500).json({ message: "Error updating role" });
   }
 };
+
+export const updateMemberTitle = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const memberId = Number(req.params.memberId);
+    const { title } = req.body;
+    const membership = await prisma.teamMembership.findUnique({
+      where: { id: memberId },
+    });
+    if (!membership || membership.teamId !== teamId) {
+      return res.status(404).json({ message: "Member not found" });
+    }
+
+    await prisma.teamMembership.update({
+      where: { id: memberId },
+      data: { title },
+    });
+    return res.json({ message: "Title updated" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "error updated member title" });
+  }
+};

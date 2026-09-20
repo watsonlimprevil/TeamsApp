@@ -53,7 +53,7 @@ model TeamMembership {
   teamId    Int
   createdAt DateTime @default(now())
   role      TeamRole @default(member)
-
+   title     String?
   team Team @relation(fields: [teamId], references: [id])
   user User @relation(fields: [userId], references: [id])
 }
