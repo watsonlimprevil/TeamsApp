@@ -11,22 +11,33 @@ export const registerUser = async (req, res) => {
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing)
+    if (existing) {
       return res.status(400).json({ message: "Email already in use" });
+    }
 
-    const hashed = await bcrypt.hash(password, 10);
+    // delete old codes
+    await prisma.verificationCode.deleteMany({ where: { email } });
 
-    const user = await prisma.user.create({
-      data: { email, password: hashed, name, verified: false },
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+
+    await prisma.verificationCode.create({
+      data: {
+        email,
+        code,
+        expiresAt: new Date(Date.now() + 1000 * 60 * 10), // 10 minutes
+      },
     });
 
-    return res.status(201).json({
-      message: "User registered successfully",
-      user: { id: user.id, email: user.email, name: user.name },
+    await transporter.sendMail({
+      to: email,
+      subject: "Verify your email",
+      text: `Your verification code is: ${code}`,
     });
+
+    return res.status(201).json({ message: "Verification code sent" });
   } catch (error) {
     console.error("REGISTER ERROR:", error);
-    return res.status(500).json({ message: "Error registering user" });
+    return res.status(500).json({ message: "Error starting registration" });
   }
 };
 
