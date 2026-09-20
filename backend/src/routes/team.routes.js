@@ -56,7 +56,11 @@ router.patch(
   transferOwnership,
 );
 
-router.delete("/:teamId/members/:userId", authMiddleware, removeTeamMember);
+router.delete(
+  "/:teamId/members/:membershipId",
+  authMiddleware,
+  removeTeamMember,
+);
 router.put(
   "/:teamId/projects/:projectId/tasks/:taskId/notes",
   authMiddleware,

@@ -54,19 +54,48 @@ export const transferOwnership = async (req, res) => {
   }
 };
 
-export const removeMember = async (req, res) => {
+export const removeTeamMember = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
-    const userId = Number(req.user.userId);
+    const membershipId = Number(req.params.membershipId);
 
-    await prisma.teamMembership.deleteMany({
-      where: { teamId, userId },
+    if (!teamId || !membershipId) {
+      return res.status(400).json({ message: "Invalid team or member ID" });
+    }
+
+    // Find membership entry
+    const membership = await prisma.teamMembership.findUnique({
+      where: { id: membershipId },
+      include: { user: true },
     });
 
-    return res.json({ message: "Member removed from team" });
-  } catch (error) {
-    console.error(error);
-    return res.status(500).json({ message: "Error removing team member" });
+    if (!membership) {
+      return res.status(404).json({ message: "Member not found" });
+    }
+
+    if (membership.teamId !== teamId) {
+      return res
+        .status(403)
+        .json({ message: "Member does not belong to this team" });
+    }
+
+    // Prevent removing owner
+    if (membership.role === "owner") {
+      return res.status(400).json({ message: "Cannot remove the team owner" });
+    }
+
+    // Delete membership
+    await prisma.teamMembership.delete({
+      where: { id: membershipId },
+    });
+
+    return res.json({
+      message: `Removed ${membership.user.name} from team`,
+      removedMemberId: membershipId,
+    });
+  } catch (err) {
+    console.error("Failed to remove member:", err);
+    return res.status(500).json({ message: "Failed to remove member" });
   }
 };
 
