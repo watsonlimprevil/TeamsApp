@@ -27,7 +27,7 @@ router.post("/", authMiddleware, createTeam);
 router.get("/my", authMiddleware, getMyTeams);
 router.get("/:teamId", authMiddleware, getTeamById);
 router.post("/:teamId/members", authMiddleware, addTeamMember);
-router.put("/:teamId/members", authMiddleware, updateMemberRole);
+router.put("/:teamId/members/:membershipId", authMiddleware, updateMemberRole);
 router.put(
   "/:teamId/members/:memberId/title",
   authMiddleware,
