@@ -11,24 +11,20 @@ export default function Register() {
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
   const nav = useNavigate();
-  const apiUrl = "http://localhost:3000";
   async function handleSignup() {
     try {
-      const res = await fetch(`${apiUrl}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, password, email }),
-        credentials: "include",
-      });
+      const res = await api.post("/auth/register", { name, email, password });
 
-      if (res.ok) {
-        await api.post("/auth/send-verification", { email });
-        setShowVerify(true);
+      if (res.status === 200 || res.status === 201) {
+        // backend sends code, no user created yet
+        setShowVerify(true); // show popup
+        return;
       }
-      nav("/");
+
+      alert(res.data?.message || "Registration failed");
     } catch (error) {
-      alert("registration failed");
-      console.log("registration fialed", error);
+      alert("Registration failed");
+      console.log("registration failed", error);
     }
   }
 

@@ -19,10 +19,8 @@ export default function Login() {
 
       const res = await api.post("/auth/login", { email, password });
 
-      if (res.data?.message === "Please verify your email first") {
-        setError("Please verify your email before logging in");
-        setLoading(false);
-        return;
+      if (res.ok) {
+        Alert("login successfull");
       }
       const me = await api.get("/auth/me");
       setUser(me.data);
