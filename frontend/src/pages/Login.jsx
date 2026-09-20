@@ -35,7 +35,7 @@ export default function Login() {
   const handleSendResetCode = async () => {
     try {
       setSending(true);
-      await api.post("/auth/request-password-reset", { email });
+      await api.post("/auth/request-reset", { email });
       setShowReset(true);
     } catch {
       setError("Failed to send reset code");
@@ -76,7 +76,7 @@ export default function Login() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         padding: "20px",
-        filter: showReset ? "blur(1.5px)" : "none",
+        filter: showReset ? "blur(0)" : "none",
         transition: "filter 0.3s ease",
       }}
     >
@@ -241,7 +241,10 @@ export default function Login() {
         />
 
         <span
-          onClick={handleSendResetCode}
+          onClick={() => {
+            handleSendResetCode();
+            setShowReset(true);
+          }}
           style={{
             display: "block",
             marginBottom: "20px",

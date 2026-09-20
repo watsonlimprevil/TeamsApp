@@ -94,11 +94,13 @@ export default function Dashboard() {
           }}
         />
       )}
-
-      <h1>Welcome back {profile?.name} !</h1>
-      <p>Your workspace overview</p>
-      <Link to={"/settings"}>Settings</Link>
-
+      <div className="dashboard-header">
+        <div className="dashboard-header-left">
+          <h1>Welcome back {profile?.name} !</h1>
+          <p>Your workspace overview</p>
+        </div>
+        <Link to={"/settings"}>Settings</Link>
+      </div>
       <div className="user-avatar" onClick={() => setOpenMenu(!openMenu)}>
         {user && (
           <img

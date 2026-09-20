@@ -26,9 +26,16 @@ export default function AppSettings() {
       const res = await api.get("/settings/global");
       const data = res.data;
 
-      setPreferences(data.preferences || {});
-      applyTheme(data.preferences?.theme);
-      applyAccent(data.preferences?.accentColor);
+      // Extract values with safe fallbacks
+      const theme = data.preferences?.theme || "dark";
+      const accent = data.preferences?.accentColor || "#6366f1";
+
+      // Update state with guaranteed valid values
+      setPreferences({ theme, accentColor: accent });
+
+      // Apply theme + accent safely
+      applyTheme(theme);
+      applyAccent(accent);
     } catch (err) {
       console.error("Failed to load settings", err);
     }
