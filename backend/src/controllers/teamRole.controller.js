@@ -103,23 +103,31 @@ export const removeTeamMember = async (req, res) => {
 export const updateMemberRole = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
-    const memberId = Number(req.params.memberId);
+    const membershipId = Number(req.params.membershipId);
     const { role } = req.body;
 
     if (!["owner", "admin", "member"].includes(role)) {
       return res.status(400).json({ message: "Invalid role" });
     }
 
+    // Find membership entry
     const membership = await prisma.teamMembership.findUnique({
-      where: { id: memberId },
+      where: { id: membershipId },
     });
 
-    if (!membership || membership.teamId !== teamId) {
-      return res.status(404).json({ message: "Member not found" });
+    if (!membership) {
+      return res.status(404).json({ message: "Membership not found" });
     }
 
+    if (membership.teamId !== teamId) {
+      return res
+        .status(403)
+        .json({ message: "Member does not belong to this team" });
+    }
+
+    // Update role
     await prisma.teamMembership.update({
-      where: { id: memberId },
+      where: { id: membershipId },
       data: { role },
     });
 
