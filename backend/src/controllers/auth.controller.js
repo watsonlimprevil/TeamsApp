@@ -121,11 +121,13 @@ export const sendVerificationCode = async (req, res) => {
     if (!user) return res.status(400).json({ message: "User not found" });
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
+    await prisma.verificationCode.deleteMany({ where: { email } });
+
     await prisma.verificationCode.create({
       data: {
         email,
         code,
-        xepiresAt: new Date(Date.now() + 1000 * 60 * 10),
+        epiresAt: new Date(Date.now() + 1000 * 60 * 10),
       },
     });
 
@@ -155,6 +157,8 @@ export const verifyEmail = async (req, res) => {
       where: { email },
       data: { verified: true },
     });
+    await prisma.verificationCode.deleteMany({ where: { email } });
+
     res.json({ message: "Email verified" });
   } catch (err) {
     console.error(err);
@@ -175,7 +179,7 @@ export const requestPasswordReset = async (req, res) => {
       data: {
         email,
         code,
-        expiresAt: new Date(Date.now() * 1000 * 60 * 10),
+        expiresAt: new Date(Date.now() + 1000 * 60 * 10),
       },
     });
 
@@ -208,6 +212,8 @@ export const resetPassword = async (req, res) => {
       where: { email },
       data: { password: hashed },
     });
+    await prisma.passwordResetCode.deleteMany({ where: { email } });
+
     res.json({ message: "Password updated" });
   } catch (err) {
     console.error(err);
