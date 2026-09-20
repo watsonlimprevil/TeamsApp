@@ -1033,3 +1033,190 @@ textarea {
   border-color: var(--accent-color);
   transform: translateY(-1px);
 }
+
+/* PAGE WRAPPER */
+.page.team-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* HEADER */
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.team-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.team-header p {
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* CARD */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* HIERARCHY SECTION */
+.hierarchy-section h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+/* MEMBER ROW */
+.member-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.member-row span {
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ROLE TAGS */
+.role-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-transform: capitalize;
+  color: white;
+}
+
+.role-tag.role-owner {
+  background: var(--accent-color);
+}
+
+.role-tag.role-admin {
+  background: #4a6cf7;
+}
+
+.role-tag.role-member {
+  background: #555;
+}
+
+/* SMALL BUTTONS */
+.small-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.small-btn:hover {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.small-btn.danger {
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+}
+
+.small-btn.danger:hover {
+  background: #ff4d4f;
+  color: white;
+}
+
+/* ADD MEMBER */
+.add-member {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.add-member input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+/* SETTINGS ROW */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.settings-row input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+/* BUTTONS */
+.accent-btn {
+  padding: 10px 16px;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.accent-btn:hover {
+  opacity: 0.9;
+}
+
+.danger-btn {
+  padding: 10px 16px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.danger-btn:hover {
+  opacity: 0.9;
+}
+
+/* ERROR TEXT */
+.error-text {
+  color: #ff4d4f;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
