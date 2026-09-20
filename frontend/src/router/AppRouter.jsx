@@ -15,7 +15,7 @@ export default function AppRouter() {
         <Route path="/kanbanboard" element={<KanbanBoard />} />
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/team/:id" element={<Team />} />
+        <Route path="/teams/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
         <Route path="/settings" element={<AppSettings />} />

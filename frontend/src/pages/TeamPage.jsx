@@ -1,16 +1,26 @@
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
+import { Link, useParams, useNavigate } from "react-router-dom";
 
-export default function TeamPage() {
+export default function Team() {
   const { teamId } = useParams();
   const nav = useNavigate();
 
   const [team, setTeam] = useState(null);
+  const [projects, setProjects] = useState([]);
   const [members, setMembers] = useState([]);
-  const [newMemberEmail, setNewMemberEmail] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [memberEmail, setMemberEmail] = useState("");
   const [error, setError] = useState("");
 
+  const background = team?.backgroundUrl || "/team-default-bg.jpg";
+  const fileInputRef = useRef(null);
+
+  const triggerUpload = () => fileInputRef.current?.click();
+
+  const canManage = true;
+
+  // ---------------- FETCHERS ----------------
   const fetchTeam = async () => {
     const res = await api.get(`/teams/${teamId}`);
     setTeam(res.data);
@@ -21,17 +31,61 @@ export default function TeamPage() {
     setMembers(res.data);
   };
 
+  const fetchProjects = async () => {
+    const res = await api.get(`/projects/team/${teamId}`);
+    setProjects(res.data);
+  };
+
   useEffect(() => {
     fetchTeam();
     fetchMembers();
+    fetchProjects();
   }, [teamId]);
 
-  const addMember = async () => {
-    if (!newMemberEmail.trim()) return;
+  // ---------------- BACKGROUND UPLOAD ----------------
+  const handleBackgroundUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("background", file);
+
     try {
-      await api.post(`/teams/${teamId}/members`, { email: newMemberEmail });
-      setNewMemberEmail("");
+      const res = await api.post(`/teams/${teamId}/background`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      setTeam((prev) => ({
+        ...prev,
+        backgroundUrl: res.data.backgroundUrl,
+      }));
+    } catch {
+      setError("Error updating background");
+    }
+  };
+
+  // ---------------- PROJECT CREATION ----------------
+  const createProject = async () => {
+    if (!projectName.trim()) return;
+
+    await api.post("/projects", {
+      name: projectName,
+      teamId: Number(teamId),
+    });
+
+    setProjectName("");
+    fetchProjects();
+  };
+
+  // ---------------- MEMBER MANAGEMENT ----------------
+  const addMember = async () => {
+    if (!memberEmail.trim()) return;
+
+    try {
+      await api.post(`/teams/${teamId}/members`, { email: memberEmail });
+      setMemberEmail("");
       fetchMembers();
+      setError("");
     } catch (err) {
       setError(err.response?.data?.message || "Error adding member");
     }
@@ -55,29 +109,70 @@ export default function TeamPage() {
     }
   };
 
-  const updateTeamName = async () => {
+  const updateMemberTitle = async (membershipId, title) => {
     try {
-      await api.put(`/teams/${teamId}`, { name: team.name });
-      fetchTeam();
+      await api.put(`/teams/${teamId}/members/${membershipId}/title`, {
+        title,
+      });
+      fetchMembers();
     } catch {
-      setError("Error updating team name");
+      setError("Error updating title");
     }
   };
 
-  if (!team) return <div className="page">Loading team...</div>;
+  if (!team) return <div>Loading team...</div>;
 
-  // Build hierarchy
+  // ---------------- HIERARCHY ----------------
   const owner = members.find((m) => m.role === "owner");
   const admins = members.filter((m) => m.role === "admin");
   const normalMembers = members.filter((m) => m.role === "member");
 
+  const memberCount = members.length;
+
   return (
     <div className="page team-page">
+      {/* COVER */}
+      <div
+        className="team-cover"
+        onClick={canManage ? triggerUpload : undefined}
+        style={{
+          backgroundImage: `url(${background})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: "220px",
+          borderRadius: "12px",
+          position: "relative",
+          cursor: canManage ? "pointer" : "default",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            bottom: "20px",
+            left: "20px",
+            color: "white",
+            fontSize: "28px",
+            fontWeight: "600",
+            textShadow: "0px 2px 6px rgba(0,0,0,0.4)",
+          }}
+        >
+          {team.name}
+        </div>
+      </div>
+
+      <input
+        type="file"
+        accept="image/*"
+        ref={fileInputRef}
+        style={{ display: "none" }}
+        onChange={handleBackgroundUpload}
+      />
+
+      {/* HEADER */}
       <div className="team-header">
         <div>
-          <h1>{team.name}</h1>
           <p>Created: {new Date(team.createdAt).toLocaleDateString()}</p>
-          {owner && <p>Owner: {owner.user.name}</p>}
+          <p>Members: {memberCount}</p>
         </div>
 
         <button className="accent-btn" onClick={() => nav("/dashboard")}>
@@ -87,115 +182,129 @@ export default function TeamPage() {
 
       {error && <p className="error-text">{error}</p>}
 
-      {/* Hierarchy */}
+      {/* ---------------- HIERARCHY ---------------- */}
       <div className="card">
         <h2>Team Hierarchy</h2>
 
-        <div className="hierarchy-section">
-          <h3>Owner</h3>
-          {owner ? (
-            <div className="member-row">
-              <span>{owner.user.name}</span>
-              <span className="role-tag">owner</span>
-            </div>
-          ) : (
-            <p>No owner assigned.</p>
-          )}
+        {/* OWNER */}
+        <h3>Owner</h3>
+        {owner ? (
+          <div className="member-row">
+            <span>{owner.user.name}</span>
+            <span className="role-tag role-owner">owner</span>
+          </div>
+        ) : (
+          <p>No owner assigned.</p>
+        )}
 
-          <h3>Admins</h3>
-          {admins.length === 0 && <p>No admins yet.</p>}
-          {admins.map((m) => (
-            <div key={m.id} className="member-row">
+        {/* ADMINS */}
+        <h3>Admins</h3>
+        {admins.map((m) => (
+          <div key={m.id} className="member-row">
+            <span>{m.user.name}</span>
+            <span className="role-tag role-admin">admin</span>
+
+            {canManage && (
+              <select
+                className="small-select"
+                value={m.role}
+                onChange={(e) => updateRole(m.id, e.target.value)}
+              >
+                <option value="admin">Admin</option>
+                <option value="member">Member</option>
+                <option value="owner">Owner</option>
+              </select>
+            )}
+          </div>
+        ))}
+
+        {/* MEMBERS */}
+        <h3>Members</h3>
+        {normalMembers.map((m) => (
+          <div key={m.id} className="member-row">
+            <div>
               <span>{m.user.name}</span>
-              <span className="role-tag">admin</span>
+              {m.title && <span className="member-title"> — {m.title}</span>}
+            </div>
 
-              {team.role === "owner" && (
-                <button
-                  className="small-btn"
-                  onClick={() => updateRole(m.id, "member")}
+            {canManage && (
+              <div
+                style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              >
+                {/* ROLE DROPDOWN */}
+                <select
+                  className="small-select"
+                  value={m.role}
+                  onChange={(e) => updateRole(m.id, e.target.value)}
                 >
-                  Demote
+                  <option value="member">Member</option>
+                  <option value="admin">Admin</option>
+                  <option value="owner">Owner</option>
+                </select>
+
+                {/* TITLE INPUT */}
+                <input
+                  type="text"
+                  placeholder="Title"
+                  value={m.title || ""}
+                  onChange={(e) => updateMemberTitle(m.id, e.target.value)}
+                  className="title-input"
+                />
+
+                {/* DELETE BUTTON */}
+                <button
+                  className="small-btn danger"
+                  onClick={() => removeMember(m.id)}
+                >
+                  Remove
                 </button>
-              )}
-            </div>
-          ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
 
-          <h3>Members</h3>
-          {normalMembers.length === 0 && <p>No members yet.</p>}
-          {normalMembers.map((m) => (
-            <div key={m.id} className="member-row">
-              <span>{m.user.name}</span>
-              <span className="role-tag">member</span>
-
-              {team.role === "owner" && (
-                <>
-                  <button
-                    className="small-btn"
-                    onClick={() => updateRole(m.id, "admin")}
-                  >
-                    Promote
-                  </button>
-                  <button
-                    className="small-btn danger"
-                    onClick={() => removeMember(m.id)}
-                  >
-                    Remove
-                  </button>
-                </>
-              )}
-            </div>
-          ))}
+      {/* ---------------- ADD MEMBER ---------------- */}
+      <div className="card">
+        <h2>Add Member</h2>
+        <div className="add-member">
+          <input
+            type="email"
+            placeholder="Member email"
+            value={memberEmail}
+            onChange={(e) => setMemberEmail(e.target.value)}
+          />
+          <button className="accent-btn" onClick={addMember}>
+            Add Member
+          </button>
         </div>
       </div>
 
-      {/* Add Member */}
-      {team.role === "owner" && (
-        <div className="card">
-          <h2>Add Member</h2>
-          <div className="add-member">
-            <input
-              type="email"
-              placeholder="Member email"
-              value={newMemberEmail}
-              onChange={(e) => setNewMemberEmail(e.target.value)}
-            />
-            <button className="accent-btn" onClick={addMember}>
-              Add
-            </button>
-          </div>
-        </div>
-      )}
+      {/* ---------------- PROJECTS ---------------- */}
+      <div className="card">
+        <h2>Team Projects</h2>
 
-      {/* Team Settings */}
-      {team.role === "owner" && (
-        <div className="card">
-          <h2>Team Settings</h2>
-
-          <div className="settings-row">
-            <label>Team Name</label>
-            <input
-              type="text"
-              value={team.name}
-              onChange={(e) =>
-                setTeam((prev) => ({ ...prev, name: e.target.value }))
-              }
-            />
-            <button className="accent-btn" onClick={updateTeamName}>
-              Save
-            </button>
-          </div>
-
-          <button
-            className="danger-btn"
-            onClick={async () => {
-              await api.delete(`/teams/${teamId}`);
-              nav("/Kanbanboard");
-            }}
-          >
-            Delete Team
+        <div className="project-form">
+          <input
+            type="text"
+            placeholder="Project name"
+            value={projectName}
+            onChange={(e) => setProjectName(e.target.value)}
+            className="project-input"
+          />
+          <button onClick={createProject} className="project-btn">
+            Create Project
           </button>
         </div>
-      )}
+
+        <div className="projects-list">
+          {projects.map((p) => (
+            <Link key={p.id} to={`/project/${p.id}`} className="project-item">
+              <div>{p.name}</div>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -182,7 +182,7 @@ export default function Dashboard() {
           {teams.length === 0 && <p>No teams yet.</p>}
           {teams.map((t) => (
             <div key={t.id} className="team-row">
-              <Link to={`/team/${t.id}`} className="list-item">
+              <Link to={`/teams/${t.id}`} className="list-item">
                 {t.name}
               </Link>
 

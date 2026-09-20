@@ -16,7 +16,7 @@ export default function AppSettings() {
     oldPassword: "",
     newPassword: "",
   });
-
+  const [user, setUser] = useState(null);
   // -------------------------------
   // LOAD SETTINGS
   // -------------------------------
@@ -43,7 +43,17 @@ export default function AppSettings() {
 
   useEffect(() => {
     loadSettings();
+    loadUser();
   }, []);
+
+  const loadUser = async () => {
+    try {
+      const res = await api.get("/auth/me");
+      setUser(res.data);
+    } catch (err) {
+      console.error("Failed to load user", err);
+    }
+  };
 
   // -------------------------------
   // THEME + ACCENT APPLY
@@ -114,6 +124,95 @@ export default function AppSettings() {
       </button>
 
       <h1 className="settings-title">Settings</h1>
+
+      {/* Profile */}
+      <section className="settings-card">
+        <h2>Profile</h2>
+
+        {user ? (
+          <div className="profile-section">
+            {/* Avatar */}
+            <div className="settings-field">
+              <label>Avatar</label>
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "12px" }}
+              >
+                <img
+                  src={user.avatarUrl || "/default-avatar.png"}
+                  alt="Avatar"
+                  className="profile-avatar"
+                  style={{
+                    width: "64px",
+                    height: "64px",
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                  }}
+                />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    const formData = new FormData();
+                    formData.append("avatar", file);
+
+                    try {
+                      const res = await api.post("/api/user/avatar", formData, {
+                        headers: { "Content-Type": "multipart/form-data" },
+                      });
+
+                      setUser((prev) => ({
+                        ...prev,
+                        avatarUrl: res.data.avatarUrl,
+                      }));
+                    } catch (err) {
+                      alert("Failed to update avatar");
+                    }
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Name */}
+            <div className="settings-field">
+              <label>Name</label>
+              <input
+                type="text"
+                value={user.name || ""}
+                onChange={(e) =>
+                  setUser((prev) => ({ ...prev, name: e.target.value }))
+                }
+              />
+            </div>
+
+            {/* Email (read-only) */}
+            <div className="settings-field">
+              <label>Email</label>
+              <input type="email" value={user.email} disabled />
+            </div>
+
+            <button
+              className="settings-btn"
+              onClick={async () => {
+                try {
+                  await api.put("/api/user/update", {
+                    name: user.name,
+                  });
+                  alert("Profile updated");
+                } catch (err) {
+                  alert("Failed to update profile");
+                }
+              }}
+            >
+              Save Profile
+            </button>
+          </div>
+        ) : (
+          <p>Loading profile...</p>
+        )}
+      </section>
 
       {/* Preferences */}
       <section className="settings-card">

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
 import { Link, useParams } from "react-router-dom";
 import TeamMemberRow from "../components/TeamMemberRow";
-
 export default function Team() {
   const { id } = useParams();
   const [projects, setProjects] = useState([]);
@@ -15,6 +14,8 @@ export default function Team() {
   function triggerUpload() {
     fileInputRef.current.click();
   }
+
+  const [showTeamPage, setShowTeamPage] = useState(false);
 
   // You MUST know your role in this team
   // You already fetch team details, so team.role is available
@@ -93,6 +94,11 @@ export default function Team() {
   return (
     <div>
       <h2>Team members</h2>
+      <div>
+        <Link to={`/team/${id}`} className="team-dashboard">
+          Team Dashboard
+        </Link>
+      </div>
 
       <input
         type="text"
