@@ -47,17 +47,19 @@ export const loginUser = async (req, res) => {
     const user = await prisma.user.findUnique({ where: { email } });
     console.log("LOGIN BODY:", req.body);
 
-    if (!user) return res.status(400).json({ message: "Invalid credentials" });
-
-    // 🔹 NEW: block unverified users
-    if (!user.verified) {
-      return res
-        .status(403)
-        .json({ message: "Please verify your email first" });
+    if (!user) {
+      return res.status(400).json({ message: "Invalid credentials" });
     }
 
+    // ❌ REMOVE THIS — unverified users no longer exist
+    // if (!user.verified) {
+    //   return res.status(403).json({ message: "Please verify your email first" });
+    // }
+
     const match = await bcrypt.compare(password, user.password);
-    if (!match) return res.status(400).json({ message: "Invalid Credential" });
+    if (!match) {
+      return res.status(400).json({ message: "Invalid credentials" });
+    }
 
     const accessToken = jwt.sign(
       { userId: user.id },
@@ -86,18 +88,6 @@ export const loginUser = async (req, res) => {
     return res.json({ message: "Logged in" });
   } catch (err) {
     return res.status(500).json({ message: "Error logging in" });
-  }
-};
-
-export const getMe = async (req, res) => {
-  try {
-    const user = await prisma.user.findUnique({
-      where: { id: req.user.userId },
-    });
-
-    return res.json(user);
-  } catch (error) {
-    return res.status(500).json({ message: "Error fetching profile" });
   }
 };
 
