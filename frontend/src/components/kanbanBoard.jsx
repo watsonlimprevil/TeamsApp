@@ -4,11 +4,9 @@ import { useNavigate } from "react-router-dom";
 import AnalyticsPanel from "./AnalyticsPanel.jsx";
 import TaskNotesModal from "./TaskNotesModal.jsx";
 import TaskModal from "./TaskModal.jsx";
-
 export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
   const [newTask, setNewTask] = useState("");
   const [editingTask, setEditingTask] = useState(null); // ← NEW (full modal)
-  const [showSettings, setShowSettings] = useState(false);
 
   const [selectedTask, setSelectedTask] = useState(null); // notes modal
 
@@ -62,12 +60,6 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
 
   return (
     <div className="kanban">
-      <div className="settings-btn">
-        <button onClick={() => nav(`/team/${teamId}/settings`)}>
-          Settings
-        </button>
-      </div>
-
       <div className="back-btn">
         <button
           onClick={() => nav("/dashboard")}

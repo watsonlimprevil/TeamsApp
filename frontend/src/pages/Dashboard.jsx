@@ -21,6 +21,7 @@ export default function Dashboard() {
   const [user, setUser] = useState(null);
   const [done, setDone] = useState("");
   const [profile, setProfile] = useState(null);
+  const [error, setError] = useState("");
 
   const [showOnboarding, setShowOnboarding] = useState(false);
 
@@ -58,7 +59,10 @@ export default function Dashboard() {
   };
 
   const createProject = async () => {
-    if (!projectName.trim()) return;
+    if (!projectName.trim() || !projectTeam) {
+      setError("Project and the assign team for project must be provided");
+      return;
+    }
 
     await api.post("/projects", {
       name: projectName,
@@ -206,6 +210,11 @@ export default function Dashboard() {
         <div className="modal">
           <div className="modal-content">
             <h2>Create Project</h2>
+            {error && (
+              <div className="modal-error" style={{ color: "red" }}>
+                {error}
+              </div>
+            )}
 
             <input
               type="text"

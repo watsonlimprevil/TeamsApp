@@ -6,8 +6,8 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import Team from "../pages/Team";
 import Project from "../settings/Projetct";
-import SettingsPageWrapper from "../settings/SettingsPageWrapper";
-import ProfileSettings from "../settings/ProfileSettings";
+
+import TeamPage from "../pages/TeamPage";
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -18,9 +18,8 @@ export default function AppRouter() {
         <Route path="/team/:id" element={<Team />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/project/:id" element={<Project />} />
-        <Route path="/profile" element={<ProfileSettings />} />
-        <Route path="team/:id/settings" element={<SettingsPageWrapper />} />
         <Route path="/settings" element={<AppSettings />} />
+        <Route path="/team/:teamId" element={<TeamPage />} />
       </Routes>
     </BrowserRouter>
   );

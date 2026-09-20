@@ -1014,3 +1014,22 @@ textarea {
   border-color: var(--accent-color);
   transform: translate(-1px);
 }
+.kanban-settings-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: 0.2s ease;
+}
+
+.kanban-settings-btn:hover {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+}
