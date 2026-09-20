@@ -3,6 +3,7 @@ import api from "../api/axios";
 import { Link } from "react-router-dom";
 import AssistantBubble from "../components/AssistantBubble";
 import AssistantWindow from "../components/AssistantWindow";
+import { FiSettings } from "react-icons/fi";
 
 // ⭐ FIXED IMPORT
 import OnboardingModal from "../components/OnboardingModal.jsx";
@@ -99,7 +100,9 @@ export default function Dashboard() {
           <h1>Welcome back {profile?.name} !</h1>
           <p>Your workspace overview</p>
         </div>
-        <Link to={"/settings"}>Settings</Link>
+        <Link to={"/settings"} className="dashboard-settings-btn">
+          <FiSettings size={20} />
+        </Link>
       </div>
       <div className="user-avatar" onClick={() => setOpenMenu(!openMenu)}>
         {user && (
