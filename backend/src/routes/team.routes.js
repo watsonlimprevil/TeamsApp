@@ -26,6 +26,7 @@ const router = express.Router();
 router.post("/", authMiddleware, createTeam);
 router.get("/my", authMiddleware, getMyTeams);
 router.get("/:teamId", authMiddleware, getTeamById);
+router.get("/:teamId", authMiddleware, deleteTeam);
 router.post("/:teamId/members", authMiddleware, addTeamMember);
 router.put("/:teamId/members/:membershipId", authMiddleware, updateMemberRole);
 router.put(
