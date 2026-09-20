@@ -9,11 +9,29 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const nav = useNavigate();
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const handlelogin = async () => {
-    await api.post("/auth/login", { email, password });
-    const me = await api.get("/auth/me");
-    setUser(me.data);
-    nav("/dashboard");
+    try {
+      setLoading(true);
+      setError("");
+
+      const res = await api.post("/auth/login", { email, password });
+
+      if (res.data?.message === "Please verify your email first") {
+        setError("Please verify your email before logging in");
+        setLoading(false);
+        return;
+      }
+      const me = await api.get("/auth/me");
+      setUser(me.data);
+      nav("/dashboard");
+    } catch (err) {
+      setError(err.response?.data?.message || "Login Failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -23,7 +41,7 @@ export default function Login() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        backgroundImage: "url('/login-wallpaper.jpg')", // ⭐ your wallpaper here
+        backgroundImage: "url('/login-wallpaper.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         padding: "20px",
@@ -76,7 +94,7 @@ export default function Login() {
           style={{
             width: "100%",
             padding: "14px",
-            marginBottom: "20px",
+            marginBottom: "10px",
             borderRadius: "10px",
             border: "none",
             background: "#1e1e1e",
@@ -84,6 +102,20 @@ export default function Login() {
             fontSize: "16px",
           }}
         />
+
+        <span
+          onClick={() => nav("/forgot-password")}
+          style={{
+            display: "block",
+            marginBottom: "20px",
+            textAlign: "right",
+            cursor: "pointer",
+            color: "#9f9f9f",
+            fontSize: "14px",
+          }}
+        >
+          Forgot password?
+        </span>
 
         <button
           onClick={handlelogin}
@@ -100,8 +132,21 @@ export default function Login() {
             transition: "0.2s",
           }}
         >
-          Login
+          {loading ? "Logging in..." : "Login"}
         </button>
+
+        {error && (
+          <div
+            style={{
+              marginTop: "15px",
+              color: "#ff6b6b",
+              textAlign: "center",
+              fontSize: "14px",
+            }}
+          >
+            {error}
+          </div>
+        )}
 
         <span
           onClick={() => nav("/register")}
@@ -116,6 +161,38 @@ export default function Login() {
         >
           Don’t have an account? Register
         </span>
+
+        <div
+          style={{
+            marginTop: "40px",
+            textAlign: "center",
+            color: "#cfcfcf",
+            fontSize: "14px",
+          }}
+        >
+          Built by{" "}
+          <span style={{ color: "white", fontWeight: "600" }}>Watson</span>
+          <div
+            style={{
+              marginTop: "8px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <img
+              src="/instagram-icon.png"
+              style={{ width: "18px", height: "18px" }}
+            />
+            <a
+              href="https://instagram.com/watson_649"
+              style={{ color: "#6a11cb", textDecoration: "none" }}
+            >
+              Follow me
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

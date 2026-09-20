@@ -5,6 +5,11 @@ export default function Register() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
+  const [showVerify, setShowVerify] = useState(false);
+  const [code, setCode] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [user, setUser] = useState(null);
   const nav = useNavigate();
   const apiUrl = "http://localhost:3000";
   async function handleSignup() {
@@ -17,12 +22,40 @@ export default function Register() {
       });
 
       if (res.ok) {
-        alert("registration successfull");
+        await api.post("/auth/send-verification", { email });
+        setShowVerify(true);
       }
       nav("/");
     } catch (error) {
       alert("registration failed");
       console.log("registration fialed", error);
+    }
+  }
+
+  async function handleVerify() {
+    try {
+      const res = await api.post("/auth/verify-email", { email, code });
+      if (res.data.message === "Email verified") {
+        const loginRes = await api.post("/auth/login", { email, password });
+        const me = await api.get("/auth/me");
+        setUser(me.data);
+        nav("/dashboard");
+      } else {
+        setError("Invalid or expired code");
+      }
+    } catch (err) {
+      setError("Verification falied");
+    }
+  }
+
+  async function handleResend() {
+    try {
+      setSending(true);
+      await api.post("/auth/send-verification", { email });
+    } catch {
+      setError("Failed to resend code");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -38,8 +71,111 @@ export default function Register() {
         backgroundPosition: "center",
         position: "relative",
         padding: "20px",
+        filter: showVerify ? "blur(4px)" : "none",
+        transition: "filter 0.3s ease",
       }}
     >
+      {showVerify && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "rgba(0,0,0,0.75)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 10,
+            animation: "fadeIn 0.3s ease",
+          }}
+        >
+          <div
+            style={{
+              background: "rgba(255,255,255,0.1)",
+              backdropFilter: "blur(10px)",
+              padding: "30px",
+              borderRadius: "12px",
+              width: "90%",
+              maxWidth: "400px",
+              color: "white",
+              textAlign: "center",
+              position: "relative",
+            }}
+          >
+            <button
+              onClick={() => {
+                setShowVerify(false);
+                setCode("");
+                setError("");
+              }}
+              style={{
+                position: "absolute",
+                top: "10px",
+                right: "15px",
+                background: "transparent",
+                border: "none",
+                fontSize: "20px",
+                cursor: "pointer",
+              }}
+            >
+              ❌
+            </button>
+            <h2 style={{ marginBottom: "15px" }}>Verify Your Email</h2>
+            <p style={{ marginBottom: "20px", color: "#ccc" }}>
+              We've sent a 6-digit code to <strong>{email}</strong>
+            </p>
+            <input
+              placeholder="Enter verification code"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "8px",
+                border: "none",
+                background: "#1e1e1e",
+                color: "white",
+                fontSize: "16px",
+                marginBottom: "20px",
+              }}
+            />
+
+            <button
+              onClick={handleVerify}
+              style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "8px",
+                border: "none",
+                background: "linear-gradient(135deg , #6a11cb , #2575fc)",
+                color: "white",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer",
+                marginBottom: "10px",
+              }}
+            >
+              Verify
+            </button>
+            <button
+              onClick={handleResend}
+              disabled={sending}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: sending ? "#999" : "6a11cb",
+                fontSize: "14px",
+                cursor: sending ? "not-allowed" : "pointer",
+                transition: "color 0.3s ease",
+              }}
+            >
+              {sending ? "sending..." : "Send code again"}
+            </button>
+            {error && (
+              <div style={{ color: "#ff6b6b", marginTop: "10px" }}>{error}</div>
+            )}
+          </div>
+        </div>
+      )}
       {/* ⭐ Dark overlay for readability */}
       <div
         style={{
