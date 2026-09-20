@@ -156,21 +156,33 @@ export const sendVerificationCode = async (req, res) => {
 
 export const verifyEmail = async (req, res) => {
   try {
-    const { email, code } = req.body;
+    const { email, code, name, password } = req.body;
+
     const record = await prisma.verificationCode.findFirst({
       where: { email, code },
     });
     if (!record) return res.status(400).json({ message: "Invalid code" });
     if (record.expiresAt < new Date())
-      return res.status(400).json({ message: " code expired already" });
+      return res.status(400).json({ message: "Code expired already" });
 
-    await prisma.user.update({
-      where: { email },
-      data: { verified: true },
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: { email, password: hashed, name, verified: true },
     });
+
     await prisma.verificationCode.deleteMany({ where: { email } });
 
-    res.json({ message: "Email verified" });
+    // here you can also create a session / JWT
+    return res.json({
+      message: "Email verified and user created",
+      user: { id: user.id, email: user.email, name: user.name },
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error verifying email" });
