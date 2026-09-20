@@ -18,6 +18,7 @@ import {
   transferOwnership,
   removeMember,
   updateMemberRole,
+  updateMemberTitle,
 } from "../controllers/teamRole.controller.js";
 
 const router = express.Router();
@@ -32,6 +33,11 @@ router.post(
   addTeamMember,
 );
 router.put("/:teamId/members", authMiddleware, updateMemberRole);
+router.put(
+  "/:teamId/members/:memberId/title",
+  authMiddleware,
+  updateMemberTitle,
+);
 router.get("/:teamId/members", authMiddleware, getTeamMembers);
 
 router.patch(
