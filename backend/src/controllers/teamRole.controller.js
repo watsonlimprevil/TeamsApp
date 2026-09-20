@@ -57,7 +57,7 @@ export const transferOwnership = async (req, res) => {
 export const removeMember = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
-    const userId = Number(req.params.userId);
+    const userId = Number(req.user.userId);
 
     await prisma.teamMembership.deleteMany({
       where: { teamId, userId },
@@ -67,5 +67,36 @@ export const removeMember = async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Error removing team member" });
+  }
+};
+
+// PUT /teams/:teamId/members/:memberId
+export const updateMemberRole = async (req, res) => {
+  try {
+    const teamId = Number(req.params.teamId);
+    const memberId = Number(req.params.memberId);
+    const { role } = req.body;
+
+    if (!["owner", "admin", "member"].includes(role)) {
+      return res.status(400).json({ message: "Invalid role" });
+    }
+
+    const membership = await prisma.teamMembership.findUnique({
+      where: { id: memberId },
+    });
+
+    if (!membership || membership.teamId !== teamId) {
+      return res.status(404).json({ message: "Member not found" });
+    }
+
+    await prisma.teamMembership.update({
+      where: { id: memberId },
+      data: { role },
+    });
+
+    return res.json({ message: "Role updated" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error updating role" });
   }
 };

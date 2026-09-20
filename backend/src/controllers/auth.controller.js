@@ -90,6 +90,31 @@ export const loginUser = async (req, res) => {
     return res.status(500).json({ message: "Error logging in" });
   }
 };
+export const getMe = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        verified: true,
+        createdAt: true,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.json(user);
+  } catch (error) {
+    console.error("GET ME ERROR:", error);
+    return res.status(500).json({ message: "Error fetching profile" });
+  }
+};
 
 export const changePassword = async (req, res) => {
   try {
