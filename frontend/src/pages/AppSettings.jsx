@@ -48,7 +48,7 @@ export default function AppSettings() {
 
   const loadUser = async () => {
     try {
-      const res = await api.get("/auth/me");
+      const res = await api.get("/api/user/me");
       setUser(res.data);
     } catch (err) {
       console.error("Failed to load user", err);
@@ -133,7 +133,7 @@ export default function AppSettings() {
           <div className="profile-section">
             {/* Avatar */}
             <div className="settings-field">
-              <label>Avatar</label>
+              <label>Avatar{user.avatarUrl}</label>
               <div
                 style={{ display: "flex", alignItems: "center", gap: "12px" }}
               >
@@ -151,6 +151,7 @@ export default function AppSettings() {
                 <input
                   type="file"
                   accept="image/*"
+                  placeholder="select new profile picture"
                   onChange={async (e) => {
                     const file = e.target.files[0];
                     if (!file) return;

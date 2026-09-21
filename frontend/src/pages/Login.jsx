@@ -57,6 +57,7 @@ export default function Login() {
         setShowReset(false);
         setResetCode("");
         setNewPassword("");
+        console.log("great");
       } else {
         setError(res.data.message || "Reset failed");
       }
