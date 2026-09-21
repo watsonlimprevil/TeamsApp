@@ -28,7 +28,7 @@ export const registerUser = async (req, res) => {
       },
     });
 
-    await sendVerificationCode(email, code);
+    await sendVerificationEmail(email, code);
 
     return res.status(201).json({ message: "Verification code sent" });
   } catch (error) {
