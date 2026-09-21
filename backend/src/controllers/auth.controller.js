@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { prisma } from "../prisma/client.js";
-import { transporter } from "../prisma/email.js";
+import { sendVerificationEmail } from "../prisma/email.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -28,11 +28,7 @@ export const registerUser = async (req, res) => {
       },
     });
 
-    await transporter.sendMail({
-      to: email,
-      subject: "Verify your email",
-      text: `Your verification code is: ${code}`,
-    });
+    await sendVerificationCode(email, code);
 
     return res.status(201).json({ message: "Verification code sent" });
   } catch (error) {
