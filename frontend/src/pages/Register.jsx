@@ -37,7 +37,7 @@ export default function Register() {
       });
 
       if (res.data.message === "Email verified and user created") {
-        api.post("/auth/login", { email, password });
+        await api.post("/auth/login", { email, password });
         const me = await api.get("/auth/me");
         setUser(me.data);
         nav("/dashboard");
