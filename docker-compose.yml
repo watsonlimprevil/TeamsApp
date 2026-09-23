@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: teamsapp-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+
+  backend:
+    build: ./backend
+    container_name: teamsapp-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgres://postgres:postgres@db:5432/teamsapp"
+      JWT_ACCESS_SECRET: "superSecret456"
+      JWT_REFRESH_SECRET: "superSecret123"
+      CLOUDINARY_NAME: "axtl94he"
+      CLOUDINARY_KEY: "625161242244249"
+      CLOUDINARY_SECRET: "CzYnEccoFK7RqX0bNjkQ_m3IFMM"
+      RESEND_API_KEY: "re_TWFuj9dB_41hASmh"
+      CLOUDINARY_URL: "cloudinary://625161242244249:CzYnEccoFK7RqX0bNjkQ_m3IFMM@axtl94he"
+      OPENAI_KEY: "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"
+      EMAIL_USER: "limprevil35@gmail.com"
+      EMAIL_PASS: "kwylwegdvobugkzq"
+    volumes:
+      - ./backend:/app
+    command: npm run dev
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: teamsapp-frontend
+    ports:
+      - "3001:80"
+
+  db:
+    image: postgres:15
+    container_name: teamsapp-db
+    restart: always
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: "teamsapp"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
