@@ -27,7 +27,7 @@ export default function LoginWelcome({ visible }) {
           marginBottom: "10px",
         }}
       >
-        TeamsApp
+        Welcome To TeamsApp
       </h1>
 
       <p
@@ -35,11 +35,10 @@ export default function LoginWelcome({ visible }) {
           ...baseStyle,
           transitionDelay: visible ? "0.5s" : "0s",
           fontSize: "18px",
-          opacity: 0.85,
           marginBottom: "8px",
         }}
       >
-        Your all‑in‑one workflow and team management platform.
+        Your all‑in‑one workflow and team management platform
       </p>
 
       <p
