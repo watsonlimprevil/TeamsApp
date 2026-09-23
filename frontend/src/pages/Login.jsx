@@ -1,8 +1,8 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import api from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-
+import LoginWelcome from "../components/LoginWelcome.jsx";
 export default function Login() {
   const { setUser } = useContext(AuthContext);
   const [email, setEmail] = useState("");
@@ -13,7 +13,15 @@ export default function Login() {
   const [resetCode, setResetCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [sending, setSending] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
   const nav = useNavigate();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowWelcome(true);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, []);
 
   // 🔹 Login logic
   const handleLogin = async () => {
@@ -81,6 +89,7 @@ export default function Login() {
         transition: "filter 0.3s ease",
       }}
     >
+      <LoginWelcome visible={showWelcome} />
       {/* 🔹 Popup for password reset */}
       {showReset && (
         <div
