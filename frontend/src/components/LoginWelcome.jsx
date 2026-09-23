@@ -12,7 +12,7 @@ export default function LoginWelcome({ visible }) {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "flex-start",
-        color: "white",
+        color: "#9fc5ff",
         width: "40%",
         paddingLeft: "40px",
         pointerEvents: "none",
@@ -47,7 +47,7 @@ export default function LoginWelcome({ visible }) {
           transitionDelay: visible ? "0.8s" : "0s",
           fontSize: "20px",
           fontWeight: "600",
-          color: "#cfcfcf",
+          color: "#9fc5ff",
         }}
       >
         We make tracking workflows hassle‑free.
