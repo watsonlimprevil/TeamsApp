@@ -17,15 +17,15 @@ export default function Login() {
   const nav = useNavigate();
 
   useEffect(() => {
-    // Fade in after mount
+    // Fade in
     const fadeInTimer = setTimeout(() => {
       setShowWelcome(true);
     }, 200);
 
-    // Fade out after 3 seconds
+    // Hold for 3 seconds
     const fadeOutTimer = setTimeout(() => {
       setShowWelcome(false);
-    }, 3200);
+    }, 3500);
 
     return () => {
       clearTimeout(fadeInTimer);
