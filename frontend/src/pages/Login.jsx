@@ -89,6 +89,7 @@ export default function Login() {
       style={{
         minHeight: "100vh",
         display: "flex",
+        flexDirection: showWelcome ? "row" : "column",
         justifyContent: "center",
         alignItems: "center",
         backgroundImage: "url('/login-wallpaper.jpg')",
