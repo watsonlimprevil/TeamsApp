@@ -26,6 +26,7 @@ export default function LoginWelcome({ visible }) {
           fontWeight: "800",
           marginBottom: "10px",
           color: "#00eaff",
+          textShadow: "0px 0px 6px rgba(0,0,0,0.9)",
         }}
       >
         Welcome To TeamsApp
@@ -37,6 +38,7 @@ export default function LoginWelcome({ visible }) {
           transitionDelay: visible ? "0.5s" : "0s",
           fontSize: "18px",
           marginBottom: "8px",
+          textShadow: "0px 0px 6px rgba(0,0,0,0.9)",
         }}
       >
         Your all‑in‑one workflow and team management platform
@@ -49,6 +51,7 @@ export default function LoginWelcome({ visible }) {
           fontSize: "20px",
           fontWeight: "600",
           color: "#00eaff",
+          textShadow: "0px 0px 6px rgba(0,0,0,0.9)",
         }}
       >
         We make tracking workflows hassle‑free.
