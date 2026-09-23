@@ -12,7 +12,7 @@ export default function LoginWelcome({ visible }) {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "flex-start",
-        color: "#9fc5ff",
+        color: "#00eaff",
         width: "40%",
         paddingLeft: "40px",
         pointerEvents: "none",
@@ -25,6 +25,7 @@ export default function LoginWelcome({ visible }) {
           fontSize: "42px",
           fontWeight: "800",
           marginBottom: "10px",
+          color: "#00eaff",
         }}
       >
         Welcome To TeamsApp
@@ -47,7 +48,7 @@ export default function LoginWelcome({ visible }) {
           transitionDelay: visible ? "0.8s" : "0s",
           fontSize: "20px",
           fontWeight: "600",
-          color: "#9fc5ff",
+          color: "#00eaff",
         }}
       >
         We make tracking workflows hassle‑free.
