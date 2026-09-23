@@ -17,10 +17,20 @@ export default function Login() {
   const nav = useNavigate();
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    // Fade in after mount
+    const fadeInTimer = setTimeout(() => {
       setShowWelcome(true);
     }, 200);
-    return () => clearTimeout(timer);
+
+    // Fade out after 3 seconds
+    const fadeOutTimer = setTimeout(() => {
+      setShowWelcome(false);
+    }, 3200);
+
+    return () => {
+      clearTimeout(fadeInTimer);
+      clearTimeout(fadeOutTimer);
+    };
   }, []);
 
   // 🔹 Login logic
@@ -89,7 +99,8 @@ export default function Login() {
         transition: "filter 0.3s ease",
       }}
     >
-      <LoginWelcome visible={showWelcome} />
+      {showWelcome && <LoginWelcome visible={showWelcome} />}
+
       {/* 🔹 Popup for password reset */}
       {showReset && (
         <div
