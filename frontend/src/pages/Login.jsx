@@ -99,7 +99,7 @@ export default function Login() {
         transition: "filter 0.3s ease",
       }}
     >
-      {showWelcome && <LoginWelcome visible={showWelcome} />}
+      <LoginWelcome visible={showWelcome} />
 
       {/* 🔹 Popup for password reset */}
       {showReset && (
