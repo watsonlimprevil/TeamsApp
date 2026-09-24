@@ -220,7 +220,7 @@ export default function Login() {
           color: "white",
 
           // ⭐ Smooth slide animation
-          marginLeft: welcomeFullyGone ? "0px" : "40px",
+          marginLeft: welcomeFullyGone ? "40px" : "0px",
           transition: "margin-left 0.6s ease",
         }}
       >
