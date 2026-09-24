@@ -314,7 +314,7 @@ export default function Login() {
         <span
           onClick={() => nav("/register")}
           style={{
-            marginTop: "20px",
+            marginTop: "25px",
             padding: "10px 18px",
             borderRadius: "25px",
             border: "1px solid #00eaff",
@@ -323,8 +323,9 @@ export default function Login() {
             fontWeight: "600",
             textAlign: "center",
             cursor: "pointer",
-            width: "fit-content",
+            width: "100%",
             marginLeft: "auto",
+            display: "block",
             marginRight: "auto",
             transition: "all 0.25s ease",
           }}
