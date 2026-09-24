@@ -22,11 +22,6 @@ export default function Login() {
 
     const fadeOutTimer = setTimeout(() => {
       setShowWelcome(false);
-
-      // Wait for fade-out animation to finish
-      setTimeout(() => {
-        setWelcomeFullyGone(true);
-      }, 1000); // match your CSS transition duration
     }, 3700);
 
     return () => {
@@ -91,7 +86,6 @@ export default function Login() {
       style={{
         minHeight: "100vh",
         display: "flex",
-        flexDirection: welcomeFullyGone ? "row" : "column",
         justifyContent: "center",
         alignItems: "center",
         backgroundImage: "url('/login-wallpaper.jpg')",
@@ -100,6 +94,7 @@ export default function Login() {
         padding: "20px",
         filter: showReset ? "blur(0)" : "none",
         transition: "filter 0.3s ease",
+        position: "relative",
       }}
     >
       <LoginWelcome visible={showWelcome} />
@@ -220,8 +215,8 @@ export default function Login() {
           color: "white",
 
           // ⭐ Smooth slide animation
-          marginLeft: welcomeFullyGone ? "40px" : "0px",
-          transition: "margin-left 0.6s ease",
+          opacity: showWelcome ? 0.4 : 1,
+          transition: "opacity 0.6s ease",
         }}
       >
         <h1

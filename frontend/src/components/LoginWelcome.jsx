@@ -16,6 +16,12 @@ export default function LoginWelcome({ visible }) {
         width: "40%",
         paddingLeft: "40px",
         pointerEvents: "none",
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        pointerEvents: "none",
+        zIndex: 5,
       }}
     >
       <h1
