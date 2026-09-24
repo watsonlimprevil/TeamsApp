@@ -323,7 +323,7 @@ export default function Login() {
             fontWeight: "600",
             textAlign: "center",
             cursor: "pointer",
-            width: "100%",
+            width: "70%",
             marginLeft: "auto",
             display: "block",
             marginRight: "auto",
