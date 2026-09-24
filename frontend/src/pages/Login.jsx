@@ -314,12 +314,23 @@ export default function Login() {
         <span
           onClick={() => nav("/register")}
           style={{
-            display: "block",
             marginTop: "20px",
+            padding: "10px 18px",
+            borderRadius: "25px",
+            border: "1px solid #00eaff",
+            color: "#00eaff",
+            fontSize: "15px",
+            fontWeight: "600",
             textAlign: "center",
             cursor: "pointer",
-            color: "#cfcfcf",
-            fontSize: "15px",
+            width: "fit-content",
+            marginLeft: "auto",
+            marginRight: "auto",
+            transition: "all 0.25s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.target.background = "transparent";
+            e.target.style.transform = "scale(1)";
           }}
         >
           Don’t have an account? Register
