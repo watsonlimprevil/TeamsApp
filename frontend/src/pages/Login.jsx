@@ -25,7 +25,7 @@ export default function Login() {
     // Hold for 3 seconds
     const fadeOutTimer = setTimeout(() => {
       setShowWelcome(false);
-    }, 5000);
+    }, 3700);
 
     return () => {
       clearTimeout(fadeInTimer);
