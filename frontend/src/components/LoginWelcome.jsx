@@ -61,9 +61,8 @@ export default function LoginWelcome({ visible }) {
         }}
       >
         We make tracking workflows hassle‑free.
-        <br>
-          <strong>Lets get you started!</strong>
-        </br>
+        <br />
+        <strong>Lets get you started!</strong>
       </p>
     </div>
   );
