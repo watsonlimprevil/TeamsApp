@@ -22,7 +22,7 @@ export default function Login() {
 
     const fadeOutTimer = setTimeout(() => {
       setShowWelcome(false);
-    }, 3700);
+    }, 5000);
 
     return () => {
       clearTimeout(fadeInTimer);
