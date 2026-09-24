@@ -151,15 +151,16 @@ export const sendVerificationCode = async (req, res) => {
       data: {
         email,
         code,
-        epiresAt: new Date(Date.now() + 1000 * 60 * 10),
+        expiresAt: new Date(Date.now() + 1000 * 60 * 10),
       },
     });
 
-    await transporter.sendMail({
-      to: email,
-      subject: "Verify your email",
-      text: `Your verification code is: ${code}`,
-    });
+    const result = await sendVerificationEmail(email, code);
+
+    if (!result.success) {
+      return res.status(500).json({ message: "Error sending email" });
+    }
+
     res.json({ message: "Verification code sent" });
   } catch (error) {
     console.error(error);
