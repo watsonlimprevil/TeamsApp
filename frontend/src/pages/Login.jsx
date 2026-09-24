@@ -98,6 +98,7 @@ export default function Login() {
         padding: "20px",
         filter: showReset ? "blur(0)" : "none",
         transition: "filter 0.3s ease",
+        transition: "transform 0.6s ease",
       }}
     >
       <LoginWelcome visible={showWelcome} />
