@@ -14,17 +14,19 @@ export default function Login() {
   const [newPassword, setNewPassword] = useState("");
   const [sending, setSending] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [welcomeFullyGone, setWelcomeFullyGone] = useState(false);
   const nav = useNavigate();
 
   useEffect(() => {
-    // Fade in
-    const fadeInTimer = setTimeout(() => {
-      setShowWelcome(true);
-    }, 200);
+    const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
 
-    // Hold for 3 seconds
     const fadeOutTimer = setTimeout(() => {
       setShowWelcome(false);
+
+      // Wait for fade-out animation to finish
+      setTimeout(() => {
+        setWelcomeFullyGone(true);
+      }, 1000); // match your CSS transition duration
     }, 3700);
 
     return () => {
@@ -89,7 +91,7 @@ export default function Login() {
       style={{
         minHeight: "100vh",
         display: "flex",
-        flexDirection: showWelcome ? "row" : "column",
+        flexDirection: welcomeFullyGone ? "row" : "column",
         justifyContent: "center",
         alignItems: "center",
         backgroundImage: "url('/login-wallpaper.jpg')",
@@ -218,7 +220,7 @@ export default function Login() {
           color: "white",
 
           // ⭐ Smooth slide animation
-          marginLeft: showWelcome ? "40px" : "0px",
+          marginLeft: welcomeFullyGone ? "0px" : "40px",
           transition: "margin-left 0.6s ease",
         }}
       >
