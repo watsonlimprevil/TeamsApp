@@ -216,6 +216,10 @@ export default function Login() {
           borderRadius: "16px",
           boxShadow: "0px 8px 25px rgba(0,0,0,0.4)",
           color: "white",
+
+          // ⭐ Smooth slide animation
+          marginLeft: showWelcome ? "40px" : "0px",
+          transition: "margin-left 0.6s ease",
         }}
       >
         <h1
