@@ -38,9 +38,8 @@ export default function Login() {
       const res = await api.post("/auth/login", { email, password });
       const me = await api.get("/auth/me");
       setUser(me.data);
-
+      localStorage.getItem("onboardingDone") === null;
       nav("/dashboard");
-      !localStorage.getItem("onboardingDone");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     } finally {
