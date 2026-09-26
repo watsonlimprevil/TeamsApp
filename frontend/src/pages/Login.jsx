@@ -40,7 +40,7 @@ export default function Login() {
       setUser(me.data);
 
       nav("/dashboard");
-      localStorage.setItem("onboardingDone");
+      localStorage.setItem("onboardingDone", "true");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     } finally {
