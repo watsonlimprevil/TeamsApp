@@ -18,18 +18,7 @@ services:
     container_name: teamsapp-backend
     ports:
       - "8080:8080"
-    environment:
-      DATABASE_URL: "postgres://postgres:postgres@db:5432/teamsapp"
-      JWT_ACCESS_SECRET: "superSecret456"
-      JWT_REFRESH_SECRET: "superSecret123"
-      CLOUDINARY_NAME: "axtl94he"
-      CLOUDINARY_KEY: "625161242244249"
-      CLOUDINARY_SECRET: "CzYnEccoFK7RqX0bNjkQ_m3IFMM"
-      RESEND_API_KEY: "re_TWFuj9dB_41hASmh"
-      CLOUDINARY_URL: "cloudinary://625161242244249:CzYnEccoFK7RqX0bNjkQ_m3IFMM@axtl94he"
-      OPENAI_KEY: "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"
-      EMAIL_USER: "limprevil35@gmail.com"
-      EMAIL_PASS: "kwylwegdvobugkzq"
+    env_file: ./backend.env
     volumes:
       - ./backend:/app
     restart: unless-stopped
