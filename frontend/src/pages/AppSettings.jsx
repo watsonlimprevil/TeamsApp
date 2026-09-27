@@ -25,7 +25,7 @@ export default function AppSettings() {
 
   const loadSettings = async () => {
     try {
-      const res = await api.get("/settings/global");
+      const res = await api.get("api/settings/global");
       const data = res.data;
 
       // Extract values with safe fallbacks
