@@ -75,7 +75,7 @@ export default function AppSettings() {
 
   const handleSavePreferences = async () => {
     try {
-      await api.put("api/settings/global", { preferences });
+      await api.put("api/settings/global", { preferences, profile: user });
       applyTheme(preferences.theme);
       applyAccent(preferences.accentColor);
       alert("Preferences saved");
