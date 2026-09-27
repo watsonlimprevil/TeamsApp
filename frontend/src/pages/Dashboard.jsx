@@ -125,7 +125,7 @@ export default function Dashboard() {
 
       {openMenu && (
         <div className="user-dropdown">
-          <Link to={"/profile"} className="dropdown-item">
+          <Link to={"/settings"} className="dropdown-item">
             Profile
           </Link>
           <button
