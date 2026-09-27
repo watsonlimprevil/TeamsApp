@@ -21,7 +21,6 @@ export default function Login() {
     const hasSeenWelcome = localStorage.getItem("hasSeenWelcome");
 
     if (!hasSeenWelcome) {
-      // Show welcome message
       const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
 
       const fadeOutTimer = setTimeout(() => {
