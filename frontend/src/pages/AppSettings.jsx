@@ -1,7 +1,8 @@
 import { useState, useEffect, useLayoutEffect } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
-
+document.documentElement.setAttribute("data-theme", "dark");
+document.documentElement.style.setProperty("--accent-color", "#6366f1");
 export default function AppSettings() {
   const navigate = useNavigate();
 
@@ -17,8 +18,6 @@ export default function AppSettings() {
   const [user, setUser] = useState(null);
 
   // Prevent first-render theme glitch
-  document.documentElement.setAttribute("data-theme", "dark");
-  document.documentElement.style.setProperty("--accent-color", "#6366f1");
 
   // -------------------------------
   // LOAD SETTINGS
@@ -307,7 +306,11 @@ export default function AppSettings() {
             </button>
           </div>
         )}
-        <button className="settings-btn" onClick={handleLogout}>
+        <button
+          className="settings-btn"
+          style={{ positon: "absolute" }}
+          onClick={handleLogout}
+        >
           Logout
         </button>
 
