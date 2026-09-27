@@ -30,43 +30,45 @@ export default function TaskModal({ task, onClose, refreshTasks }) {
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="task-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="close-btn" onClick={onClose}>
-          ✕
-        </button>
+    <div className="edit-task-modal">
+      <div className="modal-overlay" onClick={onClose}>
+        <div className="task-modal" onClick={(e) => e.stopPropagation()}>
+          <button className="close-btn" onClick={onClose}>
+            ✕
+          </button>
 
-        <h2>Edit Task</h2>
+          <h2>Edit Task</h2>
 
-        <label>
-          Title
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </label>
+          <label>
+            Title
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </label>
 
-        <label>
-          Description
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </label>
+          <label>
+            Description
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </label>
 
-        <label>
-          Due Date
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-          />
-        </label>
+          <label>
+            Due Date
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
+          </label>
 
-        <button onClick={handleSave} disabled={saving}>
-          {saving ? "Saving..." : "Save Task"}
-        </button>
+          <button onClick={handleSave} disabled={saving}>
+            {saving ? "Saving..." : "Save Task"}
+          </button>
+        </div>
       </div>
     </div>
   );
