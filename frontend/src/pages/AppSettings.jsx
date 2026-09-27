@@ -279,43 +279,27 @@ export default function AppSettings() {
           Change Password
         </button>
         {showPasswordForm && (
-          <section className="settings-card">
+          <div className="password-form-card" style={{ position: "relative" }}>
             <input
               value={oldPassword}
               placeholder="old password..."
-              onChange={(e) => setOldPassword(e.target.vale)}
+              onChange={(e) => setOldPassword(e.target.value)}
             />
             <input
               value={newPassword}
               placeholder="new Password..."
               onChange={(e) => setNewPassword(e.target.value)}
             />
-            <button
-              style={{
-                color: "white",
-                background: "#217fbc",
-                width: "60%",
-                cursor: "pointer",
-              }}
-              onClick={handleChangePassword}
-            >
+            <button className="save-btn" onClick={handleChangePassword}>
               Save
             </button>
             <button
-              style={{
-                position: "absolute",
-                top: "10px",
-                right: "15px",
-                background: "transparent",
-                border: "none",
-                fontSize: "20px",
-                cursor: "pointer",
-              }}
+              className="close-btn"
               onClick={() => setShowPasswordForm(false)}
             >
               ❌
             </button>
-          </section>
+          </div>
         )}
         <button className="settings-btn" onClick={handleLogout}>
           Logout
