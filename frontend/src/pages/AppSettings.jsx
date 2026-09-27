@@ -12,11 +12,10 @@ export default function AppSettings() {
 
   const [showPasswordForm, setShowPasswordForm] = useState(false);
 
-  const [passwordForm, setPasswordForm] = useState({
-    oldPassword: "",
-    newPassword: "",
-  });
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [user, setUser] = useState(null);
+
   // -------------------------------
   // LOAD SETTINGS
   // -------------------------------
@@ -83,10 +82,15 @@ export default function AppSettings() {
   };
 
   const handleChangePassword = async () => {
+    if (oldPassword.trim() === "" || newPassword.trim() === "") {
+      alert("new password and old password must be set");
+      return;
+    }
     try {
-      await api.put("/auth/change-password", passwordForm);
+      await api.put("/auth/change-password", { oldPassword, newPassword });
       alert("Password changed successfully");
-      setPasswordForm({ oldPassword: "", newPassword: "" });
+      setOldPassword("");
+      setNewPassword("");
       setShowPasswordForm(false);
     } catch (err) {
       alert("Failed to change password");
@@ -257,59 +261,62 @@ export default function AppSettings() {
       <section className="settings-card">
         <h2>Account</h2>
 
-        {!showPasswordForm && (
-          <button
-            className="settings-btn"
-            onClick={() => setShowPasswordForm(true)}
-          >
-            Change Password
-          </button>
-        )}
-
+        <button
+          style={{
+            width: "80%",
+            padding: "14px",
+            borderRadius: "10px",
+            border: "none",
+            background: "linear-gradient(135deg, #6a11cb , #2575fc)",
+            color: "white",
+            fontSize: "14px",
+            fontWeight: "600",
+            cursor: "pointer",
+            transition: "0.2s",
+          }}
+          onClick={() => setShowPasswordForm(true)}
+        >
+          Change Password
+        </button>
         {showPasswordForm && (
-          <div className="password-form">
-            <div className="settings-field">
-              <label>Old Password</label>
-              <input
-                type="password"
-                value={passwordForm.oldPassword}
-                onChange={(e) =>
-                  setPasswordForm({
-                    ...passwordForm,
-                    oldPassword: e.target.value,
-                  })
-                }
-              />
-            </div>
-
-            <div className="settings-field">
-              <label>New Password</label>
-              <input
-                type="password"
-                value={passwordForm.newPassword}
-                onChange={(e) =>
-                  setPasswordForm({
-                    ...passwordForm,
-                    newPassword: e.target.value,
-                  })
-                }
-              />
-            </div>
-            <button onClick={handleChangePassword}>Change Password</button>
-
-            <button className="settings-btn" onClick={handleChangePassword}>
-              Save Password
-            </button>
-
+          <div>
+            <input
+              value={oldPassword}
+              placeholder="old password..."
+              onChange={(e) => setOldPassword(e.target.vale)}
+            />
+            <input
+              value={newPassword}
+              placeholder="new Password..."
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
             <button
-              className="settings-btn secondary"
+              style={{
+                color: "white",
+                background: "#217fbc",
+                width: "60%",
+                cursor: "pointer",
+              }}
+              onClick={handleChangePassword}
+            >
+              Save
+            </button>
+            <button
+              style={{
+                position: "absolute",
+                top: "10px",
+                right: "15px",
+                background: "transparent",
+                border: "none",
+                fontSize: "20px",
+                cursor: "pointer",
+              }}
               onClick={() => setShowPasswordForm(false)}
             >
-              Cancel
+              ❌
             </button>
           </div>
         )}
-
         <button className="settings-btn" onClick={handleLogout}>
           Logout
         </button>
