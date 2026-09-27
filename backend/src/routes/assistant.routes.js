@@ -2,7 +2,7 @@ import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
 import OpenAI from "openai";
 import { prisma } from "../prisma/client.js";
-
+import { APP_KNOWLEDGE } from "../utils/appKnowledge.js";
 const router = express.Router();
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_KEY });
@@ -33,6 +33,7 @@ User message: ${message}
 User Teams: ${JSON.stringify(teams)}
 User Projects: ${JSON.stringify(projects)}
 User Activity: ${JSON.stringify(activity)}
+App information: ${JSON.stringify(APP_KNOWLEDGE)}
     `;
 
     const completion = await openai.chat.completions.create({
