@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 
@@ -40,7 +40,7 @@ export default function AppSettings() {
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     loadSettings();
     loadUser();
   }, []);
@@ -282,11 +282,13 @@ export default function AppSettings() {
           <div className="password-form-card" style={{ position: "relative" }}>
             <input
               value={oldPassword}
+              type="password"
               placeholder="old password..."
               onChange={(e) => setOldPassword(e.target.value)}
             />
             <input
               value={newPassword}
+              type="password"
               placeholder="new Password..."
               onChange={(e) => setNewPassword(e.target.value)}
             />
