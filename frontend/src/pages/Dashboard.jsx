@@ -104,8 +104,8 @@ export default function Dashboard() {
         <div className="dashboard-header-left">
           <h1>
             {firstTime
-              ? `welcome ${profile.name}`
-              : `welcome back ${profile.name}`}
+              ? `welcome ${profile?.name}`
+              : `welcome back ${profile?.name}`}
           </h1>
           <p>Your workspace overview</p>
         </div>
