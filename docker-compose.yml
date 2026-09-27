@@ -12,6 +12,9 @@ services:
       - backend
       - frontend
     restart: unless-stopped
+    networks:
+      - public
+      - internal
 
   backend:
     build: ./backend
@@ -25,6 +28,12 @@ services:
     command: npm run dev
     depends_on:
       - db
+    networks: -internal
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   frontend:
     build: ./frontend
@@ -32,6 +41,13 @@ services:
     ports:
       - "3001:80"
     restart: unless-stopped
+    networks:
+      - public
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   db:
     image: postgres:15
@@ -48,6 +64,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - internal
 
 volumes:
   postgres_data:
