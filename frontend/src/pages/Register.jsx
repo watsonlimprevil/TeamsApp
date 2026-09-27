@@ -10,8 +10,13 @@ export default function Register() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
+  const [confrimPassword, setConfirmPassword] = useState("");
   const nav = useNavigate();
   async function handleSignup() {
+    if (password !== confrimPassword) {
+      alert("passwords do not match");
+      return;
+    }
     try {
       const res = await api.post("/auth/register", { name, email, password });
 
@@ -262,6 +267,22 @@ export default function Register() {
             fontSize: "16px",
           }}
         />
+        <input
+          placeholder="conrim Password ..."
+          type="password"
+          value={confrimPassword}
+          onChange={(e) => confrimPassword(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "14px",
+            marginBottom: "20px",
+            borderRadius: "10px",
+            border: "none",
+            background: "#1e1e1e",
+            color: "white",
+            fontSize: "16px",
+          }}
+        />
 
         <button
           onClick={handleSignup}
@@ -282,7 +303,9 @@ export default function Register() {
         </button>
 
         <span
-          onClick={() => nav("/")}
+          onClick={() => {
+            nav("/");
+          }}
           style={{
             display: "block",
             marginTop: "20px",

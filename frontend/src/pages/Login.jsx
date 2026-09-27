@@ -18,16 +18,22 @@ export default function Login() {
   const nav = useNavigate();
 
   useEffect(() => {
-    const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
+    const hasSeenWelcome = localStorage.getItem("hasSeenWelcome");
 
-    const fadeOutTimer = setTimeout(() => {
-      setShowWelcome(false);
-    }, 5000);
+    if (!hasSeenWelcome) {
+      // Show welcome message
+      const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
 
-    return () => {
-      clearTimeout(fadeInTimer);
-      clearTimeout(fadeOutTimer);
-    };
+      const fadeOutTimer = setTimeout(() => {
+        setShowWelcome(false);
+        localStorage.setItem("hasSeenWelcome", "true"); // mark as seen
+      }, 5000);
+
+      return () => {
+        clearTimeout(fadeInTimer);
+        clearTimeout(fadeOutTimer);
+      };
+    }
   }, []);
 
   // 🔹 Login logic
@@ -99,7 +105,7 @@ export default function Login() {
         position: "relative",
       }}
     >
-      <LoginWelcome visible={showWelcome} />
+      {showWelcome && <LoginWelcome visible={showWelcome} />}
 
       {/* 🔹 Popup for password reset */}
       {showReset && (
