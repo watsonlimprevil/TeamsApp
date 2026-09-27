@@ -279,7 +279,7 @@ export default function AppSettings() {
           Change Password
         </button>
         {showPasswordForm && (
-          <div>
+          <section>
             <input
               value={oldPassword}
               placeholder="old password..."
@@ -315,7 +315,7 @@ export default function AppSettings() {
             >
               ❌
             </button>
-          </div>
+          </section>
         )}
         <button className="settings-btn" onClick={handleLogout}>
           Logout
