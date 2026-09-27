@@ -62,7 +62,16 @@ export default function Project() {
 
           {/* Project Controls */}
           <div style={{ marginTop: "10px", marginBottom: "20px" }}>
-            <button onClick={() => setEditing(true)}>Edit Project</button>
+            <button
+              onClick={() => setEditing(true)}
+              style={{
+                marginRight: "10px",
+                color: "white",
+                background: "green",
+              }}
+            >
+              Edit Project
+            </button>
             <button
               style={{ marginLeft: "10px", background: "red", color: "white" }}
               onClick={() => setShowDelete(true)}
