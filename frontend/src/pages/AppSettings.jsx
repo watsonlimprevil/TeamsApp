@@ -279,7 +279,7 @@ export default function AppSettings() {
           Change Password
         </button>
         {showPasswordForm && (
-          <section>
+          <section className="settings-card">
             <input
               value={oldPassword}
               placeholder="old password..."
