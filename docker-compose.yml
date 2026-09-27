@@ -11,6 +11,7 @@ services:
     depends_on:
       - backend
       - frontend
+    restart: unless-stopped
 
   backend:
     build: ./backend
@@ -31,6 +32,7 @@ services:
       EMAIL_PASS: "kwylwegdvobugkzq"
     volumes:
       - ./backend:/app
+    restart: unless-stopped
     command: npm run dev
     depends_on:
       - db
@@ -40,11 +42,12 @@ services:
     container_name: teamsapp-frontend
     ports:
       - "3001:80"
+    restart: unless-stopped
 
   db:
     image: postgres:15
     container_name: teamsapp-db
-    restart: always
+    restart: unless-stopped
     environment:
       POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "postgres"
