@@ -16,6 +16,10 @@ export default function AppSettings() {
   const [newPassword, setNewPassword] = useState("");
   const [user, setUser] = useState(null);
 
+  // Prevent first-render theme glitch
+  document.documentElement.setAttribute("data-theme", "dark");
+  document.documentElement.style.setProperty("--accent-color", "#6366f1");
+
   // -------------------------------
   // LOAD SETTINGS
   // -------------------------------
