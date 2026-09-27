@@ -1254,3 +1254,16 @@ textarea {
   color: var(--text);
   cursor: pointer;
 }
+
+.logout-btn {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: #22c55e; /* your green */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}

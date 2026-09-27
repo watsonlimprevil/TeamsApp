@@ -306,11 +306,7 @@ export default function AppSettings() {
             </button>
           </div>
         )}
-        <button
-          className="settings-btn"
-          style={{ positon: "absolute" }}
-          onClick={handleLogout}
-        >
+        <button className="logout-btn" onClick={handleLogout}>
           Logout
         </button>
 
