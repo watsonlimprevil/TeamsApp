@@ -306,14 +306,15 @@ export default function AppSettings() {
             </button>
           </div>
         )}
-        <button className="logout-btn" onClick={handleLogout}>
-          Logout
-        </button>
 
         <button className="danger-btn" onClick={handleDeleteAccount}>
           Delete Account
         </button>
       </section>
+
+      <button className="logout-btn" onClick={handleLogout}>
+        Logout
+      </button>
     </div>
   );
 }
