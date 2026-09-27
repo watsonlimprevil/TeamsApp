@@ -104,12 +104,14 @@ export default function Login() {
         position: "relative",
       }}
     >
-      <div className="slogan">
-        <span className="word word-1">Projects</span>
-        <span className="word word-2">Teams</span>
-        <span className="word word-3">Tasks</span>
-        <span className="word word-4">Perfectly Connected</span>
-      </div>
+      {!showWelcome && (
+        <div className="slogan">
+          <span className="word word-1">Projects</span>
+          <span className="word word-2">Teams</span>
+          <span className="word word-3">Tasks</span>
+          <span className="word word-4">Perfectly Connected</span>
+        </div>
+      )}
 
       {showWelcome && <LoginWelcome visible={showWelcome} />}
 
