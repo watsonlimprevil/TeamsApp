@@ -9,16 +9,10 @@ export const getGlobalSettings = async (req, res) => {
     });
     if (!user) return res.status(404).json({ message: "User not found" });
 
-    res.json({
-      profile: {
-        name: user.name,
-        email: user.email,
-        avatarUrl: user.avatarUrl,
-      },
-      preferences: user.preferences || {},
-      notification: user.preferences?.notifications || {},
-      aiSettings: user.preferences?.aiSettings || {},
+    const userPreferences = await prisma.userPreferences.findUnique({
+      where: { userId: userId },
     });
+    res.json(userPreferences);
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Failed to fetch settings" });
