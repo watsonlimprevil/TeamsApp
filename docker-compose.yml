@@ -12,6 +12,9 @@ services:
       - backend
       - frontend
     restart: unless-stopped
+    networks:
+     - public
+     -internal
 
   backend:
     build: ./backend
@@ -25,6 +28,8 @@ services:
     command: npm run dev
     depends_on:
       - db
+    networks:
+     - internal
 
   frontend:
     build: ./frontend
@@ -32,6 +37,8 @@ services:
     ports:
       - "3001:80"
     restart: unless-stopped
+    networks:
+     - public
 
   db:
     image: postgres:15
@@ -48,6 +55,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    netwroks:
+     - internal
 
 volumes:
   postgres_data:
