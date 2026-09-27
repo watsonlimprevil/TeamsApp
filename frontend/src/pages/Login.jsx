@@ -24,11 +24,15 @@ export default function Login() {
       const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
 
       const fadeOutTimer = setTimeout(() => {
-        setShowWelcome(false);
         localStorage.setItem("hasSeenWelcome", "true"); // mark as seen
       }, 5000);
 
+      const fadeOuteWelcome = setTimeout(() => {
+        setShowWelcome(false);
+      }, 10000);
+
       return () => {
+        clearTimeout(fadeOuteWelcome);
         clearTimeout(fadeInTimer);
         clearTimeout(fadeOutTimer);
       };
@@ -113,7 +117,7 @@ export default function Login() {
         </div>
       )}
 
-      {showWelcome && <LoginWelcome visible={showWelcome} />}
+      <LoginWelcome visible={showWelcome} />
 
       {/* 🔹 Popup for password reset */}
       {showReset && (
