@@ -21,21 +21,23 @@ export default function Login() {
     const hasSeenWelcome = localStorage.getItem("hasSeenWelcome");
 
     if (!hasSeenWelcome) {
+      // Fade in welcome
       const fadeInTimer = setTimeout(() => setShowWelcome(true), 200);
 
+      // Fade out welcome + mark as seen
       const fadeOutTimer = setTimeout(() => {
-        localStorage.setItem("hasSeenWelcome", "true"); // mark as seen
+        setShowWelcome(false); // hide welcome
+        setWelcomeFullyGone(true); // allow slogan
+        localStorage.setItem("hasSeenWelcome", "true");
       }, 5000);
 
-      const fadeOuteWelcome = setTimeout(() => {
-        setShowWelcome(false);
-      }, 10000);
-
       return () => {
-        clearTimeout(fadeOuteWelcome);
         clearTimeout(fadeInTimer);
         clearTimeout(fadeOutTimer);
       };
+    } else {
+      // Returning users → show slogan immediately
+      setWelcomeFullyGone(true);
     }
   }, []);
 
