@@ -22,7 +22,7 @@ export default function Dashboard() {
   const [done, setDone] = useState("");
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState("");
-
+  const [firstTime, setFirstTime] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   const userState =
@@ -47,6 +47,7 @@ export default function Dashboard() {
 
     if (userState === "empty" && !localStorage.getItem("onboardingDone")) {
       setShowOnboarding(true);
+      setFirstTime(true);
     }
   }, [teams, projects]);
 
@@ -101,7 +102,11 @@ export default function Dashboard() {
       )}
       <div className="dashboard-header">
         <div className="dashboard-header-left">
-          <h1>Welcome back {profile?.name} !</h1>
+          <h1>
+            {firstTime
+              ? `welcome ${profile.name}`
+              : `welcome back ${profile.name}`}
+          </h1>
           <p>Your workspace overview</p>
         </div>
         <Link to={"/settings"} className="dashboard-settings-btn">
