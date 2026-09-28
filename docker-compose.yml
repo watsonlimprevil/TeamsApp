@@ -14,12 +14,20 @@ services:
     restart: unless-stopped
     networks:
       - public
-        -internal
+        - internal
     logging:
       driver: "json-file"
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: "128M"
+      reservations:
+        cpus: "0.10"
+        memory: "64M"
 
   backend:
     build: ./backend
@@ -45,6 +53,14 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+        cpus: "0.50"
+        memory: "512M"
+    reservations:
+      cpus: "0.25"
+      memory: "256M"
 
   frontend:
     build: ./frontend
@@ -64,6 +80,14 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: "128M"
+    reservations:
+      cpus: "0.10"
+      memory: "64M"
 
   db:
     image: postgres:15
@@ -87,6 +111,15 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+    deploy:
+      resources:
+        limits:
+        cpus: "0.50"
+        memory: "512M"
+    reservations:
+      cpus: "0.25"
+      memory: "256M"
 volumes:
   postgres_data:
 
