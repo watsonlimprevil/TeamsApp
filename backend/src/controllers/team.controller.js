@@ -112,8 +112,11 @@ export const getTeamMembers = async (req, res) => {
 export const addTeamMember = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
-    const { email } = req.body;
-    if (!email) return res.status(400).json({ message: "email is required" });
+    const { email, name } = req.body;
+    if (!email || name)
+      return res
+        .status(400)
+        .json({ message: "email and name must be provied" });
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) return res.status(404).json({ message: "Useer not found" });
@@ -128,6 +131,7 @@ export const addTeamMember = async (req, res) => {
       data: {
         userId: user.id,
         teamId,
+        name,
       },
     });
 
