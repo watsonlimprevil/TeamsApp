@@ -10,6 +10,7 @@ export default function Team() {
   const [members, setMembers] = useState([]);
   const [memberEmail, setMemberEmail] = useState("");
   const background = team?.backgroundUrl || "/team-default-bg.jpg";
+  const [memberName, setMemberName] = useState("");
   const fileInputRef = useRef(null);
   function triggerUpload() {
     fileInputRef.current.click();
@@ -65,7 +66,10 @@ export default function Team() {
   const addMember = async () => {
     if (!memberEmail.trim()) return;
 
-    await api.post(`/teams/${id}/members`, { email: memberEmail });
+    await api.post(`/teams/${id}/members`, {
+      email: memberEmail,
+      name: memberName,
+    });
 
     setMemberEmail("");
     refreshMembers();
@@ -105,6 +109,12 @@ export default function Team() {
         placeholder="User email"
         value={memberEmail}
         onChange={(e) => setMemberEmail(e.target.value)}
+      />
+      <input
+        type="text"
+        placeholder="User name"
+        value={memberName}
+        onChange={(e) => setMemberName(e.target.value)}
       />
       <button onClick={addMember}>Add Member</button>
 
