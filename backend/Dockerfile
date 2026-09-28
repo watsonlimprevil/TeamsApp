@@ -1,15 +1,43 @@
-FROM node:18-alpine
-
+# ---------- Stage 1: Builder ----------
+FROM node:20-alpine AS builder
 WORKDIR /app
 
+# Prevent Prisma from running postinstall scripts during npm install
 ENV PRISMA_SKIP_POSTINSTALL_GENERATE=true
 
+# Install ALL dependencies (including dev)
 COPY package*.json ./
+RUN npm install
 
-RUN npm ci
-
+# Copy backend source code
 COPY . .
 
+# Generate Prisma client
 RUN npx prisma generate
 
-CMD ["npm", "start"]
+# Build your JS app (if you have a build step)
+RUN npm run build
+
+
+# ---------- Stage 2: Production ----------
+FROM node:20-alpine AS production
+WORKDIR /app
+
+# Copy only package.json files
+COPY package*.json ./
+
+# Install ONLY production dependencies
+RUN npm install --omit=dev
+
+# Copy compiled JS output
+COPY --from=builder /app/dist ./dist
+
+# Copy Prisma client + engines
+COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
+COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+
+# Copy Prisma schema
+COPY --from=builder /app/prisma ./prisma
+
+# Start the backend
+CMD ["node", "dist/src/server.js"]
