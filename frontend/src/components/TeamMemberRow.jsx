@@ -9,8 +9,7 @@ export default function TeamMemberRow({
   return (
     <div className="team-row">
       <div className="list-item">
-        <p>{member.name}</p>
-        <span className="role-badge">{member.role}</span>
+        <span className="role-badge">{member?.name || member?.role}</span>
       </div>
 
       {teamRole === "owner" && (
