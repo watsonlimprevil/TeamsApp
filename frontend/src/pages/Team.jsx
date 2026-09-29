@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
 import { Link, useParams } from "react-router-dom";
 import TeamMemberRow from "../components/TeamMemberRow";
+import { useNavigate } from "react-router-dom";
 export default function Team() {
   const { id } = useParams();
   const [projects, setProjects] = useState([]);
@@ -12,6 +13,7 @@ export default function Team() {
   const background = team?.backgroundUrl || "/team-default-bg.jpg";
   const [memberName, setMemberName] = useState("");
   const fileInputRef = useRef(null);
+  const nav = useNavigate();
   function triggerUpload() {
     fileInputRef.current.click();
   }
@@ -105,11 +107,7 @@ export default function Team() {
           Team Dashboard
         </Link>
       </div>
-      <button
-        className="accent-btn"
-        onClick={() => nav("/dashboard")}
-        style={{ marginLeft: "12px" }}
-      >
+      <button className="accent-btn-teams" onClick={() => nav("/dashboard")}>
         Back
       </button>
 
