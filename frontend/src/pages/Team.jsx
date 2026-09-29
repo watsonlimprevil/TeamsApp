@@ -71,6 +71,7 @@ export default function Team() {
       email: memberEmail,
       name: memberName,
     });
+    setMemberName("");
 
     setMemberEmail("");
     refreshMembers();
