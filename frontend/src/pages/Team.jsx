@@ -105,6 +105,9 @@ export default function Team() {
           Team Dashboard
         </Link>
       </div>
+      <button className="accent-btn" onClick={() => nav("/dashboard")}>
+        Back
+      </button>
 
       <input
         type="text"
