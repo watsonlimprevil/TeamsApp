@@ -4,6 +4,7 @@ WORKDIR /app
 
 # Prevent Prisma from running postinstall scripts during npm install
 ENV PRISMA_SKIP_POSTINSTALL_GENERATE=true
+ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/db"
 
 # Install ALL dependencies (including dev)
 COPY package*.json ./
