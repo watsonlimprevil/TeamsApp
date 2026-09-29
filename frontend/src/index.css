@@ -1341,6 +1341,9 @@ textarea {
   border-radius: 8px;
   border: none;
   cursor: pointer;
+  position: fixed;
+  top: 0;
+  right: 0;
 }
 
 .member-inputs {
