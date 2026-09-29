@@ -15,6 +15,7 @@ export default function Team() {
   function triggerUpload() {
     fileInputRef.current.click();
   }
+  console.log("testing saving");
 
   const [showTeamPage, setShowTeamPage] = useState(false);
 
