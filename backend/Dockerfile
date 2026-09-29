@@ -17,7 +17,7 @@ COPY . .
 RUN npx prisma generate
 
 # Build your JS app (if you have a build step)
-RUN npm run build
+
 
 
 # ---------- Stage 2: Production ----------
