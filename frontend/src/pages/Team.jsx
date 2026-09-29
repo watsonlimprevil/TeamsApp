@@ -99,13 +99,17 @@ export default function Team() {
 
   return (
     <div>
-      <h2>Team members</h2>
+      <h2>Team Section</h2>
       <div>
         <Link to={`/team/${id}`} className="team-dashboard">
           Team Dashboard
         </Link>
       </div>
-      <button className="accent-btn" onClick={() => nav("/dashboard")}>
+      <button
+        className="accent-btn"
+        onClick={() => nav("/dashboard")}
+        style={{ marginLeft: "12px" }}
+      >
         Back
       </button>
 
@@ -124,6 +128,7 @@ export default function Team() {
       <button onClick={addMember}>Add Member</button>
 
       {/* ⭐ MODULAR MEMBER LIST */}
+      <h2>Team Members</h2>
       <div>
         {members.map((m) => (
           <TeamMemberRow
