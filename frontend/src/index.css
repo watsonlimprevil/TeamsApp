@@ -1349,3 +1349,40 @@ textarea {
   gap: 12px;
   margin-bottom: 20px;
 }
+
+.team-input {
+  padding: 10px 14px;
+  border: 1px solid #3a3a3a;
+  background: #1e1e1e;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.team-input:focus {
+  border-color: var(--accent);
+}
+
+.add-member-btn {
+  background: var(--accent);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+.add-member-btn:hover {
+  background: var(--accent-hover);
+}
+
+.add-member-btn:active {
+  transform: scale(0.97);
+}

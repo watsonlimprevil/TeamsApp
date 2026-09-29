@@ -116,14 +116,18 @@ export default function Team() {
           placeholder="User email"
           value={memberEmail}
           onChange={(e) => setMemberEmail(e.target.value)}
+          className="team-input"
         />
         <input
           type="text"
           placeholder="User name"
           value={memberName}
           onChange={(e) => setMemberName(e.target.value)}
+          className="team-input"
         />
-        <button onClick={addMember}>Add Member</button>
+        <button onClick={addMember} className="add-member-btn">
+          Add Member
+        </button>
       </div>
 
       {/* ⭐ MODULAR MEMBER LIST */}
