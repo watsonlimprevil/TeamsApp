@@ -30,8 +30,9 @@ COPY package*.json ./
 # Install ONLY production dependencies
 RUN npm install --omit=dev
 
+COPY --from=builder /app/src ./src
 # Copy compiled JS output
-COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/prisma ./prisma
 
 # Copy Prisma client + engines
 COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
