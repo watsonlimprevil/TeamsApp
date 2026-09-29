@@ -110,20 +110,21 @@ export default function Team() {
       <button className="accent-btn-teams" onClick={() => nav("/dashboard")}>
         Back
       </button>
-
-      <input
-        type="text"
-        placeholder="User email"
-        value={memberEmail}
-        onChange={(e) => setMemberEmail(e.target.value)}
-      />
-      <input
-        type="text"
-        placeholder="User name"
-        value={memberName}
-        onChange={(e) => setMemberName(e.target.value)}
-      />
-      <button onClick={addMember}>Add Member</button>
+      <div className="member-inputs">
+        <input
+          type="text"
+          placeholder="User email"
+          value={memberEmail}
+          onChange={(e) => setMemberEmail(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="User name"
+          value={memberName}
+          onChange={(e) => setMemberName(e.target.value)}
+        />
+        <button onClick={addMember}>Add Member</button>
+      </div>
 
       {/* ⭐ MODULAR MEMBER LIST */}
       <h2>Team Members</h2>
