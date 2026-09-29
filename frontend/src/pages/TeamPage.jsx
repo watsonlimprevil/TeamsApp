@@ -175,7 +175,7 @@ export default function Team() {
           <p>Members: {memberCount}</p>
         </div>
 
-        <button className="accent-btn" onClick={() => nav("/dashboard")}>
+        <button className="accent-btn" onClick={() => nav(`/teams/${teamId}`)}>
           Back
         </button>
       </div>
