@@ -113,7 +113,7 @@ export const addTeamMember = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
     const { email, name } = req.body;
-    if (!email || name)
+    if (!email || !name)
       return res
         .status(400)
         .json({ message: "email and name must be provied" });
