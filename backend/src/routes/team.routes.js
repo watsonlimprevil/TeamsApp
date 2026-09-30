@@ -10,7 +10,7 @@ import {
   updateTeamBackground,
 } from "../controllers/team.controller.js";
 import { updateTaskNotes } from "../controllers/task.controller.js";
-import { requireTeamAdmin } from "../middleware/requireTeamAdmin.js";
+
 import { requireTeamOwner } from "../middleware/teamRoles.js";
 import {
   promoteMember,
