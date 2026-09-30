@@ -1389,3 +1389,23 @@ textarea {
 .add-member-btn:active {
   transform: scale(0.97);
 }
+
+.team-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  border-radius: 12px;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.team-cover:hover .team-cover-overlay {
+  opacity: 1;
+}

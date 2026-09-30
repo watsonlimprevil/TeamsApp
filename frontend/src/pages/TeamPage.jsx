@@ -164,6 +164,7 @@ export default function Team() {
           cursor: canManage ? "pointer" : "default",
         }}
       >
+        <div className="team-cover-overlay">Click to change background</div>
         <div
           style={{
             position: "absolute",

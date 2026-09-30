@@ -147,6 +147,7 @@ export default function Team() {
             position: "relative",
           }}
         >
+          <div className="team-cover-overlay">Click to change background</div>
           <div
             style={{
               position: "absolute",
