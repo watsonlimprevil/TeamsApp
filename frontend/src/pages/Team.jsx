@@ -17,9 +17,6 @@ export default function Team() {
   function triggerUpload() {
     fileInputRef.current.click();
   }
-  console.log("testing saving");
-
-  const [showTeamPage, setShowTeamPage] = useState(false);
 
   // You MUST know your role in this team
   // You already fetch team details, so team.role is available
@@ -134,15 +131,9 @@ export default function Team() {
       <h2>Team Members</h2>
       <div>
         {members.map((m) => (
-          <TeamMemberRow
-            key={m.id}
-            member={m}
-            teamRole={teamRole}
-            onPromote={promoteMember}
-            onDemote={demoteMember}
-            onTransfer={transferOwnership}
-            onRemove={removeMember}
-          />
+          <div key={m.id}>
+            <p>{m?.name || m?.role}</p>
+          </div>
         ))}
       </div>
 

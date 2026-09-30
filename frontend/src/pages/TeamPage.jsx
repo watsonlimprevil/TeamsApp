@@ -99,6 +99,15 @@ export default function Team() {
       setError("Error removing member");
     }
   };
+  const promoteMember = async (userId) => {
+    await api.patch(`/teams/${id}/members/${userId}/promote`);
+    refreshMembers();
+  };
+
+  const demoteMember = async (userId) => {
+    await api.patch(`/teams/${id}/members/${userId}/demote`);
+    refreshMembers();
+  };
 
   const updateRole = async (membershipId, role) => {
     try {
@@ -121,6 +130,16 @@ export default function Team() {
   };
 
   if (!team) return <div>Loading team...</div>;
+
+  async function deleteTeam() {
+    try {
+      const res = await api.delete(`/teams/${teamId}`);
+      if (res.message === "Team deleted") alert("Team succesfully deleted");
+      nav("/dashboard");
+    } catch (err) {
+      console.log("error deleting team");
+    }
+  }
 
   // ---------------- HIERARCHY ----------------
   const owner = members.find((m) => m.role === "owner");
@@ -304,6 +323,13 @@ export default function Team() {
             </Link>
           ))}
         </div>
+
+        <button
+          onClick={deleteTeam}
+          style={{ marginLeft: "10px", background: "red", color: "white" }}
+        >
+          Delete Team
+        </button>
       </div>
     </div>
   );
