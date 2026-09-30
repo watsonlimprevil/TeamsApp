@@ -200,8 +200,9 @@ export const requestPasswordReset = async (req, res) => {
   try {
     const { email } = req.body;
 
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return res.json({ message: "incorrect email address" });
+    const user = await prisma.user.findUnique({ where: { email: email } });
+    if (email !== user.email)
+      return res.json({ message: "invalid credentials" });
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
 
