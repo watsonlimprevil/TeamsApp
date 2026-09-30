@@ -80,6 +80,15 @@ export default function Dashboard() {
     setProjects(res.data);
   };
 
+  async function deleteProject(id) {
+    try {
+      await api.delete(`/projects/${id}`);
+      setProjects((prev) => prev.filter((p) => p.id !== id));
+    } catch (error) {
+      console.log("unable to delete project");
+    }
+  }
+
   async function deleteTeam(id) {
     try {
       await api.delete(`/teams/${id}`);
@@ -174,9 +183,12 @@ export default function Dashboard() {
         {projects.length === 0 && <p>No projects yet.</p>}
         <div className="list">
           {projects.map((p) => (
-            <Link key={p.id} to={`/project/${p.id}`} className="list-item">
-              {p.name}
-            </Link>
+            <div>
+              <Link key={p.id} to={`/project/${p.id}`} className="list-item">
+                {p.name}
+              </Link>
+              <button onClick={() => deleteProject(p.id)}>delete</button>
+            </div>
           ))}
         </div>
       </div>

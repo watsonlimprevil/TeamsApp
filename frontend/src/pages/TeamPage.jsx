@@ -323,13 +323,14 @@ export default function Team() {
             </Link>
           ))}
         </div>
-
-        <button
-          onClick={deleteTeam}
-          style={{ marginLeft: "10px", background: "red", color: "white" }}
-        >
-          Delete Team
-        </button>
+        <div>
+          <button
+            onClick={deleteTeam}
+            style={{ marginLeft: "10px", background: "red", color: "white" }}
+          >
+            Delete Team
+          </button>
+        </div>
       </div>
     </div>
   );
