@@ -324,24 +324,24 @@ export default function Team() {
             </Link>
           ))}
         </div>
-        <div className="delete-team-button">
-          <button
-            onClick={deleteTeam}
-            style={{
-              background: "#d9534f",
-              color: "white",
-              padding: "8px 14px",
-              borderRadius: "8px",
-              border: "none",
-              cursor: "pointer",
-              fontWeight: "500",
+      </div>
+      <div className="delete-team-button">
+        <button
+          onClick={deleteTeam}
+          style={{
+            background: "#d9534f",
+            color: "white",
+            padding: "8px 14px",
+            borderRadius: "8px",
+            border: "none",
+            cursor: "pointer",
+            fontWeight: "500",
 
-              transition: "background 0.2s ease",
-            }}
-          >
-            Delete Team
-          </button>
-        </div>
+            transition: "background 0.2s ease",
+          }}
+        >
+          Delete Team
+        </button>
       </div>
     </div>
   );
