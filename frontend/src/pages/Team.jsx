@@ -124,7 +124,7 @@ export default function Team() {
       </div>
 
       {/* ⭐ MODULAR MEMBER LIST */}
-      <h2>Team Members</h2>
+      <h2 style={{ marginTop: "16px" }}>Team Members</h2>
       <div>
         {members.map((m) => (
           <div key={m.id}>
