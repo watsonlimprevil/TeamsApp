@@ -198,7 +198,7 @@ export default function Dashboard() {
               {t.role === "owner" && (
                 <button onClick={() => setDeleting(t)}>🗑️</button>
               )}
-              {deleting && (
+              {deleting?.id === t?.id && (
                 <ConfirmDelete
                   cancel={() => setDeleting(null)}
                   confirm={() => deleteTeam(t.id)}
