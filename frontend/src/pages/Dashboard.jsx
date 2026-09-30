@@ -202,7 +202,6 @@ export default function Dashboard() {
                 <ConfirmDelete
                   cancel={() => setDeleting(null)}
                   confirm={() => deleteTeam(t.id)}
-                  deleting={deleting}
                 />
               )}
             </div>

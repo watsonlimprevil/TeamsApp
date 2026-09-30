@@ -1,7 +1,4 @@
-export default function ConfirmDelete({ confirm, cancel, deleting }) {
-  if (!deleting) {
-    return null;
-  }
+export default function ConfirmDelete({ confirm, cancel }) {
   return (
     <div>
       <p>
