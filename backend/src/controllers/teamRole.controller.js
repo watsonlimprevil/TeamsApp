@@ -63,7 +63,6 @@ export const removeTeamMember = async (req, res) => {
       return res.status(400).json({ message: "Invalid team or member ID" });
     }
 
-    // Find membership entry
     const membership = await prisma.teamMembership.findUnique({
       where: { id: membershipId },
       include: { user: true },
@@ -99,7 +98,6 @@ export const removeTeamMember = async (req, res) => {
   }
 };
 
-// PUT /teams/:teamId/members/:memberId
 export const updateMemberRole = async (req, res) => {
   try {
     const teamId = Number(req.params.teamId);
@@ -110,7 +108,6 @@ export const updateMemberRole = async (req, res) => {
       return res.status(400).json({ message: "Invalid role" });
     }
 
-    // Find membership entry
     const membership = await prisma.teamMembership.findUnique({
       where: { id: membershipId },
     });

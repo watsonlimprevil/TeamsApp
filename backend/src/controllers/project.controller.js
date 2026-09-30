@@ -118,13 +118,11 @@ export const getMyProjects = async (req, res) => {
   try {
     const userId = req.user.userId;
 
-    // Projects the user owns
     const owned = await prisma.project.findMany({
       where: { ownerId: userId },
       orderBy: { createdAt: "desc" },
     });
 
-    // Teams the user belongs to
     const memberships = await prisma.teamMembership.findMany({
       where: { userId },
       select: { teamId: true },
@@ -132,13 +130,11 @@ export const getMyProjects = async (req, res) => {
 
     const teamIds = memberships.map((m) => m.teamId);
 
-    // Projects from those teams
     const teamProjects = await prisma.project.findMany({
       where: { teamId: { in: teamIds } },
       orderBy: { createdAt: "desc" },
     });
 
-    // Merge + dedupe
     const allProjects = [...owned, ...teamProjects].filter(
       (p, idx, arr) => arr.findIndex((x) => x.id === p.id) === idx,
     );

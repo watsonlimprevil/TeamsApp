@@ -20,11 +20,6 @@ import {
 
 const router = express.Router();
 
-/**
- * Base endpoint: /task
- * Example: POST /task/
- */
-
 // Create a task
 router.post("/", authMiddleware, createTask);
 
@@ -53,7 +48,7 @@ router.put("/:taskId/complete", authMiddleware, completeTask);
 router.delete("/:taskId", authMiddleware, deleteTask);
 
 router.delete("/completed/:workspaceId", authMiddleware, deleteCompletedTasks);
-// Update task notes (deep nested route)
+
 router.put(
   "/teams/:teamId/projects/:projectId/tasks/:taskId/notes",
   authMiddleware,

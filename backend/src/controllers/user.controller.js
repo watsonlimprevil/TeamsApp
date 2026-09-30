@@ -23,7 +23,7 @@ export async function getProfile(req, res) {
 
 export async function updateProfile(req, res) {
   try {
-    const userId = req.user.userId; // FIXED
+    const userId = req.user.userId;
     const { name, email, avatarUrl } = req.body;
 
     const updated = await prisma.user.update({

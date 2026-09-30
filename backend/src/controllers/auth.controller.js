@@ -15,7 +15,6 @@ export const registerUser = async (req, res) => {
       return res.status(400).json({ message: "Email already in use" });
     }
 
-    // delete old codes
     await prisma.verificationCode.deleteMany({ where: { email } });
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
@@ -46,11 +45,6 @@ export const loginUser = async (req, res) => {
     if (!user) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
-
-    // ❌ REMOVE THIS — unverified users no longer exist
-    // if (!user.verified) {
-    //   return res.status(403).json({ message: "Please verify your email first" });
-    // }
 
     const match = await bcrypt.compare(password, user.password);
     if (!match) {
@@ -192,7 +186,6 @@ export const verifyEmail = async (req, res) => {
 
     await prisma.verificationCode.deleteMany({ where: { email } });
 
-    // here you can also create a session / JWT
     return res.json({
       message: "Email verified and user created",
       user: { id: user.id, email: user.email, name: user.name },
