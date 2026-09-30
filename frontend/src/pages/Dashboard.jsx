@@ -84,6 +84,7 @@ export default function Dashboard() {
     try {
       await api.delete(`/teams/${id}`);
       setTeams((prev) => prev.filter((p) => p.id !== id));
+      await api.get("/projects/my").then((res) => setProjects(res.data));
     } catch (error) {
       console.log("unable to delete team");
     }
