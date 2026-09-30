@@ -63,7 +63,7 @@ export default function Login() {
   // 🔹 Request reset code
   const handleSendResetCode = async () => {
     try {
-      const res = await api.post("/auth/request-reset", { email });
+      const res = await api.post("/auth/request-reset", { email: resetEmail });
       if (res?.message === "invalid credentials") {
         setError("Invalid email");
         return;
