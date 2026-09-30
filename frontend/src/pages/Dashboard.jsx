@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import AssistantBubble from "../components/AssistantBubble";
 import AssistantWindow from "../components/AssistantWindow";
 import { FiSettings } from "react-icons/fi";
-
+import ConfirmDelete from "../components/ConfirmDelete.jsx";
 // ⭐ FIXED IMPORT
 import OnboardingModal from "../components/OnboardingModal.jsx";
 
@@ -24,6 +24,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [firstTime, setFirstTime] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const userState =
     teams.length === 0 && projects.length === 0 ? "empty" : "active";
@@ -195,7 +196,14 @@ export default function Dashboard() {
               </Link>
 
               {t.role === "owner" && (
-                <button onClick={() => deleteTeam(t.id)}>🗑️</button>
+                <button onClick={() => setDeleting(true)}>🗑️</button>
+              )}
+              {deleting && (
+                <ConfirmDelete
+                  cancel={() => setDeleting(false)}
+                  confirm={() => deleteTeam(t.id)}
+                  deleting={deleting}
+                />
               )}
             </div>
           ))}
