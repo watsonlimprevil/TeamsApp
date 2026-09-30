@@ -201,8 +201,9 @@ export const requestPasswordReset = async (req, res) => {
     const { email } = req.body;
 
     const user = await prisma.user.findUnique({ where: { email: email } });
-    if (email !== user.email)
+    if (email !== user.email) {
       return res.json({ message: "invalid credentials" });
+    }
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
 
@@ -214,8 +215,8 @@ export const requestPasswordReset = async (req, res) => {
       },
     });
 
-    const res = await sendVerificationEmail(email, code);
-    if (!res.success) {
+    const sentEmail = await sendVerificationEmail(email, code);
+    if (!sentEmail.success) {
       return res.json({ message: "error sending reset code" });
     }
     res.json({ message: "Reset code sent" });
