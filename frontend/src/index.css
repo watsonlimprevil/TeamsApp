@@ -1409,3 +1409,11 @@ textarea {
 .team-cover:hover .team-cover-overlay {
   opacity: 1;
 }
+
+.delete-team-button {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: flex-start; /* or center */
+}
