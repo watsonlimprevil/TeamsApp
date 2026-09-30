@@ -24,7 +24,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [firstTime, setFirstTime] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [deleting, setDeleting] = useState(false);
+  const [deleting, setDeleting] = useState(null);
 
   const userState =
     teams.length === 0 && projects.length === 0 ? "empty" : "active";
@@ -196,11 +196,11 @@ export default function Dashboard() {
               </Link>
 
               {t.role === "owner" && (
-                <button onClick={() => setDeleting(true)}>🗑️</button>
+                <button onClick={() => setDeleting(t)}>🗑️</button>
               )}
               {deleting && (
                 <ConfirmDelete
-                  cancel={() => setDeleting(false)}
+                  cancel={() => setDeleting(null)}
                   confirm={() => deleteTeam(t.id)}
                   deleting={deleting}
                 />
