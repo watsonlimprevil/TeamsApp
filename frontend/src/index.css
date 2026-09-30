@@ -1350,7 +1350,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-top: 20px;
 }
 
 .team-input {
