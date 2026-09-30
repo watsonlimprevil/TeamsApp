@@ -77,32 +77,28 @@ export default function Team() {
   };
 
   // ⭐ ROLE MANAGEMENT FUNCTIONS
-  const promoteMember = async (userId) => {
-    await api.patch(`/teams/${id}/members/${userId}/promote`);
-    refreshMembers();
-  };
-
-  const demoteMember = async (userId) => {
-    await api.patch(`/teams/${id}/members/${userId}/demote`);
-    refreshMembers();
-  };
-
-  const transferOwnership = async (userId) => {
-    await api.patch(`/teams/${id}/transfer/${userId}`);
-    refreshMembers();
-  };
-  const removeMember = async (userId) => {
-    await api.delete(`/teams/${id}/members/${userId}`);
-    refreshMembers();
-  };
 
   return (
     <div>
       <h2>Team Section</h2>
       <div>
-        <Link to={`/team/${id}`} className="team-dashboard">
+        <button
+          onClick={() => nav(`/team/${id}`)}
+          className="team-dashboard"
+          style={{
+            background: "var(--accent)",
+            color: "white",
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "none",
+            cursor: "pointer",
+            fontWeight: 500,
+            marginBottom: "20px",
+            transition: "background 0.2s ease, transform 0.1s ease",
+          }}
+        >
           Team Dashboard
-        </Link>
+        </button>
       </div>
       <button className="accent-btn-teams" onClick={() => nav("/dashboard")}>
         Back
