@@ -13,6 +13,7 @@ export default function Login() {
   const [resetCode, setResetCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [sending, setSending] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
   const [showWelcome, setShowWelcome] = useState(false);
   const [welcomeFullyGone, setWelcomeFullyGone] = useState(false);
   const nav = useNavigate();
@@ -62,9 +63,13 @@ export default function Login() {
   // 🔹 Request reset code
   const handleSendResetCode = async () => {
     try {
+      const res = await api.post("/auth/request-reset", { email });
+      if (res?.message === "invalid credentials") {
+        setError("Invalid email");
+        return;
+      }
+      setShowReset(false);
       setSending(true);
-      await api.post("/auth/request-reset", { email });
-      setShowReset(true);
     } catch {
       setError("Failed to send reset code");
     } finally {
@@ -76,7 +81,7 @@ export default function Login() {
   const handleResetPassword = async () => {
     try {
       const res = await api.post("/auth/reset-password", {
-        email,
+        email: resetEmail,
         code: resetCode,
         newPassword,
       });
@@ -120,6 +125,18 @@ export default function Login() {
       )}
 
       <LoginWelcome visible={showWelcome} />
+
+      {sending && (
+        <div>
+          <h2>Please enter the code sent to {resetEmail}</h2>
+          <input
+            value={resetCode}
+            onChange={(e) => setResetCode(e.target.value)}
+            placeholder="Enter code"
+          />
+          <button onClick={handleResetPassword}>Verify</button>
+        </div>
+      )}
 
       {/* 🔹 Popup for password reset */}
       {showReset && (
@@ -167,13 +184,10 @@ export default function Login() {
               ❌
             </button>
             <h2 style={{ marginBottom: "15px" }}>Reset Password</h2>
-            <p style={{ marginBottom: "20px", color: "#ccc" }}>
-              Enter the 6‑digit code sent to <strong>{email}</strong>
-            </p>
             <input
-              placeholder="Verification code"
-              value={resetCode}
-              onChange={(e) => setResetCode(e.target.value)}
+              placeholder="enter email"
+              value={resetEmail}
+              onChange={(e) => setResetEmail(e.target.value)}
               style={{
                 width: "100%",
                 padding: "12px",
@@ -202,7 +216,7 @@ export default function Login() {
               }}
             />
             <button
-              onClick={handleResetPassword}
+              onClick={handleSendResetCode}
               style={{
                 width: "100%",
                 padding: "12px",
@@ -215,7 +229,7 @@ export default function Login() {
                 cursor: "pointer",
               }}
             >
-              Reset Password
+              Get Reset Code
             </button>
             {error && (
               <div style={{ color: "#ff6b6b", marginTop: "10px" }}>{error}</div>
@@ -287,7 +301,6 @@ export default function Login() {
 
         <span
           onClick={() => {
-            handleSendResetCode();
             setShowReset(true);
           }}
           style={{
