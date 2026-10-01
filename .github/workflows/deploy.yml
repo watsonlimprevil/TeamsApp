@@ -31,7 +31,8 @@ jobs:
          username: ${{ secrets.VPS_USER }}
          key: ${{ secrets.VPS_SSH_KEY }}
          source: "./docker-compose.yml"
-         target: "/app/docker-compose.yml"
+         target: "/app/"
+         script_components: 0
       - name: Deploy on VPS
         uses: appleboy/ssh-action@v0.1.10
         with:
