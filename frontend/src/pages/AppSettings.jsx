@@ -25,7 +25,7 @@ export default function AppSettings() {
 
   const loadSettings = async () => {
     try {
-      const res = await api.get("api/settings/global");
+      const res = await api.get("/settings/global");
       const data = res.data;
 
       // Extract values with safe fallbacks
@@ -50,7 +50,7 @@ export default function AppSettings() {
 
   const loadUser = async () => {
     try {
-      const res = await api.get("/api/user/me");
+      const res = await api.get("/user/me");
       setUser(res.data);
     } catch (err) {
       console.error("Failed to load user", err);
@@ -75,7 +75,7 @@ export default function AppSettings() {
 
   const handleSavePreferences = async () => {
     try {
-      await api.put("api/settings/global", { preferences, profile: user });
+      await api.put("/settings/global", { preferences, profile: user });
       applyTheme(preferences.theme);
       applyAccent(preferences.accentColor);
       alert("Preferences saved");

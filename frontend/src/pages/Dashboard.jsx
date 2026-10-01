@@ -37,8 +37,8 @@ export default function Dashboard() {
     api.get("/teams/my").then((res) => setTeams(res.data));
     api.get("/projects/my").then((res) => setProjects(res.data));
     api.get("/activity/my").then((res) => setActivity(res.data));
-    api.get("/api/user/avatar").then((res) => setUser(res.data));
-    api.get("/api/user/me").then((res) => setProfile(res.data));
+    api.get("/user/avatar").then((res) => setUser(res.data));
+    api.get("/user/me").then((res) => setProfile(res.data));
   }, []);
 
   // ⭐ FIXED ONBOARDING CHECK — runs AFTER teams/projects load
