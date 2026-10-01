@@ -13,9 +13,9 @@ services:
     command: npm run dev
     depends_on:
       - db
-
     networks: 
-    -internal
+      -internal
+    
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/"]
       interval: 10s
@@ -26,14 +26,7 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    deploy:
-      resources:
-        limits:
-        cpus: "0.50"
-        memory: "512M"
-    reservations:
-      cpus: "0.25"
-      memory: "256M"
+ 
 
   frontend:
     build: ./frontend
@@ -55,14 +48,7 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    deploy:
-      resources:
-        limits:
-          cpus: "0.25"
-          memory: "128M"
-    reservations:
-      cpus: "0.10"
-      memory: "64M"
+
 
   db:
     image: postgres:15
@@ -87,14 +73,7 @@ services:
         max-size: "10m"
         max-file: "3"
 
-    deploy:
-      resources:
-        limits:
-        cpus: "0.50"
-        memory: "512M"
-    reservations:
-      cpus: "0.25"
-      memory: "256M"
+   
 volumes:
   postgres_data:
 
