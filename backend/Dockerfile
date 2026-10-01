@@ -42,4 +42,4 @@ COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/prisma ./prisma
 
 # Start the backend
-CMD ["node", "dist/src/server.js"]
+CMD ["node", "/src/server.js"]
