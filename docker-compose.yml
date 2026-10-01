@@ -67,6 +67,8 @@ services:
     container_name: teamsapp-frontend
     ports:
       - "3001:80"
+
+    env_file: ./frontend.env
     restart: unless-stopped
     networks:
       - public
