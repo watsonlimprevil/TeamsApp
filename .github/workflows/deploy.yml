@@ -35,6 +35,37 @@ jobs:
           target: "/app/"
           strip_components: 0
 
+      - name: Upload backend folder
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "./backend"
+          target: "/app/"
+          strip_components: 0
+
+      - name: Upload frontend folder
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "./frontend"
+          target: "/app/"
+          strip_components: 0
+
+      # OPTIONAL — upload env files if needed
+      - name: Upload env files
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "./frontend.env"
+          target: "/app/"
+          strip_components: 0
+
       - name: Deploy on VPS
         uses: appleboy/ssh-action@v0.1.10
         with:
