@@ -1,77 +1,48 @@
-version: "3.9"
+name: Deploy to VPS
 
-services:
-  backend:
-    build: ./backend
-    container_name: teamsapp-backend
-    ports:
-      - "8080:3000"
-    env_file: ./backend.env
-    volumes:
-      - ./backend:/app
-    restart: unless-stopped
-    command: npm run dev
-    depends_on:
-      - db
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+on:
+  push:
+    branches: ["master"]
 
-  frontend:
-    build: ./frontend
-    container_name: teamsapp-frontend
-    ports:
-      - "3001:80"
-    env_file: ./frontend.env
-    restart: unless-stopped
-    networks:
-      - public
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
 
-  db:
-    image: postgres:15
-    container_name: teamsapp-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "postgres"
-      POSTGRES_DB: "teamsapp"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-volumes:
-  postgres_data:
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-networks:
-  internal:
-  public:
+      - name: Build backend image
+        run: |
+          docker build -t ghcr.io/${{ github.repository_owner }}/teamsapp-backend:latest ./backend
+          docker push ghcr.io/${{ github.repository_owner }}/teamsapp-backend:latest
+
+      - name: Build frontend image
+        run: |
+          docker build -t ghcr.io/${{ github.repository_owner }}/teamsapp-frontend:latest ./frontend
+          docker push ghcr.io/${{ github.repository_owner }}/teamsapp-frontend:latest
+
+      - name: Upload docker-compose.yml to VPS
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "./docker-compose.yml"
+          target: "/app/"
+          strip_components: 0
+
+      - name: Deploy on VPS
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd /app
+            docker-compose pull
+            docker-compose down
+            docker-compose up -d --remove-orphans
