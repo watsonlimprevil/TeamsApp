@@ -10,7 +10,7 @@ services:
     volumes:
       - ./backend:/app
     restart: unless-stopped
-    command: npm run dev
+    command: npm run start
     depends_on:
       - db
     networks:
