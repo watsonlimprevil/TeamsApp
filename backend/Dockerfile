@@ -16,6 +16,7 @@ COPY . .
 # Generate Prisma client
 RUN npx prisma generate
 
+
 # Build your JS app (if you have a build step)
 
 
@@ -39,7 +40,7 @@ COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
 # Copy Prisma schema
-COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
 
 # Start the backend
 CMD ["sh" , "-c" , "npx prisma migrate deploy && node src/server.js"]
