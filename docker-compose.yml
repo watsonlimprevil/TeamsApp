@@ -8,7 +8,6 @@ services:
       - "8080:3000"
     env_file: ./backend/.env
     restart: unless-stopped
-    command: npm run start
     depends_on:
       - db
     networks:
