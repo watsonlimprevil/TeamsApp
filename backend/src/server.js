@@ -11,6 +11,7 @@ import activityRoutes from "./routes/activity.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import assistantRoutes from "./routes/assistant.routes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
+import logger from "./utils/logger.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
 
@@ -46,6 +47,22 @@ app.use(
   }),
 );
 
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    const duration = Date.now() - start;
+
+    logger.info({
+      method: req.method,
+      url: req.originalUrl,
+      status: res.statusCode,
+      duration: `${duration}ms`,
+      user: req.user?.userId || "unauthenticated",
+    });
+  });
+  next();
+});
+
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/assistant", assistantRoutes);
@@ -59,3 +76,13 @@ app.use("/activity", activityRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
+
+app.use((err, req, res, next) => {
+  logger.error({
+    message: err.message,
+    stack: err.stack,
+    route: req.originalUrl,
+    user: req.user?.userId || "inauthenticated",
+  });
+  res.status(500).json({ message: "Internal server error" });
+});
