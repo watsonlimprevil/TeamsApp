@@ -43,4 +43,4 @@ COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
 
 # Start the backend
-CMD ["sh" , "-c" , "npx prisma migrate deploy && node backend/src/server.js"]
+CMD ["sh" , "-c" , "npx prisma migrate deploy && node src/server.js"]
