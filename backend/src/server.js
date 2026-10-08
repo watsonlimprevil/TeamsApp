@@ -11,12 +11,12 @@ import activityRoutes from "./routes/activity.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import assistantRoutes from "./routes/assistant.routes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../prisma/client.js";
 import bcrypt from "bcrypt";
 import logger from "./utils/logger.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
-const prisma = new PrismaClient();
+
 const app = express();
 app.use(express.json());
 app.use((req, res, next) => {
