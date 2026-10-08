@@ -25,6 +25,7 @@ export default function Register() {
         console.log("failed to register user");
         return;
       }
+      nav("/dashboard");
     } catch (error) {
       alert("Registration failed");
       console.log("registration failed", error);
