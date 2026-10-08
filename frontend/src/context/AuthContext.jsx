@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const publicRoutes = ["/login", "/register"];
 
-    // Skip /auth/me on public pages
+   
     if (publicRoutes.includes(location.pathname)) {
       setLoading(false);
       return;

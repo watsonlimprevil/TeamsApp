@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {  Routes, Route } from "react-router-dom";
 import AppSettings from "../pages/AppSettings";
 import KanbanBoard from "../components/kanbanBoard";
 import Login from "../pages/Login";

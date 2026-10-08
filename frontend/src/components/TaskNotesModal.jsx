@@ -16,7 +16,7 @@ export default function TaskNotesModal({
         { notes },
       );
 
-      await refreshTasks(); // refresh UI so icon updates
+      await refreshTasks(); 
       onClose();
     } catch (err) {
       console.error("Failed to save task notes", err);

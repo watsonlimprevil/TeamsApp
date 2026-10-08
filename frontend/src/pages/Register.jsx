@@ -20,13 +20,10 @@ export default function Register() {
     try {
       const res = await api.post("/auth/register", { name, email, password });
 
-      if (res.status === 200 || res.status === 201) {
-        // backend sends code, no user created yet
-        setShowVerify(true); // show popup
+      if (!res.data.message === "Verification code sent") {
+        alert("failed to register user");
         return;
       }
-
-      alert(res.data?.message || "Registration failed");
     } catch (error) {
       alert("Registration failed");
       console.log("registration failed", error);
@@ -271,7 +268,7 @@ export default function Register() {
           placeholder="conrim Password ..."
           type="password"
           value={confrimPassword}
-          onChange={(e) => confrimPassword(e.target.value)}
+          onChange={(e) => setConfirmPassword(e.target.value)}
           style={{
             width: "100%",
             padding: "14px",
