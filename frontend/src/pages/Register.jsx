@@ -25,6 +25,8 @@ export default function Register() {
         console.log("failed to register user");
         return;
       }
+      const me = await api.get("/auth/me");
+      setUser(me.data);
       nav("/dashboard");
     } catch (error) {
       alert("Registration failed");
