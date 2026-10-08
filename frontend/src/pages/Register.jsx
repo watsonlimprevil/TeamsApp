@@ -23,10 +23,8 @@ export default function Register() {
         email,
         password,
       });
-
-      if (!res.data.message === "Verification code sent") {
-        alert("failed to register user");
-        console.log("failed to register user");
+      if (res.data.message === "Error verifying email") {
+        alert("error regitering");
         return;
       }
       if (res.data.message === "Email verified and user created") {
