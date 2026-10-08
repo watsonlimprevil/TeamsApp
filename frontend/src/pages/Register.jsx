@@ -22,6 +22,7 @@ export default function Register() {
 
       if (!res.data.message === "Verification code sent") {
         alert("failed to register user");
+        console.log("failed to register user");
         return;
       }
     } catch (error) {
