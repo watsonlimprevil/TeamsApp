@@ -162,9 +162,9 @@ export const sendVerificationCode = async (req, res) => {
 
 export const verifyEmail = async (req, res) => {
   try {
-    const { email, code, name, password } = req.body;
+    const { email, name, password } = req.body;
 
-    const record = await prisma.verificationCode.findFirst({
+    /* const record = await prisma.verificationCode.findFirst({
       where: { email, code },
     });
     if (!record) return res.status(400).json({ message: "Invalid code" });
@@ -175,7 +175,7 @@ export const verifyEmail = async (req, res) => {
     if (existing) {
       return res.status(400).json({ message: "User already exists" });
     }
-
+*/
     const hashed = await bcrypt.hash(password, 10);
 
     const user = await prisma.user.create({
