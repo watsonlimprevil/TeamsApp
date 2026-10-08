@@ -182,7 +182,7 @@ export const verifyEmail = async (req, res) => {
       data: { email, password: hashed, name, verified: true },
     });
 
-    await prisma.verificationCode.deleteMany({ where: { email } });
+    //await prisma.verificationCode.deleteMany({ where: { email } });
 
     return res.json({
       message: "Email verified and user created",
