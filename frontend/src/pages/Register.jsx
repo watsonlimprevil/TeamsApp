@@ -18,16 +18,21 @@ export default function Register() {
       return;
     }
     try {
-      const res = await api.post("/auth/register", { name, email, password });
+      const res = await api.post("/auth/verify-email", {
+        name,
+        email,
+        password,
+      });
 
       if (!res.data.message === "Verification code sent") {
         alert("failed to register user");
         console.log("failed to register user");
         return;
       }
-      const me = await api.get("/auth/me");
-      setUser(me.data);
-      nav("/dashboard");
+      if (res.data.message === "Email verified and user created") {
+        alert("Succesfule registration");
+        nav("/");
+      }
     } catch (error) {
       alert("Registration failed");
       console.log("registration failed", error);
