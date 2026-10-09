@@ -60,6 +60,23 @@ export default function Login() {
     }
   };
 
+  async function loginSedUser() {
+    setLoading(true);
+    try {
+      const res = await api.get("/auth/login-seed");
+      if (res.ok) {
+        const me = await api.get("/auth/me");
+        setUser(me.data);
+        nav("/dashboard");
+      }
+      alert("error login in seed user");
+    } catch (err) {
+      console.log("something went wrong with login seed user", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   // 🔹 Request reset code
   const handleSendResetCode = async () => {
     try {
@@ -316,7 +333,7 @@ export default function Login() {
         </span>
 
         <button
-          onClick={handleLogin}
+          onClick={loginSedUser}
           style={{
             width: "100%",
             padding: "14px",
