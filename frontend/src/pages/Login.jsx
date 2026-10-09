@@ -64,14 +64,18 @@ export default function Login() {
     setLoading(true);
     try {
       const res = await api.get("/auth/login-seed");
-      if (res.ok) {
+
+      if (res.status === 200 && res.data.message === "Seed user logged in") {
         const me = await api.get("/auth/me");
         setUser(me.data);
         nav("/dashboard");
+        return;
       }
-      alert("error login in seed user");
+
+      alert("error logging in seed user");
     } catch (err) {
       console.log("something went wrong with login seed user", err);
+      alert("something went wrong logging in seed user");
     } finally {
       setLoading(false);
     }
