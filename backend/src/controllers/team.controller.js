@@ -13,7 +13,7 @@ export const createTeam = async (req, res) => {
   logger.info({
     action: "create_team_start",
     userId,
-    teamName: name,
+    name: name,
     message: `User ${userId} attempting to create team '${name}'`,
   });
 
