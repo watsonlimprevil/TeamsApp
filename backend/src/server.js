@@ -11,8 +11,8 @@ import activityRoutes from "./routes/activity.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import assistantRoutes from "./routes/assistant.routes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
-import { prisma } from "../prisma/client.js";
-import bcrypt from "bcrypt";
+import { seedInitialUser } from "./controllers/auth.controller.js";
+
 import logger from "./utils/logger.js";
 dotenv.config();
 console.log("SERVER BOOTED SUCCESSFULLY");
@@ -64,36 +64,8 @@ app.use((req, res, next) => {
   });
   next();
 });
-async function seedInitialUser() {
-  try {
-    const email = "limprevil35@gmail.com";
 
-    // Check if user already exists
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
-      console.log("Seed user already exists, skipping...");
-      return;
-    }
-
-    // Create hashed password
-    const hashed = await bcrypt.hash("23Leomessi#23", 10);
-
-    // Create the user
-    await prisma.user.create({
-      data: {
-        email,
-        password: hashed,
-        name: "Admin",
-        verified: true,
-      },
-    });
-
-    console.log("Seed user created successfully");
-  } catch (err) {
-    console.error("Error seeding initial user:", err);
-  }
-}
-
+seedInitialUser();
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/assistant", assistantRoutes);
