@@ -8,13 +8,12 @@ import {
   verifyEmail,
   requestPasswordReset,
   resetPassword,
-  seedInitialUser,
   devLoginSeedUser,
 } from "../controllers/auth.controller.js";
 import { authMiddleware } from "../middleware/auth.js";
 
 const router = express.Router();
-router.post("/createuser", seedInitialUser);
+
 router.post("/send-verification", sendVerificationCode);
 router.post("/verify-email", verifyEmail);
 router.post("/request-reset", requestPasswordReset);
