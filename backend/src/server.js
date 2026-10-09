@@ -65,7 +65,6 @@ app.use((req, res, next) => {
   next();
 });
 
-seedInitialUser();
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/assistant", assistantRoutes);
@@ -76,12 +75,11 @@ app.use("/dashboard", dashboardRoutes);
 app.use("/user", userRoutes);
 app.use("/settings", settingsRoutes);
 app.use("/activity", activityRoutes);
-seedInitialUser();
 
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
-
+seedInitialUser();
 app.use((err, req, res, next) => {
   logger.error({
     message: err.message,
