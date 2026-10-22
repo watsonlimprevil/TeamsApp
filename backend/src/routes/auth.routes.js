@@ -8,7 +8,6 @@ import {
   verifyEmail,
   requestPasswordReset,
   resetPassword,
-  devLoginSeedUser,
 } from "../controllers/auth.controller.js";
 import { authMiddleware } from "../middleware/auth.js";
 
@@ -18,7 +17,7 @@ router.post("/send-verification", sendVerificationCode);
 router.post("/verify-email", verifyEmail);
 router.post("/request-reset", requestPasswordReset);
 router.post("/reset-password", resetPassword);
-router.get("/login-seed", devLoginSeedUser);
+
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.get("/me", authMiddleware, getMe);
