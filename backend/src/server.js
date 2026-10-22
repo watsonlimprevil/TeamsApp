@@ -11,7 +11,6 @@ import activityRoutes from "./routes/activity.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import assistantRoutes from "./routes/assistant.routes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
-import { seedInitialUser } from "./controllers/auth.controller.js";
 
 import logger from "./utils/logger.js";
 dotenv.config();
