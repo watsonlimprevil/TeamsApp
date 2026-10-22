@@ -78,7 +78,7 @@ app.use("/activity", activityRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
-seedInitialUser();
+
 app.use((err, req, res, next) => {
   logger.error({
     message: err.message,
