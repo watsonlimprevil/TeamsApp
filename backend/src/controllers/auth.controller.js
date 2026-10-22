@@ -164,7 +164,7 @@ export const verifyEmail = async (req, res) => {
   try {
     const { email, name, password } = req.body;
 
-    /* const record = await prisma.verificationCode.findFirst({
+    const record = await prisma.verificationCode.findFirst({
       where: { email, code },
     });
     if (!record) return res.status(400).json({ message: "Invalid code" });
@@ -175,7 +175,7 @@ export const verifyEmail = async (req, res) => {
     if (existing) {
       return res.status(400).json({ message: "User already exists" });
     }
-*/
+
     const hashed = await bcrypt.hash(password, 10);
 
     const user = await prisma.user.create({
@@ -256,73 +256,3 @@ export const resetPassword = async (req, res) => {
     res.status(500).json({ message: "Error resetting password" });
   }
 };
-
-export async function seedInitialUser() {
-  try {
-    const email = "limprevil35@gmail.com";
-
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
-      console.log("Seed user already exists, skipping...");
-      return;
-    }
-
-    const hashed = await bcrypt.hash("23Leomessi#23", 10);
-
-    await prisma.user.create({
-      data: {
-        email,
-        password: hashed,
-        name: "Admin",
-        verified: true,
-      },
-    });
-
-    console.log("Seed user created successfully");
-  } catch (err) {
-    console.error("Error seeding initial user:", err);
-  }
-}
-
-export async function devLoginSeedUser(req, res) {
-  try {
-    const email = "limprevil35@gmail.com";
-
-    const user = await prisma.user.findUnique({ where: { email } });
-
-    if (!user) {
-      return res.status(400).json({ message: "Seed user not found" });
-    }
-
-    const accessToken = jwt.sign(
-      { userId: user.id },
-      process.env.JWT_ACCESS_SECRET,
-      { expiresIn: "15m" },
-    );
-
-    const refreshToken = jwt.sign(
-      { userId: user.id },
-      process.env.JWT_REFRESH_SECRET,
-      { expiresIn: "7d" },
-    );
-
-    res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      path: "/",
-    });
-
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      path: "/",
-    });
-
-    return res.json({ message: "Seed user logged in", user });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error logging in seed user" });
-  }
-}
