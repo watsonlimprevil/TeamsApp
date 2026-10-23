@@ -14,7 +14,6 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const publicRoutes = ["/login", "/register"];
 
-   
     if (publicRoutes.includes(location.pathname)) {
       setLoading(false);
       return;
@@ -23,7 +22,7 @@ export function AuthProvider({ children }) {
     api
       .get("/auth/me")
       .then((res) => {
-        setUser(res.data);
+        setUser(res?.data);
       })
       .catch(() => {
         setUser(null);
