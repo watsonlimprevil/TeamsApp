@@ -16,18 +16,18 @@ export const registerUser = async (req, res) => {
     }
 
     await prisma.verificationCode.deleteMany({ where: { email } });
-
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-
-    await prisma.verificationCode.create({
+    const hashed = await bcrypt.hash(password, 10);
+    await prisma.user.create({
       data: {
+        name,
         email,
-        code,
-        expiresAt: new Date(Date.now() + 1000 * 60 * 10), // 10 minutes
+        hashed,
+        role: "user",
+        createdAt: new Date(Date.now()),
       },
     });
 
-    return res.status(201).json({ message: "Verification code sent" });
+    return res.status(201).json({ message: "user registered" });
   } catch (error) {
     console.error("REGISTER ERROR:", error);
     return res.status(500).json({ message: "Error starting registration" });
@@ -134,7 +134,8 @@ export const sendVerificationCode = async (req, res) => {
     const { email } = req.body;
 
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return res.status(400).json({ message: "User not found" });
+    if (user)
+      return res.status(400).json({ message: "Email is already in use" });
 
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     await prisma.verificationCode.deleteMany({ where: { email } });
@@ -162,11 +163,12 @@ export const sendVerificationCode = async (req, res) => {
 
 export const verifyEmail = async (req, res) => {
   try {
-    const { email, name, password } = req.body;
+    const { email, code } = req.body;
 
     const record = await prisma.verificationCode.findFirst({
       where: { email, code },
     });
+
     if (!record) return res.status(400).json({ message: "Invalid code" });
     if (record.expiresAt < new Date())
       return res.status(400).json({ message: "Code expired already" });
@@ -178,15 +180,10 @@ export const verifyEmail = async (req, res) => {
 
     const hashed = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
-      data: { email, password: hashed, name, verified: true },
-    });
-
     //await prisma.verificationCode.deleteMany({ where: { email } });
 
     return res.json({
       message: "Email verified and user created",
-      user: { id: user.id, email: user.email, name: user.name },
     });
   } catch (err) {
     console.error(err);
