@@ -50,7 +50,7 @@ export default function Register() {
         setShowVerify(false);
         return;
       }
-      if (res.data.message === "Email verified and user created") {
+      if (res.data.message === "Email verified") {
         alert("email successfully verified");
         setShowVerify(false);
       } else {
@@ -71,12 +71,6 @@ export default function Register() {
     } finally {
       setSending(false);
     }
-  }
-
-  async function handleVerify() {
-    try {
-      const res = await api.post("/verify-email");
-    } catch (error) {}
   }
 
   return (
