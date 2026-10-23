@@ -133,10 +133,6 @@ export const sendVerificationCode = async (req, res) => {
   try {
     const { email } = req.body;
 
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (user)
-      return res.status(400).json({ message: "Email is already in use" });
-
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     await prisma.verificationCode.deleteMany({ where: { email } });
 
@@ -178,12 +174,10 @@ export const verifyEmail = async (req, res) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    const hashed = await bcrypt.hash(password, 10);
-
-    //await prisma.verificationCode.deleteMany({ where: { email } });
+    await prisma.verificationCode.deleteMany({ where: { email } });
 
     return res.json({
-      message: "Email verified and user created",
+      message: "Email verified",
     });
   } catch (err) {
     console.error(err);
