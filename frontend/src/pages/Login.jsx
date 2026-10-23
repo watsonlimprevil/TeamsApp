@@ -60,27 +60,6 @@ export default function Login() {
     }
   };
 
-  async function loginSedUser() {
-    setLoading(true);
-    try {
-      const res = await api.get("/auth/login");
-
-      if (res.status === 200) {
-        const me = await api.get("/auth/me");
-        setUser(me.data);
-        nav("/dashboard");
-        return;
-      }
-
-      alert("error logging in seed user");
-    } catch (err) {
-      console.log("something went wrong with login seed user", err);
-      alert("something went wrong logging in seed user");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   // 🔹 Request reset code
   const handleSendResetCode = async () => {
     try {
