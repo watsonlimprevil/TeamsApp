@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
   const location = useLocation();
   const nav = useNavigate();
 
-  useEffect(() => {
+  /*useEffect(() => {
     const publicRoutes = ["/login", "/register"];
 
     if (publicRoutes.includes(location.pathname)) {
@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
       .finally(() => {
         setLoading(false);
       });
-  }, [location.pathname]);
+  }, [location.pathname]); */
 
   const login = async (email, password) => {
     await api.post("/auth/login", { email, password });
