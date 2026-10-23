@@ -28,9 +28,6 @@ export default function Register() {
         return;
       }
       if (res.data.message === "Email verified and user created") {
-        const me = await api.get("/auth/me");
-        setUser(me.data);
-
         alert("Successfull registration");
         nav("/");
       }
