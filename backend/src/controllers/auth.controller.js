@@ -11,9 +11,9 @@ export const registerUser = async (req, res) => {
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
-    // if (existing) {
-    // return res.status(400).json({ message: "Email already in use" });
-    //}
+    if (existing) {
+      return res.status(400).json({ message: "Email already in use" });
+    }
 
     await prisma.verificationCode.deleteMany({ where: { email } });
     const hashed = await bcrypt.hash(password, 10);
@@ -21,7 +21,7 @@ export const registerUser = async (req, res) => {
       data: {
         name,
         email,
-        hashed,
+        password: hashed,
         role: "user",
         createdAt: new Date(Date.now()),
       },
