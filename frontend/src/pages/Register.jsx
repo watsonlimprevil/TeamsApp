@@ -11,6 +11,7 @@ export default function Register() {
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
   const [confrimPassword, setConfirmPassword] = useState("");
+  const [showSignUpButton, setShowSignUpButton] = useState(false);
   const nav = useNavigate();
   async function handleSignup() {
     if (password !== confrimPassword) {
@@ -34,6 +35,8 @@ export default function Register() {
     } catch (error) {
       alert("Registration failed");
       console.log("registration failed", error);
+    } finally {
+      setShowSignUpButton(false);
     }
   }
   async function handleVerify() {
@@ -49,7 +52,7 @@ export default function Register() {
       }
       if (res.data.message === "Email verified") {
         alert("email successfully verified");
-        setShowVerify(false);
+        setShowSignUpButton(true);
       } else {
         setError(res.data.message || "Verification failed");
       }
@@ -185,6 +188,22 @@ export default function Register() {
               <div style={{ color: "#ff6b6b", marginTop: "10px" }}>{error}</div>
             )}
           </div>
+          {showSignUpButton && (
+            <button
+              onClick={handleSignup}
+              style={{
+                background: "#4caf50",
+                padding: "10px 16px",
+                borderRadius: "8px",
+                border: "none",
+                color: "#fff",
+                cursor: "pointer",
+                marginBottom: "20px",
+              }}
+            >
+              Sign UP !
+            </button>
+          )}
         </div>
       )}
       {/* ⭐ Dark overlay for readability */}
