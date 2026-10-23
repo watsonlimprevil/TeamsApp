@@ -28,10 +28,9 @@ export default function Register() {
         alert("email provided is already in use");
         return;
       }
-      if (res.data.message === "Email verified and user created") {
-        alert("Successfull registration");
-        nav("/");
-      }
+      const me = await api.get("/auth/me");
+      setUser(me.data);
+      nav("/dashboard");
     } catch (error) {
       alert("Registration failed");
       console.log("registration failed", error);
