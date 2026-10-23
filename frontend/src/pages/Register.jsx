@@ -19,7 +19,7 @@ export default function Register() {
       return;
     }
     try {
-      const res = await api.post("/auth/verify-email", {
+      const res = await api.post("/auth/register", {
         name,
         email,
         password,
@@ -189,20 +189,22 @@ export default function Register() {
             )}
           </div>
           {showSignUpButton && (
-            <button
-              onClick={handleSignup}
-              style={{
-                background: "#4caf50",
-                padding: "10px 16px",
-                borderRadius: "8px",
-                border: "none",
-                color: "#fff",
-                cursor: "pointer",
-                marginBottom: "20px",
-              }}
-            >
-              Sign UP !
-            </button>
+            <div>
+              <button
+                onClick={handleSignup}
+                style={{
+                  background: "#4caf50",
+                  padding: "10px 16px",
+                  borderRadius: "8px",
+                  border: "none",
+                  color: "#fff",
+                  cursor: "pointer",
+                  marginBottom: "20px",
+                }}
+              >
+                Sign UP !
+              </button>
+            </div>
           )}
         </div>
       )}
