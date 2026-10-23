@@ -63,9 +63,9 @@ export default function Login() {
   async function loginSedUser() {
     setLoading(true);
     try {
-      const res = await api.get("/auth/login-seed");
+      const res = await api.get("/auth/login");
 
-      if (res.status === 200 && res.data.message === "Seed user logged in") {
+      if (res.status === 200) {
         const me = await api.get("/auth/me");
         setUser(me.data);
         nav("/dashboard");
@@ -337,7 +337,7 @@ export default function Login() {
         </span>
 
         <button
-          onClick={loginSedUser}
+          onClick={handleLogin}
           style={{
             width: "100%",
             padding: "14px",

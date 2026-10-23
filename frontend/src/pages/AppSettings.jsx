@@ -26,11 +26,11 @@ export default function AppSettings() {
   const loadSettings = async () => {
     try {
       const res = await api.get("/settings/global");
-      const data = res.data;
+      const colors = res.data;
 
       // Extract values with safe fallbacks
-      const theme = data.preferences?.theme || "dark";
-      const accent = data.preferences?.accentColor || "#6366f1";
+      const theme = colors?.preferences.theme || "dark";
+      const accent = colors?.preferences.accentColor || "#6366f1";
 
       // Update state with guaranteed valid values
       setPreferences({ theme, accentColor: accent });

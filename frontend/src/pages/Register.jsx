@@ -23,12 +23,15 @@ export default function Register() {
         email,
         password,
       });
-      if (res.data.message === "Error verifying email") {
-        alert("error regitering");
+      if (res.data.message === "Email already in use") {
+        alert("email provided is already in use");
         return;
       }
       if (res.data.message === "Email verified and user created") {
-        alert("Succesfule registration");
+        const me = await api.get("/auth/me");
+        setUser(me.data);
+
+        alert("Successfull registration");
         nav("/");
       }
     } catch (error) {
@@ -41,15 +44,15 @@ export default function Register() {
       const res = await api.post("/auth/verify-email", {
         email,
         code,
-        name,
-        password,
       });
-
+      if (res.data.message === "Email is already in use") {
+        alert("email provided is already in use please provide a new one");
+        setShowVerify(false);
+        return;
+      }
       if (res.data.message === "Email verified and user created") {
-        await api.post("/auth/login", { email, password });
-        const me = await api.get("/auth/me");
-        setUser(me.data);
-        nav("/dashboard");
+        alert("email successfully verified");
+        setShowVerify(false);
       } else {
         setError(res.data.message || "Verification failed");
       }
@@ -62,11 +65,18 @@ export default function Register() {
     try {
       setSending(true);
       await api.post("/auth/send-verification", { email });
+      setShowVerify(true);
     } catch {
       setError("Failed to resend code");
     } finally {
       setSending(false);
     }
+  }
+
+  async function handleVerify() {
+    try {
+      const res = await api.post("/verify-email");
+    } catch (error) {}
   }
 
   return (
@@ -167,7 +177,7 @@ export default function Register() {
               Verify
             </button>
             <button
-              onClick={handleResend}
+              onClick={handleSignup}
               disabled={sending}
               style={{
                 background: "transparent",
@@ -289,7 +299,7 @@ export default function Register() {
         />
 
         <button
-          onClick={handleSignup}
+          onClick={handleResend}
           style={{
             width: "100%",
             padding: "14px",
