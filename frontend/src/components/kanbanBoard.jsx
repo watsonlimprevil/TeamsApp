@@ -121,7 +121,7 @@ export default function KanbanBoard({ tasks, setTasks, projectId, teamId }) {
                 </div>
 
                 <div className="task-controls">
-                  <button onClick={() => selectedTask(task)}>✏️</button>
+                  <button onClick={() => setSelectedTask(task)}>✏️</button>
                   <button onClick={() => setEditingTask(task)}>⚙</button>
                   <button onClick={() => deleteTask(task.id)}>🗑</button>
 
