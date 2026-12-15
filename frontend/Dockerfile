@@ -6,7 +6,8 @@ COPY package*.json ./
 
 RUN npm ci
 
-RUN npm prune --omit=dev
+
+RUN npm run build
 
 FROM nginx:alpine
 
