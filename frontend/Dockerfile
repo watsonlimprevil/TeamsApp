@@ -1,20 +1,24 @@
-# ---------- Stage 1: Builder ----------
-FROM node:20-alpine AS build
+FROM node20:alpine As build
+
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
 
-COPY . .
-RUN npm run build
+RUN npm ci
 
+RUN npm prune --omit=dev
 
-# ---------- Stage 2: Nginx ----------
 FROM nginx:alpine
 
-# Copy built frontend files into Nginx's public directory
+LABEL maintainer='watson'
+LABEL application="teamsapp-frontend"
 COPY --from=build /app/dist /usr/share/nginx/html
+
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 CMD wget --no-verbose --tries=1 spider http://localhost || exit 1
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["nginx" , "-g" , "daemon off;"]
+
+
+

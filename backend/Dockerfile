@@ -1,46 +1,32 @@
-# ---------- Stage 1: Builder ----------
-FROM node:20-alpine AS builder
+FROM node:20-alpine As build
+
 WORKDIR /app
 
-# Prevent Prisma from running postinstall scripts during npm install
-ENV PRISMA_SKIP_POSTINSTALL_GENERATE=true
-ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/db"
-
-# Install ALL dependencies (including dev)
 COPY package*.json ./
-RUN npm install
 
-# Copy backend source code
+
+RUN npm ci 
+
 COPY . .
 
-# Generate Prisma client
-RUN npx prisma generate
+RUN npm prune --omit=dev
 
+FROM node:20-alpine
 
-# Build your JS app (if you have a build step)
-
-
-
-# ---------- Stage 2: Production ----------
-FROM node:20-alpine AS production
 WORKDIR /app
 
-# Copy only package.json files
-COPY package*.json ./
+COPY --from=build /app .
 
-# Install ONLY production dependencies
-RUN npm install --omit=dev
+EXPOSE 3000
 
-COPY --from=builder /app/src ./src
-# Copy compiled JS output
-COPY --from=builder /app/prisma ./prisma
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+   CMD wget --spider -q http://localhost:3000/api 
 
-# Copy Prisma client + engines
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+CMD [ "npm", "start" ]
 
-# Copy Prisma schema
-COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
 
-# Start the backend
-CMD ["sh" , "-c" , "npx prisma migrate deploy && node src/server.js"]
+
+
+
+
+
