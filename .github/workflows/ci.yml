@@ -1,0 +1,90 @@
+name: Teams App CI
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  frontend-ci:
+    name: Frontend CI
+    runs-on: unbuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Run Frontend Tests
+        run: |
+          cd frontend
+          npm test --if-present
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run Build
+
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Backend Dependencies
+        run: |
+          cd backend
+          npm ci
+
+      - name: Backend Tests
+        run: echo "No backend tests yet"
+
+      - name: Build Backend
+        run: |
+          cd backend
+          npm run build --if-present
+
+  validate-compose:
+    name: Validate Docker compose
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: validate Docker Compose File
+        run: |
+          touch backend/.env
+          docker compose config
+
+  security-scan:
+    name: Dependency Security scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Audit Backend
+        run: |
+          cd backend
+          npm audit --audit-level=high
+
+      - name: Audit Frontend
+        run: |
+          cd frontend
+          npm audit --audit-level=high
