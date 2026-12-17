@@ -65,7 +65,7 @@ jobs:
 
       - name: validate Docker Compose File
         run: |
-          touch ./TeamsApp/.env
+          touch .env
           docker compose config
 
   security-scan:
