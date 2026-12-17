@@ -59,7 +59,7 @@ jobs:
           docker push ghcr.io/watsonlimprevil/teamsapp-frontend:latest
           docker push ghcr.io/watsonlimprevil/teamsapp-frontend:${{github.sha}}
 
-  container-securtity-scan:
+  container-security-scan:
     name: Trivy scan
 
     needs:
@@ -100,7 +100,7 @@ jobs:
   deploy:
     name: Deploy To DigitalOcean
 
-    needs: container-securtity-scan
+    needs: container-security-scan
 
     runs-on: ubuntu-latest
 
