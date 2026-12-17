@@ -2,7 +2,7 @@ name: TeamsApp cd
 
 on:
   workflow_run:
-    workflows: ["Team App CI"]
+    workflows: ["Teams App CI"]
     types:
       - completed
 
