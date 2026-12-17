@@ -34,7 +34,7 @@ jobs:
           docker push ghcr.io/watsonlimprevil/teamapp-backend:${{github.sha}}
 
   build-frontend-image:
-    if: ${{github.evenet.workflow_run.conclusion == 'success'}}
+    if: ${{github.event.workflow_run.conclusion == 'success'}}
     runs-on: ubuntu-latest
 
     steps:
