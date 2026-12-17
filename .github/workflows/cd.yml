@@ -107,7 +107,7 @@ jobs:
     steps:
       - name: Setup SSH Key
         run: |
-          mkdir -p ~/.SSH
+          mkdir -p ~/.ssh
           echo "${{secrets.VPS_SSH_KEY}}" > ~/.ssh/id_ed25519
           chmod ~/.ssh/id_ed25519
 
