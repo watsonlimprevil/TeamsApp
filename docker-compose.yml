@@ -6,7 +6,7 @@ services:
     container_name: teamsapp-backend
     ports:
       - "8080:3000"
-    env_file: ./backend/.env
+    env_file: ./TeamsApp/.env
     restart: unless-stopped
     depends_on:
       - db
@@ -28,7 +28,7 @@ services:
     container_name: teamsapp-frontend
     ports:
       - "80:80"
-    env_file: ./frontend/.env
+    env_file: ./TeamsApp/.env
     restart: unless-stopped
     networks:
       - public
