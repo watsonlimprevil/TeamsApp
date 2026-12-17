@@ -28,7 +28,7 @@ jobs:
       - name: Build frontend
         run: |
           cd frontend
-          npm run Build
+          npm run build
 
   backend-ci:
     name: Backend CI
