@@ -18,7 +18,7 @@ jobs:
         run: |
           echo "${{secrets.CR_PAT}}" | docker login ghcr.io \
           -u "${{secrets.GHCR_USERNAME}}" \
-          --password-stdin
+          --password-stdin--
 
       - name: Build Backend image
         run: |
@@ -42,7 +42,7 @@ jobs:
 
       - name: Login To GHCR
         run: |
-          shco "${{secrets.CR_PAT}}" | docker login ghcr.io \
+          echo "${{secrets.CR_PAT}}" | docker login ghcr.io \
           -u "${{secrets.GHCR_USERNAME}}" \
           --password-stdin
 
