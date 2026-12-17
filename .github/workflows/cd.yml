@@ -100,7 +100,7 @@ jobs:
   deploy:
     name: Deploy To DigitalOcean
 
-    needs: container-security-scan
+    needs: container-securtity-scan
 
     runs-on: ubuntu-latest
 
