@@ -63,6 +63,7 @@ app.use((req, res, next) => {
   });
   next();
 });
+console.log("blue");
 
 app.use(cookieParser());
 app.use("/auth", authRoutes);
