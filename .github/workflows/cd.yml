@@ -23,15 +23,15 @@ jobs:
       - name: Build Backend image
         run: |
           docker build \
-          -t ghcr.io/watsonlimprevil/teamsapp-backed:latest \
-          -t ghcr.io/watsonlimprevil/teamsapp-backend:${{github.sha}} \
+          -t ghcr.io/watsonlimprevil/teamapp-backend:latest \
+          -t ghcr.io/watsonlimprevil/teamapp-backend:${{github.sha}} \
           -f backend/Dockerfile \
           ./backend
 
       - name: Push Backend image
         run: |
-          docker push ghcr.io/watsonlimprevil/TeamsApp-backend:latest
-          docker push ghcr.io/watsonlimprevil/TeamsApp-backend:${{github.sha}}
+          docker push ghcr.io/watsonlimprevil/teamapp-backend:latest
+          docker push ghcr.io/watsonlimprevil/teamapp-backend:${{github.sha}}
 
   build-frontend-image:
     if: ${{github.evenet.workflow_run.conclusion == 'success'}}
@@ -49,15 +49,15 @@ jobs:
       - name: Build Frontend image
         run: |
           docker build \
-          -t ghcr.io/watsonlimprevil/TeamsApp-frontend:latest \
-          -t ghcr.io/watsonlimprevil/TeamsApp-frontend:${{github.sha}} \
+          -t ghcr.io/watsonlimprevil/teamapp-frontend:latest \
+          -t ghcr.io/watsonlimprevil/teamapp-frontend:${{github.sha}} \
           -f frontend/Dockerfile \
           ./frontend
 
       - name: Push Frontend image
         run: |
-          docker push ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
-          docker push ghcr.io/watsonlimprevil/TeamsApp-frontend:${{github.sha}}
+          docker push ghcr.io/watsonlimprevil/teamapp-frontend:latest
+          docker push ghcr.io/watsonlimprevil/teamapp-frontend:${{github.sha}}
 
   container-security-scan:
     name: Trivy scan
@@ -77,23 +77,23 @@ jobs:
 
       - name: Pull Backend image
         run: |
-          docker pull ghcr.io/watsonlimprevil/TeamsApp-backend:latest
+          docker pull ghcr.io/watsonlimprevil/teamapp-backend:latest
 
       - name: Pull Frontend image
         run: |
-          docker pull ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
+          docker pull ghcr.io/watsonlimprevil/teamapp-frontend:latest
 
       - name: Scan Backend
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/watsonlimprevil/TeamsApp-backend:latest
+          image-ref: ghcr.io/watsonlimprevil/teamapp-backend:latest
           format: table
           severity: HIGH,CRITICAL
 
       - name: Scan Frontend
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
+          image-ref: ghcr.io/watsonlimprevil/teamapp-frontend:latest
           format: table
           severity: HIGH,CRITICAL
 
