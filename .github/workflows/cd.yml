@@ -30,8 +30,8 @@ jobs:
 
       - name: Push Backend image
         run: |
-          docker push ghcr.io/watsonlimprevil/teamsapp-backend:latest
-          docker push ghcr.io/watsonlimprevil/teamsapp-backend:${{github.sha}}
+          docker push ghcr.io/watsonlimprevil/TeamsApp-backend:latest
+          docker push ghcr.io/watsonlimprevil/TeamsApp-backend:${{github.sha}}
 
   build-frontend-image:
     if: ${{github.evenet.workflow_run.conclusion == 'success'}}
@@ -49,15 +49,15 @@ jobs:
       - name: Build Frontend image
         run: |
           docker build \
-          -t ghcr.io/watsonlimprevil/teamsapp-frontend:latest \
-          -t ghcr.io/watsonlimprevil/teamsapp-frontend:${{github.sha}} \
+          -t ghcr.io/watsonlimprevil/TeamsApp-frontend:latest \
+          -t ghcr.io/watsonlimprevil/TeamsApp-frontend:${{github.sha}} \
           -f frontend/Dockerfile \
           ./frontend
 
       - name: Push Frontend image
         run: |
-          docker push ghcr.io/watsonlimprevil/teamsapp-frontend:latest
-          docker push ghcr.io/watsonlimprevil/teamsapp-frontend:${{github.sha}}
+          docker push ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
+          docker push ghcr.io/watsonlimprevil/TeamsApp-frontend:${{github.sha}}
 
   container-security-scan:
     name: Trivy scan
@@ -77,23 +77,23 @@ jobs:
 
       - name: Pull Backend image
         run: |
-          docker pull ghcr.io/watsonlimprevil/teamsapp-backend:latest
+          docker pull ghcr.io/watsonlimprevil/TeamsApp-backend:latest
 
       - name: Pull Frontend image
         run: |
-          docker pull ghcr.io/watsonlimprevil/teamsapp-frontend:latest
+          docker pull ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
 
       - name: Scan Backend
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/watsonlimprevil/teamsapp-backend:latest
+          image-ref: ghcr.io/watsonlimprevil/TeamsApp-backend:latest
           format: table
           severity: HIGH,CRITICAL
 
       - name: Scan Frontend
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/watsonlimprevil/teamsapp-frontend:latest
+          image-ref: ghcr.io/watsonlimprevil/TeamsApp-frontend:latest
           format: table
           severity: HIGH,CRITICAL
 
