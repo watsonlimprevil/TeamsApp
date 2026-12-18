@@ -79,6 +79,12 @@ app.use("/activity", activityRoutes);
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`sever runnig on port ${PORT}`));
+app.get("/api", (req, res) => {
+  res.status(200).json({
+    status: "healthy",
+    timestamp: new Date(),
+  });
+});
 
 app.use((err, req, res, next) => {
   logger.error({
