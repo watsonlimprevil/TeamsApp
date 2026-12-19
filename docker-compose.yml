@@ -47,13 +47,13 @@ services:
     environment:
       POSTGRES_USER: "postgres_user"
       POSTGRES_PASSWORD: "postgres_pass"
-      POSTGRES_DB: "teamsapp"
+      POSTGRES_DB: "teamsapp-db"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres_user -d teamsapp"]
       interval: 5s
       timeout: 5s
       retries: 5
