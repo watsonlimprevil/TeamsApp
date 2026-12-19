@@ -66,15 +66,15 @@ app.use((req, res, next) => {
 console.log("blue");
 
 app.use(cookieParser());
-app.use("/auth", authRoutes);
-app.use("/assistant", assistantRoutes);
-app.use("/teams", teamRoutes);
-app.use("/projects", projectRoutes);
-app.use("/tasks", taskRoutes);
-app.use("/dashboard", dashboardRoutes);
-app.use("/user", userRoutes);
-app.use("/settings", settingsRoutes);
-app.use("/activity", activityRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/assistant", assistantRoutes);
+app.use("/api/teams", teamRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api", taskRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/settings", settingsRoutes);
+app.use("/api/activity", activityRoutes);
 
 console.log(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 3000;

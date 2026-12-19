@@ -47,8 +47,8 @@ export default function Login() {
     try {
       setLoading(true);
       setError("");
-      const res = await api.post("/auth/login", { email, password });
-      const me = await api.get("/auth/me");
+      const res = await api.post("/api/auth/login", { email, password });
+      const me = await api.get("/api/auth/me");
       setUser(me.data);
 
       nav("/dashboard");
@@ -63,7 +63,9 @@ export default function Login() {
   // 🔹 Request reset code
   const handleSendResetCode = async () => {
     try {
-      const res = await api.post("/auth/request-reset", { email: resetEmail });
+      const res = await api.post("/api/auth/request-reset", {
+        email: resetEmail,
+      });
       if (res?.message === "invalid credentials") {
         setError("Invalid email");
         return;
