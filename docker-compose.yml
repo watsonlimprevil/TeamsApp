@@ -3,6 +3,7 @@ version: "3.9"
 services:
   backend:
     build: ./backend
+    image: ghcr.io/watsonlimprevil/teamapp-backend:latest
     container_name: teamsapp-backend
     ports:
       - "8080:3000"
@@ -25,6 +26,7 @@ services:
 
   frontend:
     build: ./frontend
+    image: ghcr.io/watsonlimprevil/teamapp-frontend:latest
     container_name: teamsapp-frontend
     ports:
       - "3000:80"
