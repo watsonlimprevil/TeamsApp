@@ -33,12 +33,12 @@ export default function Dashboard() {
   const [openMenu, setOpenMenu] = useState(false);
 
   useEffect(() => {
-    api.get("/dashboard/stats").then((res) => setStats(res.data));
-    api.get("/teams/my").then((res) => setTeams(res.data));
-    api.get("/projects/my").then((res) => setProjects(res.data));
-    api.get("/activity/my").then((res) => setActivity(res.data));
-    api.get("/user/avatar").then((res) => setUser(res.data));
-    api.get("/user/me").then((res) => setProfile(res.data));
+    api.get("/api/dashboard/stats").then((res) => setStats(res.data));
+    api.get("/api/teams/my").then((res) => setTeams(res.data));
+    api.get("/api/projects/my").then((res) => setProjects(res.data));
+    api.get("/api/activity/my").then((res) => setActivity(res.data));
+    api.get("/api/user/avatar").then((res) => setUser(res.data));
+    api.get("/api/user/me").then((res) => setProfile(res.data));
   }, []);
 
   // ⭐ FIXED ONBOARDING CHECK — runs AFTER teams/projects load
@@ -54,7 +54,7 @@ export default function Dashboard() {
 
   const createTeam = async () => {
     if (!teamName.trim()) return;
-    await api.post("/teams", { name: teamName });
+    await api.post("/api/teams", { name: teamName });
     setTeamName("");
     const res = await api.get("/teams/my");
     setTeams(res.data);
@@ -66,7 +66,7 @@ export default function Dashboard() {
       return;
     }
 
-    await api.post("/projects", {
+    await api.post("/api/projects", {
       name: projectName,
       description: projectDescription,
       teamId: Number(projectTeam),
@@ -77,13 +77,13 @@ export default function Dashboard() {
     setProjectDescription("");
     setProjectTeam("");
 
-    const res = await api.get("/projects/my");
+    const res = await api.get("/api/projects/my");
     setProjects(res.data);
   };
 
   async function deleteTeam(id) {
     try {
-      await api.delete(`/teams/${id}`);
+      await api.delete(`/api/teams/${id}`);
       setTeams((prev) => prev.filter((p) => p.id !== id));
       await api.get("/projects/my").then((res) => setProjects(res.data));
     } catch (error) {

@@ -19,7 +19,7 @@ export default function Register() {
       return;
     }
     try {
-      const res = await api.post("/auth/register", {
+      const res = await api.post("/api/auth/register", {
         name,
         email,
         password,
@@ -28,7 +28,7 @@ export default function Register() {
         alert("email provided is already in use");
         return;
       }
-      const me = await api.get("/auth/me");
+      const me = await api.get("/api/auth/me");
       setUser(me.data);
       nav("/dashboard");
     } catch (error) {
@@ -40,7 +40,7 @@ export default function Register() {
   }
   async function handleVerify() {
     try {
-      const res = await api.post("/auth/verify-email", {
+      const res = await api.post("/api/auth/verify-email", {
         email,
         code,
       });
@@ -63,7 +63,7 @@ export default function Register() {
   async function handleResend() {
     try {
       setSending(true);
-      await api.post("/auth/send-verification", { email });
+      await api.post("/api/auth/send-verification", { email });
       setShowVerify(true);
     } catch {
       setError("Failed to resend code");

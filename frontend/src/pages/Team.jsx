@@ -29,7 +29,7 @@ export default function Team() {
     const formData = new FormData();
     formData.append("background", file);
 
-    const res = await api.post(`/teams/${team.id}/background`, formData, {
+    const res = await api.post(`/api/teams/${team.id}/background`, formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });
 
@@ -37,8 +37,8 @@ export default function Team() {
   }
 
   useEffect(() => {
-    api.get(`/teams/${id}`).then((res) => setTeam(res.data));
-    api.get(`/projects/team/${id}`).then((res) => setProjects(res.data));
+    api.get(`/api/teams/${id}`).then((res) => setTeam(res.data));
+    api.get(`/api/projects/team/${id}`).then((res) => setProjects(res.data));
   }, [id]);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Team() {
   }, [id]);
 
   const refreshMembers = async () => {
-    const res = await api.get(`/teams/${id}/members`);
+    const res = await api.get(`/api/teams/${id}/members`);
     setMembers(res.data);
   };
 
@@ -59,14 +59,14 @@ export default function Team() {
     });
 
     setProjectName("");
-    const res = await api.get(`/projects/team/${id}`);
+    const res = await api.get(`/api/projects/team/${id}`);
     setProjects(res.data);
   };
 
   const addMember = async () => {
     if (!memberEmail.trim()) return;
 
-    await api.post(`/teams/${id}/members`, {
+    await api.post(`/api/teams/${id}/members`, {
       email: memberEmail,
       name: memberName,
     });

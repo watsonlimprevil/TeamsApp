@@ -22,17 +22,17 @@ export default function Team() {
 
   // ---------------- FETCHERS ----------------
   const fetchTeam = async () => {
-    const res = await api.get(`/teams/${teamId}`);
+    const res = await api.get(`/api/teams/${teamId}`);
     setTeam(res.data);
   };
 
   const fetchMembers = async () => {
-    const res = await api.get(`/teams/${teamId}/members`);
+    const res = await api.get(`/api/teams/${teamId}/members`);
     setMembers(res.data);
   };
 
   const fetchProjects = async () => {
-    const res = await api.get(`/projects/team/${teamId}`);
+    const res = await api.get(`/api/projects/team/${teamId}`);
     setProjects(res.data);
   };
 
@@ -51,7 +51,7 @@ export default function Team() {
     formData.append("background", file);
 
     try {
-      const res = await api.post(`/teams/${teamId}/background`, formData, {
+      const res = await api.post(`/api/teams/${teamId}/background`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
@@ -68,7 +68,7 @@ export default function Team() {
   const createProject = async () => {
     if (!projectName.trim()) return;
 
-    await api.post("/projects", {
+    await api.post("/api/projects", {
       name: projectName,
       teamId: Number(teamId),
     });
@@ -82,7 +82,7 @@ export default function Team() {
     if (!memberEmail.trim()) return;
 
     try {
-      await api.post(`/teams/${teamId}/members`, { email: memberEmail });
+      await api.post(`/api/teams/${teamId}/members`, { email: memberEmail });
       setMemberEmail("");
       fetchMembers();
       setError("");
@@ -93,19 +93,19 @@ export default function Team() {
 
   const removeMember = async (membershipId) => {
     try {
-      await api.delete(`/teams/${teamId}/members/${membershipId}`);
+      await api.delete(`/api/teams/${teamId}/members/${membershipId}`);
       fetchMembers();
     } catch {
       setError("Error removing member");
     }
   };
   const promoteMember = async (userId) => {
-    await api.patch(`/teams/${id}/members/${userId}/promote`);
+    await api.patch(`/api/teams/${id}/members/${userId}/promote`);
     refreshMembers();
   };
 
   const demoteMember = async (userId) => {
-    await api.patch(`/teams/${id}/members/${userId}/demote`);
+    await api.patch(`/api/teams/${id}/members/${userId}/demote`);
     refreshMembers();
   };
 
@@ -133,7 +133,7 @@ export default function Team() {
 
   async function deleteTeam() {
     try {
-      const res = await api.delete(`/teams/${teamId}`);
+      const res = await api.delete(`/api/teams/${teamId}`);
       if (res.message === "Team deleted") alert("Team succesfully deleted");
       nav("/dashboard");
     } catch (err) {
