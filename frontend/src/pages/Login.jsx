@@ -54,6 +54,7 @@ export default function Login() {
       nav("/dashboard");
       localStorage.setItem("onboardingDone", "true");
     } catch (err) {
+      console.log(err);
       setError(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
