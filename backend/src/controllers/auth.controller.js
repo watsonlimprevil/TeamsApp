@@ -38,7 +38,6 @@ export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await prisma.user.findUnique({ where: { email } });
-    console.log("LOGIN BODY:", req.body);
 
     if (!user) {
       return res.status(400).json({ message: "Invalid credentials" });
@@ -77,6 +76,7 @@ export const loginUser = async (req, res) => {
 
     return res.json({ message: "Logged in" });
   } catch (err) {
+    console.error("login error", err);
     return res.status(500).json({ message: "Error logging in" });
   }
 };
