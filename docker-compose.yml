@@ -45,8 +45,8 @@ services:
     container_name: teamsapp-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_USER: "postgres_user"
+      POSTGRES_PASSWORD: "postgres_pass"
       POSTGRES_DB: "teamsapp"
     volumes:
       - postgres_data:/var/lib/postgresql/data
