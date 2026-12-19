@@ -30,7 +30,7 @@ app.use(
       try {
         const hostname = new URL(origin).hostname;
 
-        const allowed = ["localhost", /\.vercel\.app$/, "https://teamsapp.uk"];
+        const allowed = ["localhost", /\.vercel\.app$/, "teamsapp.uk"];
 
         const isAllowed = allowed.some((rule) => {
           if (rule instanceof RegExp) return rule.test(hostname);
