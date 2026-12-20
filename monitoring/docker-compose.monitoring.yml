@@ -11,7 +11,7 @@ services:
       - "9090:9090"
 
     volumes:
-      - ./promethus/promethus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
 
     networks:
       - monitoring-network
