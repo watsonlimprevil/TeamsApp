@@ -58,8 +58,8 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
 networks:
-  - monitoring-network:
-      driver: bridge
+  monitoring-network:
+    driver: bridge
 
 volumes:
   grfana_data:
