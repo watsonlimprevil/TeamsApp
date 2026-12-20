@@ -36,7 +36,7 @@ jobs:
 
           docker compose -f docker-compose.monitoring.yml pull
 
-          docker compose -f docker-compose.monitoring.yml up -deploy
+          docker compose -f docker-compose.monitoring.yml up -d 
 
           docker ps
 
