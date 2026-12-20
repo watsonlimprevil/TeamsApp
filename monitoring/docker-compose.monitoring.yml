@@ -62,4 +62,4 @@ networks:
     driver: bridge
 
 volumes:
-  grfana_data:
+  grafana_data:
