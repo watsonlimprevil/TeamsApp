@@ -127,7 +127,7 @@ jobs:
           -u '${{secrets.GHCR_USERNAME}}' \
           -p '${{secrets.CR_PAT}}'
 
-          git pull origin master
+          git pull origin production-baseline
           docker compose pull
 
           docker compose up -d --remove-orphans
@@ -179,5 +179,5 @@ jobs:
           ${{secrets.VPS_USER}}@${{secrets.VPS_HOST}}
           "
           docker logs teamsapp-backend --tail 50
-          docker logs teamsapp-frontend --taile 50
+          docker logs teamsapp-frontend --tail 50
           "
