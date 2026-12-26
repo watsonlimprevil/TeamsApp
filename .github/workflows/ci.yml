@@ -23,7 +23,7 @@ jobs:
           npm ci
 
       - name: Run Frontend Tests
-        run: echo "no frontend tests"
+        run: echo "no frontend test"
 
       - name: Build frontend
         run: |
