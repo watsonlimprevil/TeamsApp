@@ -11,7 +11,7 @@ RUN npm run build
 
 FROM nginx:alpine
 
-LABEL maintainer='watson'
+LABEL maintainer='watsons'
 LABEL application="teamsapp-frontend"
 COPY --from=build /app/dist /usr/share/nginx/html
 
