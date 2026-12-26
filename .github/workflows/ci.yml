@@ -3,7 +3,7 @@ name: Teams App CI
 on:
   push:
     branches:
-      - master
+      - production-baseline
 
 jobs:
   frontend-ci:
