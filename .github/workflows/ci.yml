@@ -47,7 +47,7 @@ jobs:
           npm ci
 
       - name: Backend Tests
-        run: echo "No backend tests yet"
+        run: echo "No backend tests "
 
       - name: Build Backend
         run: |
