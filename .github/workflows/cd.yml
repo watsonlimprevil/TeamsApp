@@ -148,7 +148,7 @@ jobs:
 
       - name: Backend Health check
         run: |
-          curl -I http://${{secrets.VPS_HOST}}/api
+          curl -I http://${{secrets.VPS_HOST}}:8080
 
   diagnostics:
     if: failure()
