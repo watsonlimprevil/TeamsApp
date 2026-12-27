@@ -130,9 +130,12 @@ jobs:
           git pull origin production-baseline
           docker compose pull
 
-          docker compose up -d --remove-orphans
+          docker compose up -d --wait db
 
-          docker compose run --rm backend npx prisma migrate deploy
+          docker compose run --rm --no-deps backend \
+             npx --no-install prisma migrate deploy
+
+          docker compose up -d --remove-orphans
           docker ps
           "
   verify:
