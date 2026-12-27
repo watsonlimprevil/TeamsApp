@@ -10,7 +10,7 @@ RUN npm ci
 COPY . .
 
 RUN npx prisma generate
-RUN npx prisma migrate deploy
+
 RUN npm prune --omit=dev
 
 FROM node:22-alpine
