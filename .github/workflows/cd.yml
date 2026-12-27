@@ -137,6 +137,7 @@ jobs:
 
           docker compose up -d --remove-orphans
           docker ps
+          echo "workflow done"
           "
   verify:
     name: Verify Deployment
