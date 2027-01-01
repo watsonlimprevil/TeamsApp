@@ -6,20 +6,26 @@ services:
     image: ghcr.io/watsonlimprevil/teamsapp-backend:latest
     container_name: teamsapp-backend
     restart: unless-stopped
-    ports: -"5000:3000"
+    ports:
+      - "5000:3000"
     env_file: ./env
     networks:
       - teamsapp
+    depends_on:
+      - db
 
   frontend:
     build: ./frontend
     image: ghcr.io/watsonlimprevil/teamsapp-frontend:latest
     container_name: teamsapp-frontend
     restart: unless-stopped
-    ports: -"3000:3000"
+    ports:
+      - "3000:3000"
     env_file: ./env
     networks:
       - public
+    depends_on:
+      - backend
 
   db:
     image: postgres:17
