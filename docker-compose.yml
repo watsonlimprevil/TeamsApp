@@ -28,8 +28,8 @@ services:
       Postgres_USER: teamsapp
       POSTGRES_PASSWORD: teamsapppassword
       POSTGEES_DB: db
-      volumes:
-        - postgres_data:/var/lib/postgresql/data
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - teamsapp
 
