@@ -2,7 +2,7 @@ name: Teams APP cd
 
 on:
   workflow_run:
-    workflows: ["teams application ci"]
+    workflows: ["Teams application ci"]
     types:
       - completed
 
@@ -174,5 +174,5 @@ jobs:
           ${{secrets.VPS_USER}}@${{secrets.VPS_HOST}}
           "
           docker logs teamsapp-backend --tail 50
-          docker logs teamsapp-frontend --taile 50
+          docker logs teamsapp-frontend --tail 50
           "
