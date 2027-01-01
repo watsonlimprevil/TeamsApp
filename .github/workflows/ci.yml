@@ -67,7 +67,7 @@ jobs:
 
       - name: validate compose file
         run: |
-          touch ./backend/.env
+          touch .env
           docker compose config
 
   security-scan:
