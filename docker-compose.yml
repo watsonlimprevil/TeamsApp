@@ -3,69 +3,39 @@ version: "3.9"
 services:
   backend:
     build: ./backend
-    image: ghcr.io/watsonlimprevil/teamapp-backend:latest
+    image: ghcr.io/watsonlimprevil/teamsapp-backend:latest
     container_name: teamsapp-backend
-    ports:
-      - "8080:3000"
-    env_file: ./.env
     restart: unless-stopped
-    depends_on:
-      - db
+    ports: -"5000:3000"
+    env_file: ./env
     networks:
-      - internal
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+      - teamsapp
 
   frontend:
     build: ./frontend
-    image: ghcr.io/watsonlimprevil/teamapp-frontend:latest
+    image: ghcr.io/watsonlimprevil/teamsapp-frontend:latest
     container_name: teamsapp-frontend
-    ports:
-      - "3000:80"
-    env_file: ./.env
     restart: unless-stopped
+    ports: -"3000:3000"
+    env_file: ./env
     networks:
       - public
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
 
   db:
-    image: postgres:15
-    container_name: teamsapp-db
+    image: postgres:17
     restart: unless-stopped
     environment:
-      POSTGRES_USER: "postgres_user"
-      POSTGRES_PASSWORD: "postgres_pass"
-      POSTGRES_DB: "teamsapp-db"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres_user -d teamsapp"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+      Postgres_USER: teamsapp
+      POSTGRES_PASSWORD: teamsapppassword
+      POSTGEES_DB: db
+      volumes:
+        - postgres_data:/var/lib/postgresql/data
+      networks:
+        - teamsapp
 
 volumes:
   postgres_data:
 
 networks:
-  internal:
   public:
+    teamsapp:

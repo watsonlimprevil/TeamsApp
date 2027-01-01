@@ -1,4 +1,4 @@
-name: Teams App CI
+name: Deploy Teams App
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   frontend-ci:
-    name: Frontend CI
+    name: Frontend ci
     runs-on: ubuntu-latest
 
     steps:
@@ -22,16 +22,18 @@ jobs:
           cd frontend
           npm ci
 
-      - name: Run Frontend Tests
-        run: echo "no frontend tests"
-
-      - name: Build frontend
+      - name: Build Frontend
         run: |
           cd frontend
           npm run build
 
+      - name: Frontend Tests
+        run: |
+          cd frontend
+          echo "no tests in frontend"
+
   backend-ci:
-    name: Backend CI
+    name: Backend ci
     runs-on: ubuntu-latest
 
     steps:
@@ -46,22 +48,24 @@ jobs:
           cd backend
           npm ci
 
-      - name: Backend Tests
-        run: echo "No backend tests yet"
-
       - name: Build Backend
         run: |
           cd backend
           npm run build --if-present
 
-  validate-compose:
-    name: Validate Docker compose
+      - name: Backend Tests
+        run: |
+          cd backend
+          echo "no backend tests yet"
+
+  validate-Compose:
+    name: Validate Docker Compose
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: validate Docker Compose File
+      - name: validate compose file
         run: |
           touch .env
           docker compose config

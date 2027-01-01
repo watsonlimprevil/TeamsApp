@@ -1,33 +1,26 @@
-FROM node:22-alpine AS build
+FROM node:20-alpine As builder
 
 WORKDIR /app
 
 COPY package*.json ./
 
-
-RUN npm ci 
-
 COPY . .
 
-RUN npx prisma generate
+RUN npm ci
 
-RUN npm prune --omit=dev
+RUN npm --omit=dev
 
-FROM node:22-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
-COPY --from=build /app .
+COPY --from=builder /app .
 
-EXPOSE 3000
+EXPOSE 5000
 
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-   CMD wget --spider -q http://localhost:3000/api 
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 CMD curl -f http://localhost:3000/health || exit 1
 
-CMD [ "npm", "start" ]
-
-
-
+CMD [ "npm" , "start" ]
 
 
 

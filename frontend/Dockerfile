@@ -1,25 +1,21 @@
-FROM node:20-alpine AS build
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci
 COPY . .
+
+RUN npm ci
 
 RUN npm run build
 
-FROM nginx:alpine
+FROM nginx
 
-LABEL maintainer='watson'
-LABEL application="teamsapp-frontend"
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 CMD wget --no-verbose --tries=1 spider http://localhost || exit 1
+EXPOSE 3000
 
-EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 CMD wget --no-verbose --tries=1 --spider http://localhost || exit 1
 
-CMD ["nginx" , "-g" , "daemon off;"]
-
-
-
+CMD [ "nginx" , "-g" , "daemon off;" ]
