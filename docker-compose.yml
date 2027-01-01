@@ -30,9 +30,8 @@ services:
       POSTGEES_DB: db
       volumes:
         - postgres_data:/var/lib/postgresql/data
-
-      networks:
-        - teamsapp
+    networks:
+      - teamsapp
 
 volumes:
   postgres_data:
