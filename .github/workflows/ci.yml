@@ -1,4 +1,4 @@
-name: Deploy Teams App
+name: Teams application ci
 
 on:
   push:

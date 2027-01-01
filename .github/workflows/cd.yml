@@ -2,7 +2,7 @@ name: Teams APP cd
 
 on:
   workflow_run:
-    workflows: ["teamsapp ci"]
+    workflows: ["teams application ci"]
     types:
       - completed
 
@@ -122,11 +122,57 @@ jobs:
           cd /teamsapp
 
           git pull origin master
-
           docker compose pull
           docker compose run --rm --no-deps backend \
            npx --no-install prisma migrate deploy
           docker compose up -d --remove-orphans
 
           docker ps
+          "
+  verify:
+    name: Verify Deployment
+
+    needs: deploy
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Frontend Health check
+        run: |
+          curl -I http://${{secrets.VPS_HOST}}
+
+      - name: Backend Health check
+        run: |
+          curl -I http://${{secrets.VPS_HOST}}/api
+
+  diagnostics:
+    if: failure()
+
+    needs:
+      - build-backend-image
+      - build-frontend-image
+      - container-security-scan
+      - deploy
+      - verify
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Add VPS To Known Hosts
+        run: |
+          ssh-keyscan -H ${{secrets.VPS_HOST}} >> ~/.ssh/known_hosts
+
+      - name: Collect Docker Logs
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+          ${{secrets.VPS_USER}}@${{secrets.VPS_HOST}}
+          "
+          docker logs teamsapp-backend --tail 50
+          docker logs teamsapp-frontend --taile 50
           "
