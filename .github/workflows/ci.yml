@@ -30,7 +30,7 @@ jobs:
       - name: Frontend Tests
         run: |
           cd frontend
-          echo "no tests in frontend"
+          echo "no tests in frontends"
 
   backend-ci:
     name: Backend ci
